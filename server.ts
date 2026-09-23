@@ -437,74 +437,6 @@ ${JSON.stringify(sanitizedData, null, 2)}
   }
 });
 
-// 14. Gemini AI National Executive Summary
-app.post('/api/ai/executive-summary', async (req: Request, res: Response) => {
-  try {
-    const stats = db.getDashboardStats();
-    const promptText = `قم بإعداد تقرير تنفيذي تحليلي شامل لنتائج حصر المكاتب البريدية على مستوى الجمهورية:
-إحصائيات المنظومة الحالية:
-${JSON.stringify(stats, null, 2)}
-
-المطلوب: تقديم تقرير تنفيذي رسمي موجه للإدارة العليا بالهيئة يوضح نسب الإنجاز، مؤشرات استقرار الشبكة، فجوات القوى البشرية، وفرص الشمول المالي.`;
-
-    const response = await ai.models.generateContent({
-      model: 'gemini-3.8-flash',
-      contents: promptText,
-      config: {
-        systemInstruction: SYSTEM_INSTRUCTION_AUDIT,
-        temperature: 0.2,
-        topP: 0.85,
-        topK: 40,
-        responseMimeType: 'application/json',
-        responseSchema: {
-          type: Type.OBJECT,
-          properties: {
-            executive_headline: {
-              type: Type.STRING,
-              description: 'عنوان التقرير التنفيذي الرسمي',
-            },
-            key_insights: {
-              type: Type.ARRAY,
-              items: { type: Type.STRING },
-              description: 'أهم 4 نتائج ومؤشرات استراتيجية مستخلصة',
-            },
-            network_readiness_overview: {
-              type: Type.STRING,
-              description: 'تقييم جاهزية البنية التحتية والاتصالات',
-            },
-            financial_growth_opportunities: {
-              type: Type.STRING,
-              description: 'فرص نمو حسابات الشمول المالي والخدمات الرقمية والحوالات',
-            },
-            strategic_recommendations: {
-              type: Type.ARRAY,
-              items: { type: Type.STRING },
-              description: 'توصيات استراتيجية للقطاعات البريدية والمناطق',
-            },
-          },
-          required: [
-            'executive_headline',
-            'key_insights',
-            'network_readiness_overview',
-            'financial_growth_opportunities',
-            'strategic_recommendations',
-          ],
-        },
-      },
-    });
-
-    const parsed = JSON.parse(response.text || '{}');
-    res.json({
-      success: true,
-      report: parsed,
-    });
-  } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : 'Unknown AI summary error';
-    console.error('AI Executive Summary Error:', err);
-    res.status(500).json({ success: false, error: message });
-  }
-});
-
 // Vite Middleware for Development / Static Serve for Production
 async function setupServer() {
   if (process.env.NODE_ENV !== 'production') {
@@ -522,8 +454,8 @@ async function setupServer() {
     });
   }
 
-  app.listen(PORT, () => {
-    console.log(`[Egyptian Post Survey Server] running on http://localhost:${PORT}`);
+  app.listen(Number(PORT), '0.0.0.0', () => {
+    console.log(`[Egyptian Post Survey Server] running on http://0.0.0.0:${PORT}`);
   });
 }
 

@@ -9,6 +9,8 @@ export interface PostOffice {
   office_manager_name: string;
   manager_mobile: string;
   office_internal_number?: string;
+  google_maps_url?: string;
+  office_detailed_address?: string;
   office_class: 'رئيسي' | 'فئة أولى' | 'فئة ثانية' | 'فئة ثالثة' | 'كشك بريدي' | 'سيارة بريد متنقلة' | string;
   office_building_type: 'مبنى منفصل' | 'داخل مبنى سكني' | 'داخل مبنى إداري' | 'داخل مجمع خدمي' | string;
   created_at: string;

@@ -22,13 +22,13 @@
   z-index: 1;
 }
 
-/* Office selection highlighter animations */
+/* Office selection highlighter animations (Emerald Green) */
 @keyframes highlightGlow {
   0%, 100% {
-    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.4), 0 4px 12px rgba(245, 158, 11, 0.2);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.4), 0 4px 12px rgba(5, 150, 105, 0.25);
   }
   50% {
-    box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.7), 0 6px 20px rgba(245, 158, 11, 0.35);
+    box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.7), 0 6px 20px rgba(5, 150, 105, 0.4);
   }
 }
 

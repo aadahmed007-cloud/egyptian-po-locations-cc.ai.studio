@@ -2,11 +2,12 @@ import React, { useState } from 'react';
 import { Header } from './components/Header';
 import { SurveyWizard } from './components/SurveyWizard';
 import { AdminDashboard } from './components/AdminDashboard';
+import { KPIMetricsHub } from './components/KPIMetricsHub';
 import { ResponsesTable } from './components/ResponsesTable';
 import { SurveyResponseRecord } from './types/survey';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'survey' | 'dashboard' | 'responses'>('survey');
+  const [activeTab, setActiveTab] = useState<'survey' | 'dashboard' | 'kpis' | 'responses'>('survey');
 
   const handleExportExcel = () => {
     window.location.href = '/api/export/excel';
@@ -40,6 +41,12 @@ export default function App() {
 
         {activeTab === 'dashboard' && (
           <AdminDashboard
+            onExportExcel={handleExportExcel}
+          />
+        )}
+
+        {activeTab === 'kpis' && (
+          <KPIMetricsHub
             onExportExcel={handleExportExcel}
           />
         )}

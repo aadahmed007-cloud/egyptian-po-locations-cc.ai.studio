@@ -15,7 +15,6 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { ResponseDetailsModal } from './ResponseDetailsModal';
-import { AIOperationalAuditModal } from './AIOperationalAuditModal';
 
 interface ResponsesTableProps {
   onExportExcel: () => void;
@@ -36,7 +35,6 @@ export const ResponsesTable: React.FC<ResponsesTableProps> = ({
   const [distanceRange, setDistanceRange] = useState('');
   const [highlightedOfficeCode, setHighlightedOfficeCode] = useState<string | null>(null);
   const [selectedResponse, setSelectedResponse] = useState<SurveyResponseRecord | null>(null);
-  const [aiAuditResponse, setAiAuditResponse] = useState<SurveyResponseRecord | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(25);
 
@@ -323,8 +321,8 @@ export const ResponsesTable: React.FC<ResponsesTableProps> = ({
                       key={r.id}
                       className={`transition-all ${
                         isHighlighted
-                          ? 'bg-gradient-to-r from-amber-100/90 via-amber-50 to-yellow-100/70 ring-2 ring-amber-400 border-amber-400 office-highlight-active'
-                          : 'hover:bg-amber-50/30'
+                          ? 'bg-gradient-to-r from-emerald-100/90 via-emerald-50 to-green-100/80 ring-2 ring-emerald-500 border-emerald-500 office-highlight-active'
+                          : 'hover:bg-emerald-50/40'
                       }`}
                     >
                       <td className="py-3 px-4 font-mono font-bold text-emerald-900 tabular-nums">
@@ -341,10 +339,10 @@ export const ResponsesTable: React.FC<ResponsesTableProps> = ({
                             onClick={() => setHighlightedOfficeCode(isHighlighted ? null : r.office_code)}
                             className={`text-right transition-all rounded px-2 py-1 ${
                               isHighlighted
-                                ? 'bg-amber-300 text-stone-950 font-black ring-2 ring-amber-500 shadow-xs inline-flex items-center gap-1'
-                                : 'hover:bg-amber-200/80 hover:text-amber-950 hover:ring-1 hover:ring-amber-400'
+                                ? 'bg-emerald-700 text-white font-black ring-2 ring-emerald-800 shadow-xs inline-flex items-center gap-1'
+                                : 'hover:bg-emerald-100/80 hover:text-emerald-950 hover:ring-1 hover:ring-emerald-400'
                             }`}
-                            title="انقر لتظليل هذا المكتب في قاعدة البيانات"
+                            title="انقر لتظليل هذا المكتب باللون الأخضر"
                           >
                             {isHighlighted && <span>🖍️</span>}
                             <span>{r.office_name}</span>
@@ -382,17 +380,10 @@ export const ResponsesTable: React.FC<ResponsesTableProps> = ({
                         )}
                       </td>
                       <td className="py-3 px-4 text-center">
-                        <div className="flex items-center justify-center gap-1">
-                          <button
-                            onClick={() => setAiAuditResponse(r)}
-                            className="p-1 text-amber-700 hover:text-amber-950 hover:bg-amber-100 rounded transition-colors"
-                            title="تشغيل التدقيق التشغيلي الذكي عبر الذكاء الاصطناعي (Gemini)"
-                          >
-                            <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-                          </button>
+                        <div className="flex items-center justify-center">
                           <button
                             onClick={() => setSelectedResponse(r)}
-                            className="p-1 text-stone-600 hover:text-emerald-800 hover:bg-stone-100 rounded transition-colors"
+                            className="p-1.5 text-stone-600 hover:text-emerald-800 hover:bg-stone-100 rounded-lg transition-colors"
                             title="عرض تفاصيل الاستبيان الكاملة"
                           >
                             <Eye className="w-4 h-4" />
@@ -464,7 +455,7 @@ export const ResponsesTable: React.FC<ResponsesTableProps> = ({
               <button
                 disabled={currentPage >= Math.ceil(responses.length / pageSize)}
                 onClick={() => setCurrentPage(Math.ceil(responses.length / pageSize))}
-                className="px-2 py-1 rounded border border-stone-200 bg-white disabled:opacity-40 disabled:cursor-not-allowed hover:bg-stone-100"
+                className="px-2.5 py-1 rounded border border-stone-200 bg-white disabled:opacity-40 disabled:cursor-not-allowed hover:bg-stone-100"
               >
                 الأخيرة
               </button>
@@ -477,12 +468,6 @@ export const ResponsesTable: React.FC<ResponsesTableProps> = ({
       <ResponseDetailsModal
         response={selectedResponse}
         onClose={() => setSelectedResponse(null)}
-      />
-
-      {/* AI Operational Audit Modal */}
-      <AIOperationalAuditModal
-        response={aiAuditResponse}
-        onClose={() => setAiAuditResponse(null)}
       />
     </div>
   );

@@ -20,6 +20,7 @@ import {
   SectionMarketingTraining,
   SectionB2BAndSubmit,
 } from './survey/SurveySectionsPart3';
+import { SurveyOfficeQuickSearchMap } from './survey/SurveyOfficeQuickSearchMap';
 import {
   CheckCircle,
   CheckCircle2,
@@ -33,6 +34,9 @@ import {
   QrCode,
   AlertTriangle,
   RotateCcw,
+  MapPin,
+  List,
+  Compass,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
@@ -190,6 +194,7 @@ const STEP_TITLES = [
 
 export const SurveyWizard: React.FC<SurveyWizardProps> = ({ onSurveySubmitted, onOpenScanner }) => {
   const [currentStep, setCurrentStep] = useState<number>(0);
+  const [step0ViewMode, setStep0ViewMode] = useState<'map' | 'list'>('map');
   const [data, setData] = useState<SurveyData>(INITIAL_DATA);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [searchQuery, setSearchQuery] = useState('');
@@ -538,8 +543,8 @@ export const SurveyWizard: React.FC<SurveyWizardProps> = ({ onSurveySubmitted, o
             {currentStep > 0 && (
               <span className="text-xs text-stone-500 font-mono hidden sm:inline-block ml-2">
                 {data.office_name ? (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 text-amber-950 font-bold border border-amber-300 text-2xs shadow-2xs">
-                    <span className="w-2 h-2 rounded-full bg-amber-500" />
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-950 font-bold border border-emerald-300 text-2xs shadow-2xs">
+                    <span className="w-2 h-2 rounded-full bg-emerald-600" />
                     <span>مكتب:</span>
                     <span>{data.office_name}</span>
                   </span>
@@ -590,44 +595,65 @@ export const SurveyWizard: React.FC<SurveyWizardProps> = ({ onSurveySubmitted, o
             </div>
 
             <div>
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <label className="block text-xs font-bold text-stone-800">
-                  اختر مكتبك البريدي من قاعدة البيانات (انقر على اسم المكتب للتظليل والاختيار):
-                </label>
-                <span className="text-2xs text-stone-500 font-medium">
-                  المكاتب المتاحة: <strong className="font-mono text-emerald-800">{filteredOffices.length}</strong> مكتب
-                </span>
+              {/* Mode Switcher */}
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-3 bg-stone-100/90 p-2 rounded-xl border border-stone-200">
+                <div className="flex items-center gap-1 bg-white p-1 rounded-lg border border-stone-200 shadow-2xs">
+                  <button
+                    type="button"
+                    onClick={() => setStep0ViewMode('map')}
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold transition-all ${
+                      step0ViewMode === 'map'
+                        ? 'bg-emerald-800 text-amber-300 shadow-xs ring-1 ring-emerald-900'
+                        : 'text-stone-600 hover:text-emerald-950 hover:bg-stone-50'
+                    }`}
+                  >
+                    <MapPin className="w-3.5 h-3.5" />
+                    <span>خريطة المكاتب والبحث السريع</span>
+                    <span className="px-1.5 py-0.2 rounded-full text-3xs font-mono bg-amber-400 text-emerald-950">
+                      تمركز فوري
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setStep0ViewMode('list')}
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold transition-all ${
+                      step0ViewMode === 'list'
+                        ? 'bg-emerald-800 text-amber-300 shadow-xs ring-1 ring-emerald-900'
+                        : 'text-stone-600 hover:text-emerald-950 hover:bg-stone-50'
+                    }`}
+                  >
+                    <List className="w-3.5 h-3.5" />
+                    <span>قائمة المكاتب</span>
+                  </button>
+                </div>
+
+                <div className="flex items-center gap-2 text-2xs text-stone-600 font-medium">
+                  <span>المكاتب المسجلة:</span>
+                  <strong className="font-mono text-emerald-900 bg-white px-2 py-0.5 rounded border border-stone-200">
+                    {filteredOffices.length} مكتب
+                  </strong>
+                </div>
               </div>
 
-              <div className="relative mb-3">
-                <Search className="w-4 h-4 text-stone-400 absolute right-3 top-2.5" />
-                <input
-                  type="text"
-                  placeholder="ابحث باسم المكتب أو الكود أو المحافظة..."
-                  value={searchQuery}
-                  onChange={e => setSearchQuery(e.target.value)}
-                  className="w-full pr-9 pl-3 py-2.5 text-xs border rounded-lg bg-stone-50/50 focus:bg-white focus:ring-2 focus:ring-emerald-700/20"
-                />
-              </div>
-
-              {/* Selected Office Confirmation Panel - High-contrast luminous highlight */}
+              {/* Selected Office Confirmation Panel - High-contrast luminous green highlight */}
               {selectedOffice && (
-                <div className="mb-4 p-4.5 rounded-2xl bg-gradient-to-r from-amber-50 via-emerald-50 to-teal-50 border-2 border-emerald-600 shadow-md ring-4 ring-emerald-500/20 space-y-3 animate-in fade-in duration-200 office-highlight-active">
+                <div className="mb-4 p-4.5 rounded-2xl bg-gradient-to-r from-emerald-50 via-green-50 to-teal-50 border-2 border-emerald-600 shadow-md ring-4 ring-emerald-500/25 space-y-3 animate-in fade-in duration-200 office-highlight-active">
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-200 pb-3">
                     <div className="flex items-center gap-3">
                       <span className="relative flex h-4 w-4 shrink-0">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-                        <span className="relative inline-flex rounded-full h-4 w-4 bg-amber-500 border-2 border-white"></span>
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span className="relative inline-flex rounded-full h-4 w-4 bg-emerald-600 border-2 border-white"></span>
                       </span>
                       <div>
                         <div className="text-xs font-extrabold text-stone-900 flex flex-wrap items-center gap-2">
                           <span className="text-emerald-950 font-bold">المكتب المُظلل والمُختار:</span>
-                          <span className="bg-amber-300 text-stone-950 font-black text-sm px-3 py-1 rounded-lg ring-2 ring-amber-500 shadow-xs inline-flex items-center gap-1.5">
+                          <span className="bg-emerald-700 text-white font-black text-sm px-3 py-1 rounded-lg ring-2 ring-emerald-800 shadow-xs inline-flex items-center gap-1.5">
                             <span>🖍️</span>
                             <span>{selectedOffice.office_name}</span>
                           </span>
-                          <span className="px-2.5 py-0.5 text-3xs font-extrabold bg-emerald-800 text-amber-300 rounded-full shadow-2xs">
-                            ✓ تم التظليل والاختيار
+                          <span className="px-2.5 py-0.5 text-3xs font-extrabold bg-emerald-800 text-emerald-100 rounded-full shadow-2xs border border-emerald-700">
+                            ✓ تم التظليل بالأخضر
                           </span>
                         </div>
                         <div className="text-2xs text-stone-600 font-medium mt-1">
@@ -679,100 +705,127 @@ export const SurveyWizard: React.FC<SurveyWizardProps> = ({ onSurveySubmitted, o
                 </div>
               )}
 
-              {/* Extended height database office list */}
-              <div className="max-h-[440px] overflow-y-auto space-y-2 border border-stone-200 rounded-xl p-2.5 bg-stone-50/70">
-                {filteredOffices.length === 0 ? (
-                  <div className="text-center py-6 text-xs text-stone-500">
-                    لا توجد مكاتب مطابقة لبحثك. يمكنك النقر على زر "إدخال مكتب جديد" بالأسفل.
+              {/* View 1: Quick Search & Map Centering */}
+              {step0ViewMode === 'map' && (
+                <div className="animate-in fade-in duration-200">
+                  <SurveyOfficeQuickSearchMap
+                    offices={officesList}
+                    selectedOffice={selectedOffice}
+                    onSelectOffice={(office) => handleSelectOffice(office, false)}
+                  />
+                </div>
+              )}
+
+              {/* View 2: Traditional Search & List View */}
+              {step0ViewMode === 'list' && (
+                <div className="space-y-3 animate-in fade-in duration-200">
+                  <div className="relative">
+                    <Search className="w-4 h-4 text-stone-400 absolute right-3 top-2.5" />
+                    <input
+                      type="text"
+                      placeholder="ابحث باسم المكتب أو الكود أو المحافظة..."
+                      value={searchQuery}
+                      onChange={e => setSearchQuery(e.target.value)}
+                      className="w-full pr-9 pl-3 py-2.5 text-xs border rounded-lg bg-stone-50/50 focus:bg-white focus:ring-2 focus:ring-emerald-700/20"
+                    />
                   </div>
-                ) : (
-                  filteredOffices.slice(0, 30).map(off => {
-                    const isSelected = selectedOffice?.office_code === off.office_code;
-                    return (
-                      <div
-                        key={off.office_code}
-                        onClick={() => {
-                          if (isSelected) {
-                            setCurrentStep(1);
-                          } else {
-                            handleSelectOffice(off, false);
-                          }
-                        }}
-                        className={`w-full text-right p-3.5 rounded-xl transition-all flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 cursor-pointer group ${
-                          isSelected
-                            ? 'bg-gradient-to-r from-amber-50 via-emerald-50 to-teal-50 border-2 border-emerald-600 ring-4 ring-amber-400/40 shadow-md border-r-6 border-r-amber-500 office-highlight-active'
-                            : 'bg-white hover:bg-amber-50/40 border border-stone-200 hover:border-amber-300 shadow-2xs hover:shadow-sm'
-                        }`}
-                      >
-                        <div className="flex items-center gap-3">
+
+                  {/* Extended height database office list */}
+                  <div className="max-h-[440px] overflow-y-auto space-y-2 border border-stone-200 rounded-xl p-2.5 bg-stone-50/70">
+                    {filteredOffices.length === 0 ? (
+                      <div className="text-center py-6 text-xs text-stone-500">
+                        لا توجد مكاتب مطابقة لبحثك. يمكنك النقر على زر "إدخال مكتب جديد" بالأسفل.
+                      </div>
+                    ) : (
+                      filteredOffices.slice(0, 40).map(off => {
+                        const isSelected = selectedOffice?.office_code === off.office_code;
+                        return (
                           <div
-                            className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-xs transition-colors shadow-2xs ${
+                            key={off.office_code}
+                            onClick={() => {
+                              if (isSelected) {
+                                setCurrentStep(1);
+                              } else {
+                                handleSelectOffice(off, false);
+                              }
+                            }}
+                            className={`w-full text-right p-3.5 rounded-xl transition-all flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 cursor-pointer group ${
                               isSelected
-                                ? 'bg-amber-500 text-stone-950 font-black'
-                                : 'bg-stone-100 text-stone-500 group-hover:bg-amber-100 group-hover:text-amber-800'
+                                ? 'bg-gradient-to-r from-emerald-100/90 via-emerald-50 to-green-100/80 border-2 border-emerald-600 ring-4 ring-emerald-500/30 shadow-md border-r-6 border-r-emerald-700 office-highlight-active'
+                                : 'bg-white hover:bg-emerald-50/40 border border-stone-200 hover:border-emerald-300 shadow-2xs hover:shadow-sm'
                             }`}
                           >
-                            {isSelected ? '✓' : <Building className="w-4 h-4" />}
-                          </div>
-
-                          <div>
-                            <div className="text-xs font-bold text-stone-900 flex flex-wrap items-center gap-2">
-                              {/* Office Name with luminous highlighter effect when clicked */}
-                              <span
-                                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-black transition-all ${
+                            <div className="flex items-center gap-3">
+                              <div
+                                className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-xs transition-colors shadow-2xs ${
                                   isSelected
-                                    ? 'bg-amber-300 text-stone-950 ring-2 ring-amber-500 shadow-xs'
-                                    : 'text-stone-900 group-hover:bg-amber-100 group-hover:text-amber-950'
+                                    ? 'bg-emerald-700 text-white font-black'
+                                    : 'bg-stone-100 text-stone-500 group-hover:bg-emerald-100 group-hover:text-emerald-900'
                                 }`}
                               >
-                                {isSelected && <span>🖍️</span>}
-                                <span>{off.office_name}</span>
-                              </span>
+                                {isSelected ? '✓' : <Building className="w-4 h-4" />}
+                              </div>
 
-                              {isSelected && (
-                                <span className="text-3xs font-black text-emerald-950 bg-emerald-200 border border-emerald-300 px-2 py-0.5 rounded shadow-2xs">
-                                  ★ مُظلل ومُختار
-                                </span>
+                              <div>
+                                <div className="text-xs font-bold text-stone-900 flex flex-wrap items-center gap-2">
+                                  {/* Office Name with green highlighter effect when clicked */}
+                                  <span
+                                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-black transition-all ${
+                                      isSelected
+                                        ? 'bg-emerald-700 text-white ring-2 ring-emerald-800 shadow-xs'
+                                        : 'text-stone-900 group-hover:bg-emerald-100/80 group-hover:text-emerald-950'
+                                    }`}
+                                  >
+                                    {isSelected && <span>🖍️</span>}
+                                    <span>{off.office_name}</span>
+                                  </span>
+
+                                  {isSelected && (
+                                    <span className="text-3xs font-black text-emerald-900 bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded shadow-2xs">
+                                      ★ مُظلل ومُختار
+                                    </span>
+                                  )}
+                                </div>
+
+                                <div className="text-2xs text-stone-600 mt-1">
+                                  كود: <span className="font-mono font-bold text-stone-900">{off.office_code}</span> | المحافظة: {off.governorate_district} | المدير: {off.office_manager_name || 'غير مسجل'}
+                                </div>
+                              </div>
+                            </div>
+
+                            <div className="shrink-0 mr-auto sm:mr-0">
+                              {isSelected ? (
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    setCurrentStep(1);
+                                  }}
+                                  className="flex items-center gap-1.5 text-xs font-bold text-white bg-emerald-800 hover:bg-emerald-900 px-3.5 py-1.5 rounded-lg shadow-xs transition-colors"
+                                >
+                                  <CheckCircle2 className="w-4 h-4 text-amber-300" />
+                                  <span>تأكيد ومتابعة ←</span>
+                                </button>
+                              ) : (
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    handleSelectOffice(off, false);
+                                  }}
+                                  className="text-2xs font-semibold text-stone-600 group-hover:text-amber-950 bg-stone-100 group-hover:bg-amber-200/80 px-3 py-1.5 rounded-lg border border-stone-200 group-hover:border-amber-400 transition-colors shadow-2xs"
+                                >
+                                  تظليل واختيار هذا المكتب
+                                </button>
                               )}
                             </div>
-
-                            <div className="text-2xs text-stone-600 mt-1">
-                              كود: <span className="font-mono font-bold text-stone-900">{off.office_code}</span> | المحافظة: {off.governorate_district} | المدير: {off.office_manager_name || 'غير مسجل'}
-                            </div>
                           </div>
-                        </div>
-
-                        <div className="shrink-0 mr-auto sm:mr-0">
-                          {isSelected ? (
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setCurrentStep(1);
-                              }}
-                              className="flex items-center gap-1.5 text-xs font-bold text-white bg-emerald-800 hover:bg-emerald-900 px-3.5 py-1.5 rounded-lg shadow-xs transition-colors"
-                            >
-                              <CheckCircle2 className="w-4 h-4 text-amber-300" />
-                              <span>تأكيد ومتابعة ←</span>
-                            </button>
-                          ) : (
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                handleSelectOffice(off, false);
-                              }}
-                              className="text-2xs font-semibold text-stone-600 group-hover:text-amber-950 bg-stone-100 group-hover:bg-amber-200/80 px-3 py-1.5 rounded-lg border border-stone-200 group-hover:border-amber-400 transition-colors shadow-2xs"
-                            >
-                              تظليل واختيار هذا المكتب
-                            </button>
-                          )}
-                        </div>
-                      </div>
-                    );
-                  })
-                )}
-              </div>
+                        );
+                      })
+                    )}
+                  </div>
+                </div>
+              )}
             </div>
 
             <div className="pt-3 border-t border-stone-200 flex items-center justify-between">

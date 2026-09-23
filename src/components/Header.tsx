@@ -5,11 +5,12 @@ import {
   Table as TableIcon,
   Download,
   FileSpreadsheet,
+  Compass,
 } from 'lucide-react';
 
 interface HeaderProps {
-  activeTab: 'survey' | 'dashboard' | 'responses';
-  setActiveTab: (tab: 'survey' | 'dashboard' | 'responses') => void;
+  activeTab: 'survey' | 'dashboard' | 'kpis' | 'responses';
+  setActiveTab: (tab: 'survey' | 'dashboard' | 'kpis' | 'responses') => void;
   onExportExcel: () => void;
   onExportCsv: () => void;
 }
@@ -40,7 +41,7 @@ export const Header: React.FC<HeaderProps> = ({
         <nav className="hidden md:flex items-center p-1 bg-stone-100/90 border border-stone-200/90 rounded-xl shadow-2xs gap-1">
           <button
             onClick={() => setActiveTab('survey')}
-            className={`flex items-center gap-2 px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all ${
+            className={`flex items-center gap-2 px-3 py-1.5 text-xs font-bold rounded-lg transition-all ${
               activeTab === 'survey'
                 ? 'bg-emerald-800 text-white shadow-xs ring-1 ring-emerald-900/20'
                 : 'text-stone-600 hover:text-emerald-950 hover:bg-white/90'
@@ -52,14 +53,14 @@ export const Header: React.FC<HeaderProps> = ({
 
           <button
             onClick={() => setActiveTab('dashboard')}
-            className={`flex items-center gap-2 px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all ${
+            className={`flex items-center gap-2 px-3 py-1.5 text-xs font-bold rounded-lg transition-all ${
               activeTab === 'dashboard'
                 ? 'bg-emerald-800 text-white shadow-xs ring-1 ring-emerald-900/20'
                 : 'text-stone-600 hover:text-emerald-950 hover:bg-white/90'
             }`}
           >
             <LayoutDashboard className={`w-3.5 h-3.5 ${activeTab === 'dashboard' ? 'text-amber-300' : 'text-stone-400'}`} />
-            <span>لوحة المؤشرات</span>
+            <span>لوحة التحليل</span>
             <span
               className={`text-3xs px-1.5 py-0.5 rounded-full font-semibold flex items-center gap-1 ${
                 activeTab === 'dashboard'
@@ -73,8 +74,23 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
 
           <button
+            onClick={() => setActiveTab('kpis')}
+            className={`flex items-center gap-2 px-3 py-1.5 text-xs font-bold rounded-lg transition-all ${
+              activeTab === 'kpis'
+                ? 'bg-emerald-800 text-white shadow-xs ring-1 ring-emerald-900/20'
+                : 'text-stone-600 hover:text-emerald-950 hover:bg-white/90'
+            }`}
+          >
+            <Compass className={`w-3.5 h-3.5 ${activeTab === 'kpis' ? 'text-amber-300' : 'text-stone-400'}`} />
+            <span>مؤشرات الأداء (KPIs)</span>
+            <span className={`text-3xs px-1.5 py-0.5 rounded-full font-bold ${activeTab === 'kpis' ? 'bg-amber-400 text-emerald-950' : 'bg-emerald-100 text-emerald-800'}`}>
+              6 محاور
+            </span>
+          </button>
+
+          <button
             onClick={() => setActiveTab('responses')}
-            className={`flex items-center gap-2 px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all ${
+            className={`flex items-center gap-2 px-3 py-1.5 text-xs font-bold rounded-lg transition-all ${
               activeTab === 'responses'
                 ? 'bg-emerald-800 text-white shadow-xs ring-1 ring-emerald-900/20'
                 : 'text-stone-600 hover:text-emerald-950 hover:bg-white/90'
@@ -120,7 +136,7 @@ export const Header: React.FC<HeaderProps> = ({
       <div className="flex md:hidden border-t border-stone-200 bg-stone-50 p-1.5 overflow-x-auto gap-1.5 justify-around">
         <button
           onClick={() => setActiveTab('survey')}
-          className={`flex-1 flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs rounded-lg whitespace-nowrap transition-all ${
+          className={`flex-1 flex items-center justify-center gap-1.5 px-2.5 py-1.5 text-xs rounded-lg whitespace-nowrap transition-all ${
             activeTab === 'survey'
               ? 'bg-emerald-800 text-white font-bold shadow-xs'
               : 'text-stone-700 bg-white border border-stone-200 font-medium'
@@ -132,19 +148,31 @@ export const Header: React.FC<HeaderProps> = ({
 
         <button
           onClick={() => setActiveTab('dashboard')}
-          className={`flex-1 flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs rounded-lg whitespace-nowrap transition-all ${
+          className={`flex-1 flex items-center justify-center gap-1.5 px-2.5 py-1.5 text-xs rounded-lg whitespace-nowrap transition-all ${
             activeTab === 'dashboard'
               ? 'bg-emerald-800 text-white font-bold shadow-xs'
               : 'text-stone-700 bg-white border border-stone-200 font-medium'
           }`}
         >
           <LayoutDashboard className="w-3.5 h-3.5" />
-          <span>المؤشرات</span>
+          <span>اللوحة</span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab('kpis')}
+          className={`flex-1 flex items-center justify-center gap-1.5 px-2.5 py-1.5 text-xs rounded-lg whitespace-nowrap transition-all ${
+            activeTab === 'kpis'
+              ? 'bg-emerald-800 text-white font-bold shadow-xs'
+              : 'text-stone-700 bg-white border border-stone-200 font-medium'
+          }`}
+        >
+          <Compass className="w-3.5 h-3.5" />
+          <span>KPIs</span>
         </button>
 
         <button
           onClick={() => setActiveTab('responses')}
-          className={`flex-1 flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs rounded-lg whitespace-nowrap transition-all ${
+          className={`flex-1 flex items-center justify-center gap-1.5 px-2.5 py-1.5 text-xs rounded-lg whitespace-nowrap transition-all ${
             activeTab === 'responses'
               ? 'bg-emerald-800 text-white font-bold shadow-xs'
               : 'text-stone-700 bg-white border border-stone-200 font-medium'
@@ -157,3 +185,4 @@ export const Header: React.FC<HeaderProps> = ({
     </header>
   );
 };
+
