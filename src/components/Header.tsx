@@ -1,0 +1,159 @@
+import React from 'react';
+import {
+  FileText,
+  LayoutDashboard,
+  Table as TableIcon,
+  Download,
+  FileSpreadsheet,
+} from 'lucide-react';
+
+interface HeaderProps {
+  activeTab: 'survey' | 'dashboard' | 'responses';
+  setActiveTab: (tab: 'survey' | 'dashboard' | 'responses') => void;
+  onExportExcel: () => void;
+  onExportCsv: () => void;
+}
+
+export const Header: React.FC<HeaderProps> = ({
+  activeTab,
+  setActiveTab,
+  onExportExcel,
+  onExportCsv,
+}) => {
+  return (
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        {/* Zone 1: Brand & Logo */}
+        <div className="flex items-center gap-3 shrink-0">
+          <div className="w-9 h-9 rounded-lg bg-emerald-800 text-amber-400 flex items-center justify-center font-bold text-lg shadow-sm">
+            EG
+          </div>
+          <button
+            onClick={() => setActiveTab('survey')}
+            className="text-right text-base sm:text-lg font-bold tracking-tight text-emerald-950 hover:text-emerald-800 transition-colors whitespace-nowrap"
+          >
+            البريد المصري — استطلاع وحصر المكاتب
+          </button>
+        </div>
+
+        {/* Zone 2: Executive Segmented Navigation Bar */}
+        <nav className="hidden md:flex items-center p-1 bg-stone-100/90 border border-stone-200/90 rounded-xl shadow-2xs gap-1">
+          <button
+            onClick={() => setActiveTab('survey')}
+            className={`flex items-center gap-2 px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all ${
+              activeTab === 'survey'
+                ? 'bg-emerald-800 text-white shadow-xs ring-1 ring-emerald-900/20'
+                : 'text-stone-600 hover:text-emerald-950 hover:bg-white/90'
+            }`}
+          >
+            <FileText className={`w-3.5 h-3.5 ${activeTab === 'survey' ? 'text-amber-300' : 'text-stone-400'}`} />
+            <span>استمارة الاستبيان</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab('dashboard')}
+            className={`flex items-center gap-2 px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all ${
+              activeTab === 'dashboard'
+                ? 'bg-emerald-800 text-white shadow-xs ring-1 ring-emerald-900/20'
+                : 'text-stone-600 hover:text-emerald-950 hover:bg-white/90'
+            }`}
+          >
+            <LayoutDashboard className={`w-3.5 h-3.5 ${activeTab === 'dashboard' ? 'text-amber-300' : 'text-stone-400'}`} />
+            <span>لوحة المؤشرات</span>
+            <span
+              className={`text-3xs px-1.5 py-0.5 rounded-full font-semibold flex items-center gap-1 ${
+                activeTab === 'dashboard'
+                  ? 'bg-emerald-900/90 text-amber-200'
+                  : 'bg-stone-200 text-stone-600'
+              }`}
+            >
+              <span className={`w-1.5 h-1.5 rounded-full ${activeTab === 'dashboard' ? 'bg-amber-300 animate-pulse' : 'bg-stone-400'}`} />
+              <span>مباشر</span>
+            </span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab('responses')}
+            className={`flex items-center gap-2 px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all ${
+              activeTab === 'responses'
+                ? 'bg-emerald-800 text-white shadow-xs ring-1 ring-emerald-900/20'
+                : 'text-stone-600 hover:text-emerald-950 hover:bg-white/90'
+            }`}
+          >
+            <TableIcon className={`w-3.5 h-3.5 ${activeTab === 'responses' ? 'text-amber-300' : 'text-stone-400'}`} />
+            <span>سجل الاستجابات</span>
+            <span
+              className={`text-3xs px-1.5 py-0.5 rounded-full font-mono font-bold ${
+                activeTab === 'responses'
+                  ? 'bg-emerald-900/90 text-amber-200'
+                  : 'bg-emerald-100 text-emerald-800'
+              }`}
+            >
+              1,000
+            </span>
+          </button>
+        </nav>
+
+        {/* Zone 3: Direct Export Actions */}
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            onClick={onExportCsv}
+            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-emerald-950 bg-stone-100 hover:bg-stone-200 border border-stone-300 rounded-lg transition-colors whitespace-nowrap"
+            title="تصدير ملف CSV"
+          >
+            <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-800" />
+            <span>تصدير CSV</span>
+          </button>
+
+          <button
+            onClick={onExportExcel}
+            className="flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-emerald-800 hover:bg-emerald-900 rounded-lg transition-colors shadow-xs whitespace-nowrap"
+            title="تصدير التقرير الكامل بصيغة Excel"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>تصدير Excel</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile nav bar */}
+      <div className="flex md:hidden border-t border-stone-200 bg-stone-50 p-1.5 overflow-x-auto gap-1.5 justify-around">
+        <button
+          onClick={() => setActiveTab('survey')}
+          className={`flex-1 flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs rounded-lg whitespace-nowrap transition-all ${
+            activeTab === 'survey'
+              ? 'bg-emerald-800 text-white font-bold shadow-xs'
+              : 'text-stone-700 bg-white border border-stone-200 font-medium'
+          }`}
+        >
+          <FileText className="w-3.5 h-3.5" />
+          <span>الاستمارة</span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab('dashboard')}
+          className={`flex-1 flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs rounded-lg whitespace-nowrap transition-all ${
+            activeTab === 'dashboard'
+              ? 'bg-emerald-800 text-white font-bold shadow-xs'
+              : 'text-stone-700 bg-white border border-stone-200 font-medium'
+          }`}
+        >
+          <LayoutDashboard className="w-3.5 h-3.5" />
+          <span>المؤشرات</span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab('responses')}
+          className={`flex-1 flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs rounded-lg whitespace-nowrap transition-all ${
+            activeTab === 'responses'
+              ? 'bg-emerald-800 text-white font-bold shadow-xs'
+              : 'text-stone-700 bg-white border border-stone-200 font-medium'
+          }`}
+        >
+          <TableIcon className="w-3.5 h-3.5" />
+          <span>الاستجابات</span>
+        </button>
+      </div>
+    </header>
+  );
+};

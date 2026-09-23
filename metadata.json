@@ -1,0 +1,10 @@
+{
+  "name": "Egyptian Post Offices - Comprehensive Survey System",
+  "description": "منظومة الاستطلاع الميداني والحصر الشامل للمكاتب البريدية التابعة للبريد المصري - إدارة الاستبيان والتحليل الجغرافي والديموغرافي ولوحة التحكم التنفيذية",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
