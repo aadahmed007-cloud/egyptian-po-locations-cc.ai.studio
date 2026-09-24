@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   FileText,
   LayoutDashboard,
@@ -6,11 +6,15 @@ import {
   Download,
   FileSpreadsheet,
   Compass,
+  BookOpen,
+  Layers,
 } from 'lucide-react';
+import { SurveyCategoriesGuideModal } from './SurveyCategoriesGuideModal';
+import { EgyptPostLogo } from './EgyptPostLogo';
 
 interface HeaderProps {
-  activeTab: 'survey' | 'dashboard' | 'kpis' | 'responses';
-  setActiveTab: (tab: 'survey' | 'dashboard' | 'kpis' | 'responses') => void;
+  activeTab: 'survey' | 'dashboard' | 'kpis' | 'responses' | 'guide';
+  setActiveTab: (tab: 'survey' | 'dashboard' | 'kpis' | 'responses' | 'guide') => void;
   onExportExcel: () => void;
   onExportCsv: () => void;
 }
@@ -21,19 +25,24 @@ export const Header: React.FC<HeaderProps> = ({
   onExportExcel,
   onExportCsv,
 }) => {
+  const [isGuideOpen, setIsGuideOpen] = useState(false);
+
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         {/* Zone 1: Brand & Logo */}
         <div className="flex items-center gap-3 shrink-0">
-          <div className="w-9 h-9 rounded-lg bg-emerald-800 text-amber-400 flex items-center justify-center font-bold text-lg shadow-sm">
-            EG
-          </div>
+          <EgyptPostLogo size="md" />
           <button
             onClick={() => setActiveTab('survey')}
-            className="text-right text-base sm:text-lg font-bold tracking-tight text-emerald-950 hover:text-emerald-800 transition-colors whitespace-nowrap"
+            className="text-right flex flex-col text-emerald-950 hover:text-emerald-800 transition-colors whitespace-nowrap"
           >
-            البريد المصري — استطلاع وحصر المكاتب
+            <span className="text-base sm:text-lg font-extrabold tracking-tight leading-tight">
+              البريد المصري
+            </span>
+            <span className="text-2xs font-semibold text-emerald-700 leading-tight">
+              منظومة استطلاع وحصر المكاتب
+            </span>
           </button>
         </div>
 
@@ -83,8 +92,20 @@ export const Header: React.FC<HeaderProps> = ({
           >
             <Compass className={`w-3.5 h-3.5 ${activeTab === 'kpis' ? 'text-amber-300' : 'text-stone-400'}`} />
             <span>مؤشرات الأداء (KPIs)</span>
-            <span className={`text-3xs px-1.5 py-0.5 rounded-full font-bold ${activeTab === 'kpis' ? 'bg-amber-400 text-emerald-950' : 'bg-emerald-100 text-emerald-800'}`}>
-              6 محاور
+          </button>
+
+          <button
+            onClick={() => setActiveTab('guide')}
+            className={`flex items-center gap-2 px-3 py-1.5 text-xs font-bold rounded-lg transition-all ${
+              activeTab === 'guide'
+                ? 'bg-emerald-800 text-white shadow-xs ring-1 ring-emerald-900/20'
+                : 'text-stone-600 hover:text-emerald-950 hover:bg-white/90'
+            }`}
+          >
+            <BookOpen className={`w-3.5 h-3.5 ${activeTab === 'guide' ? 'text-amber-300' : 'text-stone-400'}`} />
+            <span>دليل الفئات السبعة</span>
+            <span className={`text-3xs px-1.5 py-0.5 rounded-full font-bold ${activeTab === 'guide' ? 'bg-amber-400 text-emerald-950' : 'bg-emerald-100 text-emerald-800'}`}>
+              7 فئات
             </span>
           </button>
 
@@ -110,8 +131,18 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
         </nav>
 
-        {/* Zone 3: Direct Export Actions */}
+        {/* Zone 3: Direct Actions & Guide */}
         <div className="flex items-center gap-2 shrink-0">
+          <button
+            onClick={() => setIsGuideOpen(true)}
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-emerald-900 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300/80 rounded-lg transition-colors whitespace-nowrap shadow-2xs"
+            title="دليل الفئات والمحاور السبعة المعتمدة للاستبيان"
+          >
+            <BookOpen className="w-3.5 h-3.5 text-emerald-700" />
+            <span className="hidden sm:inline">دليل الفئات السبعة</span>
+            <span className="sm:hidden">الدليل</span>
+          </button>
+
           <button
             onClick={onExportCsv}
             className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-emerald-950 bg-stone-100 hover:bg-stone-200 border border-stone-300 rounded-lg transition-colors whitespace-nowrap"
@@ -131,6 +162,12 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
         </div>
       </div>
+
+      {/* Categories Guide Modal */}
+      <SurveyCategoriesGuideModal
+        isOpen={isGuideOpen}
+        onClose={() => setIsGuideOpen(false)}
+      />
 
       {/* Mobile nav bar */}
       <div className="flex md:hidden border-t border-stone-200 bg-stone-50 p-1.5 overflow-x-auto gap-1.5 justify-around">
@@ -168,6 +205,18 @@ export const Header: React.FC<HeaderProps> = ({
         >
           <Compass className="w-3.5 h-3.5" />
           <span>KPIs</span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab('guide')}
+          className={`flex-1 flex items-center justify-center gap-1.5 px-2.5 py-1.5 text-xs rounded-lg whitespace-nowrap transition-all ${
+            activeTab === 'guide'
+              ? 'bg-emerald-800 text-white font-bold shadow-xs'
+              : 'text-stone-700 bg-white border border-stone-200 font-medium'
+          }`}
+        >
+          <BookOpen className="w-3.5 h-3.5" />
+          <span>الدليل</span>
         </button>
 
         <button

@@ -27,6 +27,7 @@ import {
   Info,
   RefreshCw,
 } from 'lucide-react';
+import { EgyptPostLogo } from './EgyptPostLogo';
 
 interface KPIMetricDefinition {
   id: string;
@@ -544,9 +545,7 @@ export const KPIMetricsHub: React.FC<KPIMetricsHubProps> = ({ onExportExcel }) =
         <div className="absolute top-0 left-0 -mt-10 -ml-10 w-48 h-48 bg-amber-400/10 rounded-full blur-3xl pointer-events-none" />
         <div className="flex flex-wrap items-center justify-between gap-4 relative z-10">
           <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-xl bg-amber-400 text-emerald-950 flex items-center justify-center font-black shadow-md shrink-0">
-              <Compass className="w-7 h-7" />
-            </div>
+            <EgyptPostLogo size="lg" className="shadow-md" />
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-base sm:text-xl font-black tracking-tight text-white">

@@ -101,6 +101,15 @@ export const DATA_DICTIONARY: DataDictionaryEntry[] = [
     required: true,
     validation: 'مبنى منفصل | داخل مبنى سكني | داخل مبنى إداري | داخل مجمع خدمي',
   },
+  {
+    variable: 'operational_status',
+    arabic_question: 'الحالة التشغيلية للمكتب (نشط / تحت الصيانة / مغلق مؤقتاً)',
+    section: 'القسم الأول: البيانات الأساسية',
+    data_type: 'String',
+    input_type: 'Radio',
+    required: true,
+    validation: 'نشط | تحت الصيانة | مغلق مؤقتاً',
+  },
 
   // القسم الثاني: الموقع الجغرافي والبيئة المحيطة
   {

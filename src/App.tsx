@@ -4,10 +4,13 @@ import { SurveyWizard } from './components/SurveyWizard';
 import { AdminDashboard } from './components/AdminDashboard';
 import { KPIMetricsHub } from './components/KPIMetricsHub';
 import { ResponsesTable } from './components/ResponsesTable';
+import { SurveyCategoriesView } from './components/SurveyCategoriesView';
+import { EgyptPostLogo } from './components/EgyptPostLogo';
 import { SurveyResponseRecord } from './types/survey';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'survey' | 'dashboard' | 'kpis' | 'responses'>('survey');
+  const [activeTab, setActiveTab] = useState<'survey' | 'dashboard' | 'kpis' | 'responses' | 'guide'>('survey');
+  const [wizardTargetStep, setWizardTargetStep] = useState<number | undefined>(undefined);
 
   const handleExportExcel = () => {
     window.location.href = '/api/export/excel';
@@ -19,6 +22,11 @@ export default function App() {
 
   const handleSurveySubmitted = (_record: SurveyResponseRecord) => {
     // Keep user on the success screen of SurveyWizard
+  };
+
+  const handleStartSurveyCategory = (stepIndex: number) => {
+    setWizardTargetStep(stepIndex);
+    setActiveTab('survey');
   };
 
   return (
@@ -36,6 +44,7 @@ export default function App() {
         {activeTab === 'survey' && (
           <SurveyWizard
             onSurveySubmitted={handleSurveySubmitted}
+            targetStep={wizardTargetStep}
           />
         )}
 
@@ -51,6 +60,12 @@ export default function App() {
           />
         )}
 
+        {activeTab === 'guide' && (
+          <SurveyCategoriesView
+            onStartSurveyCategory={handleStartSurveyCategory}
+          />
+        )}
+
         {activeTab === 'responses' && (
           <ResponsesTable
             onExportExcel={handleExportExcel}
@@ -63,9 +78,7 @@ export default function App() {
       <footer className="bg-white border-t border-stone-200 py-4 text-center text-xs text-stone-500 shadow-2xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <div className="w-5 h-5 rounded bg-emerald-800 text-amber-400 font-bold text-3xs flex items-center justify-center">
-              EG
-            </div>
+            <EgyptPostLogo size="xs" />
             <span className="font-semibold text-emerald-950">البريد المصري — المنظومة الرقمية لحصر المكاتب البريدية ومسح الفرص التنافسية</span>
           </div>
           <span className="font-mono text-2xs text-stone-400 bg-stone-50 px-2 py-1 rounded border border-stone-200">

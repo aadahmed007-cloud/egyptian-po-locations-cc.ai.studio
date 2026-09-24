@@ -35,6 +35,7 @@ import {
 } from 'recharts';
 import { OfficesMap } from './OfficesMap';
 import { ResponseDetailsModal } from './ResponseDetailsModal';
+import { EgyptPostLogo } from './EgyptPostLogo';
 
 const CLASS_COLORS: Record<string, string> = {
   'رئيسي': '#064e3b',
@@ -43,6 +44,8 @@ const CLASS_COLORS: Record<string, string> = {
   'فئة ثالثة': '#d97706',
   'كشك بريدي': '#8b5cf6',
   'سيارة بريد متنقلة': '#ec4899',
+  'مكاتب بالنوادي': '#0d9488',
+  'مكاتب بالجامعات': '#6366f1',
 };
 const DEFAULT_CLASS_COLOR = '#10b981';
 
@@ -215,7 +218,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
   // Sector chart data
   const sectorChartData = stats.responses_by_sector.map(item => ({
-    sector: item.sector.replace('قطاع بريد ', ''),
+    sector: item.sector.replace('قطاع بريد ', '').replace('قطاع ', ''),
     count: item.count,
     percentage: Math.round((item.count / totalCompleted) * 100),
   }));
@@ -232,9 +235,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       {/* Top Banner & Actions */}
       <div className="flex flex-wrap items-center justify-between gap-4 bg-white border border-stone-200/90 rounded-xl p-4 sm:p-5 shadow-2xs">
         <div className="flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-xl bg-emerald-800 text-amber-400 flex items-center justify-center font-bold shadow-xs shrink-0">
-            <Activity className="w-5 h-5 text-amber-400" />
-          </div>
+          <EgyptPostLogo size="md" />
           <div>
             <div className="flex items-center gap-2">
               <h1 className="text-base sm:text-lg font-bold text-emerald-950">
@@ -534,16 +535,16 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 <Layers className="w-4 h-4" />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-stone-900">الاستجابات حسب القطاعات البريدية السبعة</h3>
+                <h3 className="text-sm font-bold text-stone-900">الاستجابات حسب قطاعات البريد المصري (8 قطاعات)</h3>
                 <p className="text-2xs text-stone-500">حصر المكاتب المعتمدة في كل قطاع إداري</p>
               </div>
             </div>
             <span className="text-xs font-mono font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-              7 قطاعات
+              8 قطاعات
             </span>
           </div>
 
-          <div className="h-64 w-full">
+          <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
                 data={sectorChartData}

@@ -129,6 +129,7 @@ app.get('/api/responses', (req: Request, res: Response) => {
       postal_area,
       office_class,
       status,
+      operational_status,
       competitor,
       distance_range,
     } = req.query;
@@ -140,6 +141,7 @@ app.get('/api/responses', (req: Request, res: Response) => {
       postal_area: postal_area as string,
       office_class: office_class as string,
       status: status as string,
+      operational_status: operational_status as string,
       competitor: competitor as string,
       distance_range: distance_range as string,
     });
@@ -224,13 +226,21 @@ app.get('/api/export/excel', (req: Request, res: Response) => {
       office_class,
       governorate,
       sector,
+      postal_area,
+      status,
+      operational_status,
+      distance_range,
       search,
     } = req.query;
 
     let responses = db.getResponses({
       governorate: governorate as string,
       sector: sector as string,
+      postal_area: postal_area as string,
       office_class: office_class as string,
+      status: status as string,
+      operational_status: operational_status as string,
+      distance_range: distance_range as string,
       search: search as string,
     });
 
@@ -255,6 +265,9 @@ app.get('/api/export/csv', (req: Request, res: Response) => {
       office_class,
       governorate,
       sector,
+      status,
+      operational_status,
+      distance_range,
       search,
     } = req.query;
 
@@ -262,6 +275,9 @@ app.get('/api/export/csv', (req: Request, res: Response) => {
       governorate: governorate as string,
       sector: sector as string,
       office_class: office_class as string,
+      status: status as string,
+      operational_status: operational_status as string,
+      distance_range: distance_range as string,
       search: search as string,
     });
 

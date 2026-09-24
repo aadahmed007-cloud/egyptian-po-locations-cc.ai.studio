@@ -144,6 +144,7 @@ class DatabaseEngine {
         office_internal_number: officeData.office_internal_number || '',
         office_class: officeData.office_class || 'فئة أولى',
         office_building_type: officeData.office_building_type || 'مبنى منفصل',
+        operational_status: officeData.operational_status || 'نشط',
         created_at: now,
         updated_at: now,
       };
@@ -170,6 +171,7 @@ class DatabaseEngine {
     postal_area?: string;
     office_class?: string;
     status?: string;
+    operational_status?: string;
     competitor?: string;
     distance_range?: string;
   }): SurveyResponseRecord[] {
@@ -190,6 +192,9 @@ class DatabaseEngine {
     if (filters?.status) {
       list = list.filter(r => r.status === filters.status);
     }
+    if (filters?.operational_status) {
+      list = list.filter(r => (r.answers?.operational_status || r.operational_status || 'نشط') === filters.operational_status);
+    }
     if (filters?.competitor) {
       list = list.filter(r => r.answers.nearby_competitors_exist === filters.competitor);
     }
@@ -197,9 +202,9 @@ class DatabaseEngine {
       list = list.filter(r => {
         const dist = r.answers.nearest_post_office_distance_km;
         if (filters.distance_range === 'unknown') {
-          return dist === null || r.answers.nearest_post_office_distance_known === false;
+          return dist === null || dist === undefined || isNaN(dist) || r.answers.nearest_post_office_distance_known === true;
         }
-        if (dist === null) return false;
+        if (dist === null || dist === undefined || isNaN(dist)) return false;
         if (filters.distance_range === '0-1') return dist <= 1;
         if (filters.distance_range === '1-3') return dist > 1 && dist <= 3;
         if (filters.distance_range === '3-5') return dist > 3 && dist <= 5;
@@ -253,6 +258,7 @@ class DatabaseEngine {
       office_internal_number: answers.office_internal_number || officeData.office_internal_number || '',
       office_class: answers.office_class || officeData.office_class || 'فئة أولى',
       office_building_type: answers.office_building_type || officeData.office_building_type || 'مبنى منفصل',
+      operational_status: answers.operational_status || officeData.operational_status || 'نشط',
     });
 
     const now = new Date().toISOString();
@@ -276,6 +282,7 @@ class DatabaseEngine {
       postal_sector: office.postal_sector,
       postal_area: office.postal_area,
       office_class: office.office_class,
+      operational_status: answers.operational_status || office.operational_status || 'نشط',
       manager_name: office.office_manager_name,
       manager_mobile: office.manager_mobile,
       started_at: answers.submission_date || now,
@@ -284,6 +291,7 @@ class DatabaseEngine {
       completion_duration_minutes: 20,
       answers: {
         ...answers,
+        operational_status: answers.operational_status || office.operational_status || 'نشط',
         submission_date: now,
       },
       created_at: now,
@@ -321,6 +329,7 @@ class DatabaseEngine {
       manager_mobile: answers.manager_mobile || '',
       office_class: answers.office_class || 'فئة أولى',
       office_building_type: answers.office_building_type || 'مبنى منفصل',
+      operational_status: answers.operational_status || 'نشط',
     });
 
     const draftRecord: SurveyResponseRecord = {
@@ -333,6 +342,7 @@ class DatabaseEngine {
       postal_sector: answers.postal_sector || '',
       postal_area: answers.postal_area || '',
       office_class: answers.office_class || 'فئة أولى',
+      operational_status: answers.operational_status || 'نشط',
       manager_name: answers.office_manager_name || '',
       manager_mobile: answers.manager_mobile || '',
       started_at: existing?.started_at || now,
@@ -395,6 +405,16 @@ class DatabaseEngine {
       .map(([office_class, count]) => ({ office_class, count }))
       .sort((a, b) => b.count - a.count);
 
+    // Responses by Operational Status
+    const opStatusMap = new Map<string, number>();
+    completedResponses.forEach(r => {
+      const st = r.answers?.operational_status || r.operational_status || 'نشط';
+      opStatusMap.set(st, (opStatusMap.get(st) || 0) + 1);
+    });
+    const responsesByOperationalStatus = Array.from(opStatusMap.entries())
+      .map(([status, count]) => ({ status, count }))
+      .sort((a, b) => b.count - a.count);
+
     // Distance distribution
     let distanceSum = 0;
     let distanceCount = 0;
@@ -402,7 +422,7 @@ class DatabaseEngine {
 
     completedResponses.forEach(r => {
       const d = r.answers.nearest_post_office_distance_km;
-      if (d === null || r.answers.nearest_post_office_distance_known === false) {
+      if (d === null || d === undefined || isNaN(d) || r.answers.nearest_post_office_distance_known === true) {
         distBuckets['غير محدد / لا أعلم']++;
       } else {
         distanceSum += d;
@@ -484,6 +504,7 @@ class DatabaseEngine {
       responses_by_governorate: responsesByGov,
       responses_by_sector: responsesBySector,
       responses_by_class: responsesByClass,
+      responses_by_operational_status: responsesByOperationalStatus,
       distance_distribution: distanceDistribution,
       avg_distance_km: avgDistance,
       customer_volume_distribution: customerVolumeDist,
@@ -518,6 +539,7 @@ class DatabaseEngine {
         'الرقم الداخلي': a.office_internal_number || '',
         'درجة المكتب': a.office_class,
         'طبيعة المبنى': a.office_building_type,
+        'الحالة التشغيلية للمكتب': a.operational_status || r.operational_status || 'نشط',
         'العنوان التفصيلي': a.office_detailed_address,
         'رابط خرائط جوجل': a.google_maps_url || '',
         'المسافة لأقرب مكتب (كم)': a.nearest_post_office_distance_km !== null ? a.nearest_post_office_distance_km : 'غير محدد',

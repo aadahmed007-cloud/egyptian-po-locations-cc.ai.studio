@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { SurveyResponseRecord } from '../types/survey';
-import { EGYPTIAN_GOVERNORATES, POSTAL_SECTORS, OFFICE_CLASSES } from '../data/governorates';
+import { EGYPTIAN_GOVERNORATES, POSTAL_SECTORS, POSTAL_AREAS, OFFICE_CLASSES } from '../data/governorates';
 import {
   Search,
   Filter,
@@ -13,8 +13,12 @@ import {
   Table as TableIcon,
   FileSpreadsheet,
   Sparkles,
+  Layers,
+  MapPin,
+  Activity,
 } from 'lucide-react';
 import { ResponseDetailsModal } from './ResponseDetailsModal';
+import { EgyptPostLogo } from './EgyptPostLogo';
 
 interface ResponsesTableProps {
   onExportExcel: () => void;
@@ -30,13 +34,17 @@ export const ResponsesTable: React.FC<ResponsesTableProps> = ({
   const [search, setSearch] = useState('');
   const [governorate, setGovernorate] = useState('');
   const [sector, setSector] = useState('');
+  const [postalArea, setPostalArea] = useState('');
   const [officeClass, setOfficeClass] = useState('');
   const [status, setStatus] = useState('');
+  const [operationalStatus, setOperationalStatus] = useState('');
   const [distanceRange, setDistanceRange] = useState('');
   const [highlightedOfficeCode, setHighlightedOfficeCode] = useState<string | null>(null);
   const [selectedResponse, setSelectedResponse] = useState<SurveyResponseRecord | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(25);
+
+  const availableAreas = sector ? POSTAL_AREAS[sector] || [] : Object.values(POSTAL_AREAS).flat();
 
   const fetchResponses = () => {
     setLoading(true);
@@ -44,8 +52,10 @@ export const ResponsesTable: React.FC<ResponsesTableProps> = ({
     if (search) params.append('search', search);
     if (governorate) params.append('governorate', governorate);
     if (sector) params.append('sector', sector);
+    if (postalArea) params.append('postal_area', postalArea);
     if (officeClass) params.append('office_class', officeClass);
     if (status) params.append('status', status);
+    if (operationalStatus) params.append('operational_status', operationalStatus);
     if (distanceRange) params.append('distance_range', distanceRange);
 
     fetch(`/api/responses?${params.toString()}`)
@@ -62,7 +72,7 @@ export const ResponsesTable: React.FC<ResponsesTableProps> = ({
 
   useEffect(() => {
     fetchResponses();
-  }, [governorate, sector, officeClass, status, distanceRange]);
+  }, [governorate, sector, postalArea, officeClass, status, operationalStatus, distanceRange]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -73,8 +83,10 @@ export const ResponsesTable: React.FC<ResponsesTableProps> = ({
     setSearch('');
     setGovernorate('');
     setSector('');
+    setPostalArea('');
     setOfficeClass('');
     setStatus('');
+    setOperationalStatus('');
     setDistanceRange('');
   };
 
@@ -83,8 +95,10 @@ export const ResponsesTable: React.FC<ResponsesTableProps> = ({
     if (search) params.append('search', search);
     if (governorate) params.append('governorate', governorate);
     if (sector) params.append('sector', sector);
+    if (postalArea) params.append('postal_area', postalArea);
     if (officeClass) params.append('office_class', officeClass);
     if (status) params.append('status', status);
+    if (operationalStatus) params.append('operational_status', operationalStatus);
     if (distanceRange) params.append('distance_range', distanceRange);
     window.location.href = `/api/export/excel?${params.toString()}`;
   };
@@ -94,14 +108,12 @@ export const ResponsesTable: React.FC<ResponsesTableProps> = ({
       {/* Top Banner & Actions */}
       <div className="flex flex-wrap items-center justify-between gap-4 bg-white border border-stone-200/90 rounded-xl p-4 sm:p-5 shadow-2xs">
         <div className="flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-xl bg-emerald-800 text-amber-400 flex items-center justify-center font-bold shadow-xs shrink-0">
-            <TableIcon className="w-5 h-5 text-amber-400" />
-          </div>
+          <EgyptPostLogo size="md" />
           <div>
             <div className="flex items-center gap-2">
               <h1 className="text-base sm:text-lg font-bold text-emerald-950">سجل استجابات المكاتب البريدية</h1>
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-3xs font-mono font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
-                1,000 استبيان معتمد
+                {responses.length.toLocaleString('ar-EG')} استبيان مسجل
               </span>
             </div>
             <p className="text-xs text-stone-500 mt-0.5">
@@ -159,7 +171,7 @@ export const ResponsesTable: React.FC<ResponsesTableProps> = ({
           </button>
         </form>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 pt-1 text-xs">
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 pt-1 text-xs">
           {/* Governorate */}
           <select
             value={governorate}
@@ -175,12 +187,27 @@ export const ResponsesTable: React.FC<ResponsesTableProps> = ({
           {/* Sector */}
           <select
             value={sector}
-            onChange={e => setSector(e.target.value)}
+            onChange={e => {
+              setSector(e.target.value);
+              setPostalArea('');
+            }}
             className="px-2 py-1.5 border rounded-md bg-stone-50 text-stone-700"
           >
-            <option value="">جميع القطاعات</option>
+            <option value="">جميع القطاعات (8)</option>
             {POSTAL_SECTORS.map(s => (
               <option key={s} value={s}>{s}</option>
+            ))}
+          </select>
+
+          {/* Postal Area */}
+          <select
+            value={postalArea}
+            onChange={e => setPostalArea(e.target.value)}
+            className="px-2 py-1.5 border rounded-md bg-stone-50 text-stone-700"
+          >
+            <option value="">جميع المناطق البريدية (38)</option>
+            {availableAreas.map(a => (
+              <option key={a} value={a}>{a}</option>
             ))}
           </select>
 
@@ -196,13 +223,25 @@ export const ResponsesTable: React.FC<ResponsesTableProps> = ({
             ))}
           </select>
 
+          {/* Operational Status */}
+          <select
+            value={operationalStatus}
+            onChange={e => setOperationalStatus(e.target.value)}
+            className="px-2 py-1.5 border rounded-md bg-stone-50 text-stone-700"
+          >
+            <option value="">الحالة التشغيلية</option>
+            <option value="نشط">نشط (يعمل)</option>
+            <option value="تحت الصيانة">تحت الصيانة</option>
+            <option value="مغلق مؤقتاً">مغلق مؤقتاً</option>
+          </select>
+
           {/* Status */}
           <select
             value={status}
             onChange={e => setStatus(e.target.value)}
             className="px-2 py-1.5 border rounded-md bg-stone-50 text-stone-700"
           >
-            <option value="">جميع الحالات</option>
+            <option value="">حالة الاستبيان</option>
             <option value="completed">مكتمل ومعتمد</option>
             <option value="draft">مسودة</option>
           </select>
@@ -213,8 +252,8 @@ export const ResponsesTable: React.FC<ResponsesTableProps> = ({
             onChange={e => setDistanceRange(e.target.value)}
             className="px-2 py-1.5 border rounded-md bg-stone-50 text-stone-700"
           >
-            <option value="">نطاق المسافة لأقرب مكتب</option>
-            <option value="0-1">أقل من أو يساوي 1 كم</option>
+            <option value="">المسافة لأقرب مكتب</option>
+            <option value="0-1">أقل من 1 كم</option>
             <option value="1-3">من 1 إلى 3 كم</option>
             <option value="3-5">من 3 إلى 5 كم</option>
             <option value="5+">أكثر من 5 كم</option>
@@ -349,11 +388,30 @@ export const ResponsesTable: React.FC<ResponsesTableProps> = ({
                           </button>
                         </div>
                       </td>
-                      <td className="py-3 px-4 text-stone-600">{r.governorate}</td>
                       <td className="py-3 px-4">
-                        <span className="px-2 py-0.5 rounded text-2xs bg-stone-100 text-stone-700 font-medium border border-stone-200">
-                          {r.office_class}
-                        </span>
+                        <div className="font-bold text-stone-800">{r.governorate}</div>
+                        <div className="text-3xs text-emerald-800 font-semibold">{r.postal_sector}</div>
+                        <div className="text-3xs text-stone-500 truncate max-w-[140px]" title={r.postal_area}>{r.postal_area}</div>
+                      </td>
+                      <td className="py-3 px-4">
+                        <div className="flex flex-col gap-1 items-start">
+                          <span className="px-2 py-0.5 rounded text-2xs bg-stone-100 text-stone-700 font-medium border border-stone-200">
+                            {r.office_class}
+                          </span>
+                          {r.operational_status === 'تحت الصيانة' ? (
+                            <span className="px-1.5 py-0.5 rounded text-3xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+                              تحت الصيانة
+                            </span>
+                          ) : r.operational_status === 'مغلق مؤقتاً' ? (
+                            <span className="px-1.5 py-0.5 rounded text-3xs font-semibold bg-rose-50 text-rose-800 border border-rose-200">
+                              مغلق مؤقتاً
+                            </span>
+                          ) : (
+                            <span className="px-1.5 py-0.5 rounded text-3xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                              نشط
+                            </span>
+                          )}
+                        </div>
                       </td>
                       <td className="py-3 px-4 font-mono tabular-nums">
                         {dist !== null && r.answers.nearest_post_office_distance_known !== false

@@ -7,7 +7,9 @@ import {
   EGYPTIAN_GOVERNORATES,
   POSTAL_SECTORS,
   POSTAL_AREAS,
+  GOVERNORATE_POSTAL_MAPPING,
   OFFICE_CLASSES,
+  OFFICE_OPERATIONAL_STATUSES,
   OFFICE_BUILDING_TYPES,
   SURROUNDING_AREA_CHOICES,
   COMMERCIAL_ENVIRONMENT_CHOICES,
@@ -165,7 +167,19 @@ export const SectionBasic: React.FC<SectionProps> = ({ data, updateData, errors 
           </label>
           <select
             value={data.governorate_district}
-            onChange={e => updateData({ governorate_district: e.target.value })}
+            onChange={e => {
+              const gov = e.target.value;
+              const mapping = GOVERNORATE_POSTAL_MAPPING[gov];
+              if (mapping && !data.postal_sector) {
+                updateData({
+                  governorate_district: gov,
+                  postal_sector: mapping.sector,
+                  postal_area: mapping.areas[0] || '',
+                });
+              } else {
+                updateData({ governorate_district: gov });
+              }
+            }}
             className="w-full px-3 py-2 text-sm border rounded-md bg-white"
           >
             <option value="">-- اختر المحافظة --</option>
@@ -223,7 +237,7 @@ export const SectionBasic: React.FC<SectionProps> = ({ data, updateData, errors 
           <label className="block text-xs font-semibold text-stone-700 mb-1">
             3.9 درجة المكتب / الفئة <span className="text-red-500">*</span>
           </label>
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             {OFFICE_CLASSES.map(cls => (
               <label
                 key={cls}
@@ -271,6 +285,60 @@ export const SectionBasic: React.FC<SectionProps> = ({ data, updateData, errors 
             ))}
           </div>
           {errors.office_building_type && <p className="text-xs text-red-500 mt-1">{errors.office_building_type}</p>}
+        </div>
+
+        <div className="md:col-span-2">
+          <label className="block text-xs font-semibold text-stone-700 mb-1">
+            3.11 الحالة التشغيلية للمكتب (Operational Status) <span className="text-red-500">*</span>
+          </label>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            {OFFICE_OPERATIONAL_STATUSES.map(st => {
+              const isSelected = data.operational_status === st;
+              const isGreen = st === 'نشط';
+              const isYellow = st === 'تحت الصيانة';
+              const isRed = st === 'مغلق مؤقتاً';
+
+              return (
+                <label
+                  key={st}
+                  className={`flex items-start gap-2.5 p-3 rounded-xl border text-xs cursor-pointer transition-all ${
+                    isSelected
+                      ? isGreen
+                        ? 'bg-emerald-50/90 border-emerald-600 text-emerald-950 font-bold ring-2 ring-emerald-500/30 shadow-xs'
+                        : isYellow
+                        ? 'bg-amber-50/90 border-amber-500 text-amber-950 font-bold ring-2 ring-amber-500/30 shadow-xs'
+                        : 'bg-rose-50/90 border-rose-500 text-rose-950 font-bold ring-2 ring-rose-500/30 shadow-xs'
+                      : 'bg-white border-stone-200 text-stone-700 hover:border-stone-300 hover:bg-stone-50/60'
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="operational_status"
+                    value={st}
+                    checked={isSelected}
+                    onChange={() => updateData({ operational_status: st })}
+                    className="mt-0.5 text-emerald-700"
+                  />
+                  <div className="space-y-0.5">
+                    <div className="flex items-center gap-1.5 font-bold">
+                      <span
+                        className={`w-2 h-2 rounded-full ${
+                          isGreen ? 'bg-emerald-600' : isYellow ? 'bg-amber-500' : 'bg-rose-600'
+                        }`}
+                      />
+                      <span>{st}</span>
+                    </div>
+                    <p className="text-3xs text-stone-500 font-normal">
+                      {isGreen && 'يعمل بكامل طاقته التشغيلية والخدمية للمواطنين'}
+                      {isYellow && 'تطوير إنشائي / صيانة شبكات وأنظمة وأجهزة'}
+                      {isRed && 'توقف مؤقت / نقل مقر / إجراءات أمنية أو طارئة'}
+                    </p>
+                  </div>
+                </label>
+              );
+            })}
+          </div>
+          {errors.operational_status && <p className="text-xs text-red-500 mt-1">{errors.operational_status}</p>}
         </div>
       </div>
     </div>

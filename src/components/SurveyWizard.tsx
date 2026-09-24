@@ -21,6 +21,8 @@ import {
   SectionB2BAndSubmit,
 } from './survey/SurveySectionsPart3';
 import { SurveyOfficeQuickSearchMap } from './survey/SurveyOfficeQuickSearchMap';
+import { SurveyCategoriesGuideModal } from './SurveyCategoriesGuideModal';
+import { EgyptPostLogo } from './EgyptPostLogo';
 import {
   CheckCircle,
   CheckCircle2,
@@ -37,12 +39,15 @@ import {
   MapPin,
   List,
   Compass,
+  BookOpen,
+  Layers,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 interface SurveyWizardProps {
   onSurveySubmitted?: (record: SurveyResponseRecord) => void;
   onOpenScanner?: () => void;
+  targetStep?: number;
 }
 
 const INITIAL_DATA: SurveyData = {
@@ -57,6 +62,7 @@ const INITIAL_DATA: SurveyData = {
   office_internal_number: '',
   office_class: 'فئة أولى',
   office_building_type: 'مبنى منفصل',
+  operational_status: 'نشط',
 
   office_detailed_address: '',
   google_maps_url: '',
@@ -192,8 +198,28 @@ const STEP_TITLES = [
   'المراجعة الشاملة قبل الإرسال',
 ];
 
-export const SurveyWizard: React.FC<SurveyWizardProps> = ({ onSurveySubmitted, onOpenScanner }) => {
-  const [currentStep, setCurrentStep] = useState<number>(0);
+const STEP_CATEGORIES = [
+  { step: 0, categoryId: 4, name: 'تمهيد: تحديد وحصر المكتب', badge: 'حصر المكاتب', color: 'emerald' },
+  { step: 1, categoryId: 4, name: 'فئة 4: الاستهداف الديموغرافي والبيئة المحيطة', badge: 'الفئة 4', color: 'purple' },
+  { step: 2, categoryId: 4, name: 'فئة 4: الاستهداف الديموغرافي والبيئة المحيطة', badge: 'الفئة 4', color: 'purple' },
+  { step: 3, categoryId: 4, name: 'فئة 4: الاستهداف الديموغرافي والبيئة المحيطة', badge: 'الفئة 4', color: 'purple' },
+  { step: 4, categoryId: 1, name: 'فئة 1: البنية الإنشائية والتجهيزات المكانية', badge: 'الفئة 1', color: 'emerald' },
+  { step: 5, categoryId: 2, name: 'فئة 2: الكفاءة التشغيلية والشبكات والتكنولوجيا', badge: 'الفئة 2', color: 'sky' },
+  { step: 6, categoryId: 2, name: 'فئة 2 & 3: الكفاءة التشغيلية والمستهدفات التسويقية', badge: 'الفئة 2 و 3', color: 'teal' },
+  { step: 7, categoryId: 3, name: 'فئة 3: المستهدفات التسويقية والشمول المالي', badge: 'الفئة 3', color: 'teal' },
+  { step: 8, categoryId: 6, name: 'فئة 6: جودة الخدمة ورضا العملاء', badge: 'الفئة 6', color: 'rose' },
+  { step: 9, categoryId: 5, name: 'فئة 5 & 7: الشراكات وتنمية الأعمال والتطوير البشري', badge: 'الفئة 5 و 7', color: 'amber' },
+  { step: 10, categoryId: 5, name: 'فئة 5 & 7: الشراكات B2B والتمكين التسويقي', badge: 'الفئة 5 و 7', color: 'amber' },
+  { step: 11, categoryId: 1, name: 'المراجعة الشاملة المعتمدة لكافة الفئات السبعة', badge: 'كافة الفئات 1-7', color: 'emerald' },
+];
+
+export const SurveyWizard: React.FC<SurveyWizardProps> = ({ onSurveySubmitted, onOpenScanner, targetStep }) => {
+  const [currentStep, setCurrentStep] = useState<number>(() => {
+    if (typeof targetStep === 'number' && targetStep >= 0 && targetStep < STEP_TITLES.length) {
+      return targetStep;
+    }
+    return 0;
+  });
   const [step0ViewMode, setStep0ViewMode] = useState<'map' | 'list'>('map');
   const [data, setData] = useState<SurveyData>(INITIAL_DATA);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -204,6 +230,14 @@ export const SurveyWizard: React.FC<SurveyWizardProps> = ({ onSurveySubmitted, o
   const [submissionSuccess, setSubmissionSuccess] = useState<SurveyResponseRecord | null>(null);
   const [duplicateWarning, setDuplicateWarning] = useState<string | null>(null);
   const [draftNotice, setDraftNotice] = useState<string | null>(null);
+  const [isGuideOpen, setIsGuideOpen] = useState(false);
+
+  // Sync step if targetStep changes externally
+  useEffect(() => {
+    if (typeof targetStep === 'number' && targetStep >= 0 && targetStep < STEP_TITLES.length) {
+      setCurrentStep(targetStep);
+    }
+  }, [targetStep]);
 
   // Load registered offices for instant selection
   useEffect(() => {
@@ -262,6 +296,7 @@ export const SurveyWizard: React.FC<SurveyWizardProps> = ({ onSurveySubmitted, o
       office_internal_number: office.office_internal_number || '',
       office_class: office.office_class as any,
       office_building_type: office.office_building_type as any,
+      operational_status: (office.operational_status as any) || 'نشط',
       final_manager_name: office.office_manager_name,
     });
 
@@ -283,6 +318,9 @@ export const SurveyWizard: React.FC<SurveyWizardProps> = ({ onSurveySubmitted, o
       if (!data.office_manager_name?.trim()) errs.office_manager_name = 'اسم مدير المكتب مطلوب';
       if (!data.manager_mobile?.trim() || !/^01[0125][0-9]{8}$/.test(data.manager_mobile)) {
         errs.manager_mobile = 'رقم الهاتف يجب أن يكون رقم محمول مصري صحيح (11 رقم يبدأ بـ 01)';
+      }
+      if (!data.operational_status) {
+        errs.operational_status = 'يرجى تحديد الحالة التشغيلية للمكتب (نشط، تحت الصيانة، مغلق مؤقتاً)';
       }
     } else if (step === 2) {
       if (!data.office_detailed_address?.trim()) errs.office_detailed_address = 'العنوان التفصيلي مطلوب';
@@ -426,7 +464,10 @@ export const SurveyWizard: React.FC<SurveyWizardProps> = ({ onSurveySubmitted, o
           {/* Secure Thermal Label representation */}
           <div className="max-w-md mx-auto bg-stone-50 border-2 border-dashed border-stone-300 rounded-lg p-5 text-right font-mono text-xs space-y-3">
             <div className="flex items-center justify-between border-b border-stone-200 pb-2">
-              <span className="font-bold text-emerald-900 text-sm">Egyptian Post — Survey ID</span>
+              <div className="flex items-center gap-2">
+                <EgyptPostLogo size="xs" />
+                <span className="font-bold text-emerald-900 text-sm">البريد المصري — Survey ID</span>
+              </div>
               <span className="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded text-2xs font-bold">
                 COMPLETED
               </span>
@@ -521,9 +562,7 @@ export const SurveyWizard: React.FC<SurveyWizardProps> = ({ onSurveySubmitted, o
       <div className="bg-white border border-stone-200/90 rounded-xl p-4 sm:p-5 shadow-2xs">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-800 text-amber-400 flex items-center justify-center font-bold shadow-xs shrink-0">
-              <Building className="w-5 h-5 text-amber-400" />
-            </div>
+            <EgyptPostLogo size="md" />
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-2xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
@@ -532,6 +571,12 @@ export const SurveyWizard: React.FC<SurveyWizardProps> = ({ onSurveySubmitted, o
                 <span className="text-2xs font-bold text-stone-500">
                   ({progressPercent}% مكتمل)
                 </span>
+                {STEP_CATEGORIES[currentStep] && (
+                  <span className="hidden sm:inline-flex items-center gap-1 text-2xs font-bold px-2 py-0.5 rounded-full bg-stone-100 text-stone-800 border border-stone-200">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
+                    <span>{STEP_CATEGORIES[currentStep].name}</span>
+                  </span>
+                )}
               </div>
               <h2 className="text-base sm:text-lg font-bold text-emerald-950 mt-0.5">
                 {STEP_TITLES[currentStep]}
@@ -540,8 +585,18 @@ export const SurveyWizard: React.FC<SurveyWizardProps> = ({ onSurveySubmitted, o
           </div>
 
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setIsGuideOpen(true)}
+              className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-emerald-900 bg-emerald-50 hover:bg-emerald-100 rounded-lg transition-colors border border-emerald-200 shadow-2xs"
+              title="عرض الدليل المعتمد لفئات ومحاور استبيان المكاتب البريدية"
+            >
+              <BookOpen className="w-3.5 h-3.5 text-emerald-700" />
+              <span>دليل الفئات السبعة</span>
+            </button>
+
             {currentStep > 0 && (
-              <span className="text-xs text-stone-500 font-mono hidden sm:inline-block ml-2">
+              <span className="text-xs text-stone-500 font-mono hidden sm:inline-block ml-1">
                 {data.office_name ? (
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-950 font-bold border border-emerald-300 text-2xs shadow-2xs">
                     <span className="w-2 h-2 rounded-full bg-emerald-600" />
@@ -881,6 +936,25 @@ export const SurveyWizard: React.FC<SurveyWizardProps> = ({ onSurveySubmitted, o
                 <span className="font-medium text-stone-800">{data.governorate_district} — {data.postal_area}</span>
               </div>
               <div>
+                <span className="text-stone-500 block">الحالة التشغيلية للمكتب:</span>
+                <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold ${
+                  data.operational_status === 'نشط'
+                    ? 'bg-emerald-100 text-emerald-950 border border-emerald-300'
+                    : data.operational_status === 'تحت الصيانة'
+                    ? 'bg-amber-100 text-amber-950 border border-amber-300'
+                    : 'bg-rose-100 text-rose-950 border border-rose-300'
+                }`}>
+                  <span className={`w-1.5 h-1.5 rounded-full ${
+                    data.operational_status === 'نشط'
+                      ? 'bg-emerald-600'
+                      : data.operational_status === 'تحت الصيانة'
+                      ? 'bg-amber-600'
+                      : 'bg-rose-600'
+                  }`} />
+                  <span>{data.operational_status || 'نشط'}</span>
+                </span>
+              </div>
+              <div>
                 <span className="text-stone-500 block">المدير ورقم الهاتف:</span>
                 <span className="font-medium text-stone-800">{data.office_manager_name} ({data.manager_mobile})</span>
               </div>
@@ -942,6 +1016,12 @@ export const SurveyWizard: React.FC<SurveyWizardProps> = ({ onSurveySubmitted, o
           )}
         </div>
       </div>
+
+      <SurveyCategoriesGuideModal
+        isOpen={isGuideOpen}
+        onClose={() => setIsGuideOpen(false)}
+        activeCategoryId={STEP_CATEGORIES[currentStep]?.categoryId || 1}
+      />
     </div>
   );
 };

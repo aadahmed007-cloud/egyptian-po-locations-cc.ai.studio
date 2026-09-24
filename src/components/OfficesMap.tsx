@@ -70,6 +70,10 @@ function getOfficeMarkerIcon(
       pinColor = '#8b5cf6';
     } else if (officeClass.includes('متنقلة')) {
       pinColor = '#ec4899';
+    } else if (officeClass.includes('نوادي')) {
+      pinColor = '#0d9488';
+    } else if (officeClass.includes('جامعات')) {
+      pinColor = '#6366f1';
     }
   }
 

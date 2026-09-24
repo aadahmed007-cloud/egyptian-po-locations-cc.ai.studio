@@ -1,3 +1,5 @@
+export type OfficeOperationalStatus = 'نشط' | 'تحت الصيانة' | 'مغلق مؤقتاً';
+
 export interface PostOffice {
   id: string;
   office_code: string;
@@ -11,8 +13,9 @@ export interface PostOffice {
   office_internal_number?: string;
   google_maps_url?: string;
   office_detailed_address?: string;
-  office_class: 'رئيسي' | 'فئة أولى' | 'فئة ثانية' | 'فئة ثالثة' | 'كشك بريدي' | 'سيارة بريد متنقلة' | string;
+  office_class: 'رئيسي' | 'فئة أولى' | 'فئة ثانية' | 'فئة ثالثة' | 'كشك بريدي' | 'سيارة بريد متنقلة' | 'مكاتب بالنوادي' | 'مكاتب بالجامعات' | string;
   office_building_type: 'مبنى منفصل' | 'داخل مبنى سكني' | 'داخل مبنى إداري' | 'داخل مجمع خدمي' | string;
+  operational_status?: OfficeOperationalStatus | string;
   created_at: string;
   updated_at: string;
 }
@@ -35,6 +38,7 @@ export interface SurveyData {
   office_internal_number: string;
   office_class: string;
   office_building_type: string;
+  operational_status: OfficeOperationalStatus | string;
 
   // Section 2: Geographical Location & Surrounding Environment
   office_detailed_address: string;
@@ -168,6 +172,7 @@ export interface SurveyResponseRecord {
   postal_sector: string;
   postal_area: string;
   office_class: string;
+  operational_status?: OfficeOperationalStatus | string;
   manager_name: string;
   manager_mobile: string;
   started_at: string;
@@ -189,6 +194,7 @@ export interface DashboardStats {
   responses_by_governorate: { governorate: string; count: number }[];
   responses_by_sector: { sector: string; count: number }[];
   responses_by_class: { office_class: string; count: number }[];
+  responses_by_operational_status?: { status: string; count: number }[];
   distance_distribution: { range: string; count: number }[];
   avg_distance_km: number | null;
   customer_volume_distribution: { volume: string; count: number }[];
