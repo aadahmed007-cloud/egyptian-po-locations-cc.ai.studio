@@ -21,8 +21,8 @@ interface BarcodeScannerModalProps {
 interface AuditLog {
   id: string;
   action: 'SCAN' | 'LOOKUP' | 'PRINT_LABEL' | 'GENERATE_UID';
-  sampleId: string;
-  aliquotId: string;
+  officeCode: string;
+  dispatchId: string;
   secureUid: string;
   timestamp: string;
   status: 'SUCCESS' | 'NOT_FOUND' | 'DENIED';
@@ -41,17 +41,17 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
     {
       id: 'log-1',
       action: 'SCAN',
-      sampleId: 'EGP-PO-11511-001',
-      aliquotId: 'ALQ-11511-A',
-      secureUid: 'UID-a98f12c4e',
+      officeCode: 'EGP-PO-11511-001',
+      dispatchId: 'DSP-11511-A',
+      secureUid: 'UID-A98F12C4',
       timestamp: new Date(Date.now() - 3600000).toLocaleString('ar-EG'),
       status: 'SUCCESS',
     },
   ]);
 
   // Generated Label State
-  const [labelSampleId, setLabelSampleId] = useState('EGP-PO-11511-001');
-  const [labelAliquotId, setLabelAliquotId] = useState('ALQ-11511-A');
+  const [labelOfficeCode, setLabelOfficeCode] = useState('EGP-PO-11511-001');
+  const [labelDispatchId, setLabelDispatchId] = useState('DSP-11511-A');
   const [labelSecureUid, setLabelSecureUid] = useState('UID-' + Math.random().toString(36).substring(2, 10).toUpperCase());
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -66,8 +66,8 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
     const log: AuditLog = {
       id: `log-${Date.now()}`,
       action: 'GENERATE_UID',
-      sampleId: labelSampleId,
-      aliquotId: labelAliquotId,
+      officeCode: labelOfficeCode,
+      dispatchId: labelDispatchId,
       secureUid: newUid,
       timestamp: new Date().toLocaleString('ar-EG'),
       status: 'SUCCESS',
@@ -91,9 +91,9 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
         const log: AuditLog = {
           id: `log-${Date.now()}`,
           action: 'LOOKUP',
-          sampleId: found.office_code,
-          aliquotId: `ALQ-${found.answers?.postal_code || '00000'}`,
-          secureUid: `UID-${found.id.slice(5, 13)}`,
+          officeCode: found.office_code,
+          dispatchId: `DSP-${found.answers?.postal_code || '00000'}`,
+          secureUid: `UID-${found.id.slice(5, 13).toUpperCase()}`,
           timestamp: new Date().toLocaleString('ar-EG'),
           status: 'SUCCESS',
         };
@@ -105,8 +105,8 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
         const log: AuditLog = {
           id: `log-${Date.now()}`,
           action: 'LOOKUP',
-          sampleId: query,
-          aliquotId: 'UNKNOWN',
+          officeCode: query,
+          dispatchId: 'DSP-UNKNOWN',
           secureUid: 'UNKNOWN',
           timestamp: new Date().toLocaleString('ar-EG'),
           status: 'NOT_FOUND',
@@ -154,8 +154,8 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
     const log: AuditLog = {
       id: `log-${Date.now()}`,
       action: 'PRINT_LABEL',
-      sampleId: labelSampleId,
-      aliquotId: labelAliquotId,
+      officeCode: labelOfficeCode,
+      dispatchId: labelDispatchId,
       secureUid: labelSecureUid,
       timestamp: new Date().toLocaleString('ar-EG'),
       status: 'SUCCESS',
@@ -335,8 +335,8 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
                 <div className="pt-2 flex gap-2">
                   <button
                     onClick={() => {
-                      setLabelSampleId(searchResult.office_code);
-                      setLabelAliquotId(`ALQ-${searchResult.answers?.postal_code || '00000'}`);
+                      setLabelOfficeCode(searchResult.office_code);
+                      setLabelDispatchId(`DSP-${searchResult.answers?.postal_code || '00000'}`);
                       setActiveMode('generate');
                     }}
                     className="flex-1 py-1.5 bg-emerald-800 text-white rounded text-xs font-semibold hover:bg-emerald-900"
@@ -365,12 +365,12 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
 
             <div>
               <label className="block text-2xs font-semibold text-stone-700 mb-1">
-                SampleID / كود العينة والمكتب:
+                كود المكتب البريدي / رقم الاستجابة:
               </label>
               <input
                 type="text"
-                value={labelSampleId}
-                onChange={e => setLabelSampleId(e.target.value)}
+                value={labelOfficeCode}
+                onChange={e => setLabelOfficeCode(e.target.value)}
                 className="w-full px-3 py-1.5 text-xs border rounded font-mono"
                 dir="ltr"
               />
@@ -378,12 +378,12 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
 
             <div>
               <label className="block text-2xs font-semibold text-stone-700 mb-1">
-                AliquotID / كود الحصة البريدية:
+                كود الإرسالية وحصر المكاتب (Dispatch ID):
               </label>
               <input
                 type="text"
-                value={labelAliquotId}
-                onChange={e => setLabelAliquotId(e.target.value)}
+                value={labelDispatchId}
+                onChange={e => setLabelDispatchId(e.target.value)}
                 className="w-full px-3 py-1.5 text-xs border rounded font-mono"
                 dir="ltr"
               />
@@ -429,8 +429,8 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
             <h3 className="text-sm font-bold text-stone-900">معاينة الملصق (Thermal 58mm Label)</h3>
 
             <div className="w-64 mx-auto bg-white border-2 border-dashed border-stone-400 p-4 rounded text-center font-mono space-y-2 shadow-sm text-stone-900">
-              <div className="text-xs font-bold tracking-tight border-b border-stone-300 pb-1">
-                EGYPTIAN POST BIO-SECURE
+              <div className="text-xs font-bold tracking-tight border-b border-stone-300 pb-1 text-emerald-950">
+                البريد المصري — EGYPTIAN POST
               </div>
 
               {/* Barcode visual representation */}
@@ -439,8 +439,8 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
               </div>
 
               <div className="text-2xs text-left space-y-0.5 font-bold">
-                <div>SampleID: {labelSampleId}</div>
-                <div>AliquotID: {labelAliquotId}</div>
+                <div>Office Code: {labelOfficeCode}</div>
+                <div>Dispatch ID: {labelDispatchId}</div>
                 <div>Secure UID: {labelSecureUid}</div>
               </div>
 
@@ -450,7 +450,7 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
               </div>
 
               <div className="text-3xs text-stone-500 pt-1 border-t border-stone-200">
-                NO PATIENT DATA | SECURE SAMPLE
+                OFFICIAL SURVEY LABEL | NO CITIZEN PII
               </div>
             </div>
           </div>
@@ -470,8 +470,8 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
               <tr>
                 <th className="py-2 px-3">الوقت</th>
                 <th className="py-2 px-3">نوع العملية</th>
-                <th className="py-2 px-3">SampleID</th>
-                <th className="py-2 px-3">AliquotID</th>
+                <th className="py-2 px-3">كود المكتب / الاستجابة</th>
+                <th className="py-2 px-3">كود الإرسالية</th>
                 <th className="py-2 px-3">Secure UID</th>
                 <th className="py-2 px-3">الحالة</th>
               </tr>
@@ -481,8 +481,8 @@ export const BarcodeScannerModal: React.FC<BarcodeScannerModalProps> = ({
                 <tr key={log.id}>
                   <td className="py-2 px-3 text-stone-500">{log.timestamp}</td>
                   <td className="py-2 px-3 font-semibold text-stone-900">{log.action}</td>
-                  <td className="py-2 px-3">{log.sampleId}</td>
-                  <td className="py-2 px-3">{log.aliquotId}</td>
+                  <td className="py-2 px-3">{log.officeCode}</td>
+                  <td className="py-2 px-3">{log.dispatchId}</td>
                   <td className="py-2 px-3">{log.secureUid}</td>
                   <td className="py-2 px-3">
                     <span className={`px-1.5 py-0.5 rounded text-3xs font-bold ${

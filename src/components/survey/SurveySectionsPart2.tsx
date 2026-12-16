@@ -1,6 +1,7 @@
 import React from 'react';
 import { SurveyData, PeakDayRecord } from '../../types/survey';
 import { COMPETITOR_TYPES } from '../../data/governorates';
+import { Users, Coins, Sparkles, TrendingUp, AlertCircle, CheckCircle2 } from 'lucide-react';
 
 interface SectionProps {
   data: SurveyData;
@@ -756,9 +757,130 @@ export const SectionFinancialInclusion: React.FC<SectionProps> = ({ data, update
         </div>
       </div>
 
-      {/* 9.6 Monthly Transaction Volumes */}
+      {/* 9.6 Dedicated Pension Operations Question */}
+      <div className="bg-gradient-to-br from-emerald-50/80 via-white to-amber-50/50 p-4 rounded-xl border-2 border-emerald-600/50 shadow-xs space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-100 pb-2.5">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-lg bg-emerald-800 text-amber-400 flex items-center justify-center font-bold shadow-2xs">
+              <Coins className="w-4 h-4" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <h4 className="text-xs sm:text-sm font-bold text-emerald-950">
+                  9.6 سؤال عمليات المعاشات: ما متوسط عدد عمليات صرف المعاشات الشهرية المنفذة بالمكتب؟
+                </h4>
+                <span className="text-3xs font-bold px-2 py-0.5 rounded-full bg-emerald-800 text-amber-300">
+                  خدمة استراتيجية كبرى
+                </span>
+              </div>
+              <p className="text-2xs text-stone-600 mt-0.5">
+                حصر شامل لعمليات صرف المعاشات (تأمينات اجتماعية، نقابات، تكافل وكرامة، معاشات مسلحة ومدنية).
+              </p>
+            </div>
+          </div>
+          <div className="text-xs font-mono font-bold text-emerald-900 bg-white px-2.5 py-1 rounded-lg border border-emerald-300 shadow-2xs">
+            {Number(data.monthly_tx_pensions || 0).toLocaleString('ar-EG')} عملية / شهر
+          </div>
+        </div>
+
+        {/* Input & Fast Presets */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+          <div className="md:col-span-5">
+            <label className="block text-2xs font-semibold text-stone-700 mb-1">
+              متوسط عدد عمليات المعاشات شهرياً (بالأرقام) <span className="text-red-500">*</span>
+            </label>
+            <div className="relative">
+              <input
+                type="number"
+                min="0"
+                step="50"
+                value={data.monthly_tx_pensions}
+                onChange={e => {
+                  const val = parseInt(e.target.value) || 0;
+                  updateData({
+                    monthly_tx_pensions: val,
+                    daily_peak_pension_tx: Math.round(val / 6),
+                  });
+                }}
+                placeholder="مثال: 3500"
+                className="w-full pr-3 pl-16 py-2 text-sm font-bold font-mono border-2 border-emerald-600 rounded-lg bg-white text-emerald-950 focus:ring-2 focus:ring-emerald-500/40"
+                dir="ltr"
+              />
+              <span className="absolute left-2.5 top-2.5 text-2xs font-bold text-emerald-800 pointer-events-none">
+                عملية / شهر
+              </span>
+            </div>
+          </div>
+
+          {/* Quick preset chips */}
+          <div className="md:col-span-7">
+            <span className="block text-3xs font-semibold text-stone-500 mb-1">
+              أو اختر معدلاً سريعاً متوافقاً مع حجم المكتب:
+            </span>
+            <div className="flex flex-wrap gap-1.5">
+              {[
+                { label: '1,200 (قرية/فرعي)', value: 1200 },
+                { label: '2,500 (نمطي)', value: 2500 },
+                { label: '3,800 (مركز/مدينة)', value: 3800 },
+                { label: '5,500 (رئيسي نشط)', value: 5500 },
+                { label: '8,000+ (عاصمة/كثافة عالية)', value: 8000 },
+              ].map(preset => (
+                <button
+                  key={preset.value}
+                  type="button"
+                  onClick={() => updateData({
+                    monthly_tx_pensions: preset.value,
+                    daily_peak_pension_tx: Math.round(preset.value / 6),
+                  })}
+                  className={`px-2 py-1 text-2xs rounded-md font-semibold transition-all ${
+                    data.monthly_tx_pensions === preset.value
+                      ? 'bg-emerald-800 text-white shadow-2xs font-bold'
+                      : 'bg-white text-stone-700 border border-stone-200 hover:border-emerald-400 hover:bg-emerald-50/50'
+                  }`}
+                >
+                  {preset.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Live operational intelligence indicators */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-emerald-100/70 text-2xs">
+          <div className="bg-white/80 p-2 rounded-lg border border-stone-200">
+            <span className="text-stone-500 block text-3xs">متوسط اليوم في فترة الصرف (أول 6 أيام):</span>
+            <span className="font-mono font-bold text-stone-900 text-xs">
+              ~{Math.round((Number(data.monthly_tx_pensions) || 0) / 6).toLocaleString('ar-EG')} عملية / يوم
+            </span>
+          </div>
+          <div className="bg-white/80 p-2 rounded-lg border border-stone-200">
+            <span className="text-stone-500 block text-3xs">معدل العبء لكل شباك عامل:</span>
+            <span className="font-mono font-bold text-stone-900 text-xs">
+              ~{Math.round((Number(data.monthly_tx_pensions) || 0) / Math.max(1, Number(data.active_service_windows) || 1)).toLocaleString('ar-EG')} عملية / شباك شهرياً
+            </span>
+          </div>
+          <div className="bg-white/80 p-2 rounded-lg border border-stone-200">
+            <span className="text-stone-500 block text-3xs">تصنيف الكثافة التشغيلية للصرف:</span>
+            <span className={`font-bold text-xs inline-flex items-center gap-1 ${
+              (Number(data.monthly_tx_pensions) || 0) >= 4000
+                ? 'text-rose-700'
+                : (Number(data.monthly_tx_pensions) || 0) >= 2000
+                ? 'text-amber-700'
+                : 'text-emerald-700'
+            }`}>
+              {(Number(data.monthly_tx_pensions) || 0) >= 4000
+                ? '🔴 كثافة مرتفعة جداً (ضغط عالي)'
+                : (Number(data.monthly_tx_pensions) || 0) >= 2000
+                ? '🟡 كثافة متوازنة / متوسطة'
+                : '🟢 كثافة عادية ومستقرة'}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* 9.7 Other Monthly Transaction Volumes */}
       <div className="bg-stone-50 p-3 rounded-lg border border-stone-200 space-y-2">
-        <h4 className="text-xs font-bold text-stone-700">9.6 متوسط عدد العمليات الشهرية</h4>
+        <h4 className="text-xs font-bold text-stone-700">9.7 متوسط عدد العمليات الشهرية لباقي الخدمات</h4>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
           {[
             { label: 'التوفير العادي', field: 'monthly_tx_regular_savings' },
@@ -767,7 +889,6 @@ export const SectionFinancialInclusion: React.FC<SectionProps> = ({ data, update
             { label: 'حساب جاري ذهبي', field: 'monthly_tx_current_gold' },
             { label: 'جاري يوم على يوم', field: 'monthly_tx_current_day_by_day' },
             { label: 'جاري بدون عائد', field: 'monthly_tx_current_no_interest' },
-            { label: 'معاشات', field: 'monthly_tx_pensions' },
             { label: 'حوالات فورية', field: 'monthly_tx_instant_remittances' },
             { label: 'خدمات حكومية', field: 'monthly_tx_gov_services' },
             { label: 'البريد السريع', field: 'monthly_tx_express_mail' },

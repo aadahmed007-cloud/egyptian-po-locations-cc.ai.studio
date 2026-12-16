@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { SurveyResponseRecord } from '../types/survey';
+import { useAdminAuth } from '../context/AdminAuthContext';
 import { EGYPTIAN_GOVERNORATES, POSTAL_SECTORS, POSTAL_AREAS, OFFICE_CLASSES } from '../data/governorates';
 import {
   Search,
@@ -29,6 +30,7 @@ export const ResponsesTable: React.FC<ResponsesTableProps> = ({
   onExportExcel,
   onExportCsv,
 }) => {
+  const { authFetch, downloadFile, token } = useAdminAuth();
   const [responses, setResponses] = useState<SurveyResponseRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -39,6 +41,7 @@ export const ResponsesTable: React.FC<ResponsesTableProps> = ({
   const [status, setStatus] = useState('');
   const [operationalStatus, setOperationalStatus] = useState('');
   const [distanceRange, setDistanceRange] = useState('');
+  const [pensionVolume, setPensionVolume] = useState('');
   const [highlightedOfficeCode, setHighlightedOfficeCode] = useState<string | null>(null);
   const [selectedResponse, setSelectedResponse] = useState<SurveyResponseRecord | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
@@ -57,22 +60,28 @@ export const ResponsesTable: React.FC<ResponsesTableProps> = ({
     if (status) params.append('status', status);
     if (operationalStatus) params.append('operational_status', operationalStatus);
     if (distanceRange) params.append('distance_range', distanceRange);
+    if (pensionVolume) params.append('pension_volume', pensionVolume);
 
-    fetch(`/api/responses?${params.toString()}`)
+    authFetch(`/api/responses?${params.toString()}`)
       .then(res => res.json())
       .then(res => {
         if (res.success && res.responses) {
           setResponses(res.responses);
           setCurrentPage(1);
+        } else {
+          setResponses([]);
         }
       })
-      .catch(err => console.error(err))
+      .catch(err => {
+        console.error(err);
+        setResponses([]);
+      })
       .finally(() => setLoading(false));
   };
 
   useEffect(() => {
     fetchResponses();
-  }, [governorate, sector, postalArea, officeClass, status, operationalStatus, distanceRange]);
+  }, [token, governorate, sector, postalArea, officeClass, status, operationalStatus, distanceRange, pensionVolume]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -88,6 +97,7 @@ export const ResponsesTable: React.FC<ResponsesTableProps> = ({
     setStatus('');
     setOperationalStatus('');
     setDistanceRange('');
+    setPensionVolume('');
   };
 
   const handleExportCurrentView = () => {
@@ -100,7 +110,9 @@ export const ResponsesTable: React.FC<ResponsesTableProps> = ({
     if (status) params.append('status', status);
     if (operationalStatus) params.append('operational_status', operationalStatus);
     if (distanceRange) params.append('distance_range', distanceRange);
-    window.location.href = `/api/export/excel?${params.toString()}`;
+    if (pensionVolume) params.append('pension_volume', pensionVolume);
+    const dateStr = new Date().toISOString().slice(0, 10);
+    downloadFile(`/api/export/excel?${params.toString()}`, `Egyptian_Post_Survey_Filtered_${dateStr}.xlsx`);
   };
 
   return (
@@ -171,7 +183,7 @@ export const ResponsesTable: React.FC<ResponsesTableProps> = ({
           </button>
         </form>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 pt-1 text-xs">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-9 gap-2 pt-1 text-xs">
           {/* Governorate */}
           <select
             value={governorate}
@@ -260,6 +272,18 @@ export const ResponsesTable: React.FC<ResponsesTableProps> = ({
             <option value="unknown">لا يمكن التحديد</option>
           </select>
 
+          {/* Pension Volume */}
+          <select
+            value={pensionVolume}
+            onChange={e => setPensionVolume(e.target.value)}
+            className="px-2 py-1.5 border rounded-md bg-stone-50 text-stone-700"
+          >
+            <option value="">حجم المعاشات</option>
+            <option value="heavy">كثيفة (&gt; 3,500)</option>
+            <option value="medium">متوسطة (2,000 - 3,500)</option>
+            <option value="light">منخفضة (&lt; 2,000)</option>
+          </select>
+
           {/* Reset button */}
           <button
             type="button"
@@ -331,6 +355,7 @@ export const ResponsesTable: React.FC<ResponsesTableProps> = ({
                 <th className="py-3 px-4">الدرجة</th>
                 <th className="py-3 px-4">المسافة لأقرب مكتب</th>
                 <th className="py-3 px-4">الشبابيك العاملة</th>
+                <th className="py-3 px-4">عمليات المعاشات (شهرياً)</th>
                 <th className="py-3 px-4">تاريخ الاعتماد</th>
                 <th className="py-3 px-4">الحالة</th>
                 <th className="py-3 px-4 text-center">إجراءات</th>
@@ -339,13 +364,13 @@ export const ResponsesTable: React.FC<ResponsesTableProps> = ({
             <tbody className="divide-y divide-stone-200 text-stone-800">
               {loading ? (
                 <tr>
-                  <td colSpan={10} className="py-8 text-center text-stone-500">
+                  <td colSpan={11} className="py-8 text-center text-stone-500">
                     جارٍ تحميل السجلات...
                   </td>
                 </tr>
               ) : responses.length === 0 ? (
                 <tr>
-                  <td colSpan={10} className="py-8 text-center text-stone-500">
+                  <td colSpan={11} className="py-8 text-center text-stone-500">
                     لا توجد استجابات مطابقة للشروط المحددة.
                   </td>
                 </tr>
@@ -414,12 +439,26 @@ export const ResponsesTable: React.FC<ResponsesTableProps> = ({
                         </div>
                       </td>
                       <td className="py-3 px-4 font-mono tabular-nums">
-                        {dist !== null && r.answers.nearest_post_office_distance_known !== false
+                        {dist !== null && !r.answers.nearest_post_office_distance_known
                           ? `${dist} كم`
                           : 'غير محدد'}
                       </td>
                       <td className="py-3 px-4 font-mono tabular-nums">
                         {r.answers.active_service_windows || 0} / {r.answers.total_service_windows || 0}
+                      </td>
+                      <td className="py-3 px-4 font-mono tabular-nums">
+                        <div className="flex flex-col">
+                          <span className={`font-bold ${
+                            (Number(r.answers?.monthly_tx_pensions) || 0) >= 3500
+                              ? 'text-emerald-950 font-black'
+                              : 'text-stone-800'
+                          }`}>
+                            {(Number(r.answers?.monthly_tx_pensions) || 0).toLocaleString('ar-EG')}
+                          </span>
+                          <span className="text-3xs text-stone-500 font-sans">
+                            ~{Math.round((Number(r.answers?.monthly_tx_pensions) || 0) / 6).toLocaleString('ar-EG')} عملية / يوم
+                          </span>
+                        </div>
                       </td>
                       <td className="py-3 px-4 text-stone-500 font-mono text-2xs">
                         {r.submitted_at ? new Date(r.submitted_at).toLocaleDateString('ar-EG') : '—'}

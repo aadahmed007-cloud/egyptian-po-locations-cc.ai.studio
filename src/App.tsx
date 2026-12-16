@@ -6,18 +6,23 @@ import { KPIMetricsHub } from './components/KPIMetricsHub';
 import { ResponsesTable } from './components/ResponsesTable';
 import { SurveyCategoriesView } from './components/SurveyCategoriesView';
 import { EgyptPostLogo } from './components/EgyptPostLogo';
+import { AdminLoginModal } from './components/AdminLoginModal';
+import { AdminAuthProvider, useAdminAuth } from './context/AdminAuthContext';
 import { SurveyResponseRecord } from './types/survey';
 
-export default function App() {
+function AppContent() {
   const [activeTab, setActiveTab] = useState<'survey' | 'dashboard' | 'kpis' | 'responses' | 'guide'>('survey');
   const [wizardTargetStep, setWizardTargetStep] = useState<number | undefined>(undefined);
+  const { downloadFile } = useAdminAuth();
 
   const handleExportExcel = () => {
-    window.location.href = '/api/export/excel';
+    const dateStr = new Date().toISOString().slice(0, 10);
+    downloadFile('/api/export/excel', `Egyptian_Post_Survey_${dateStr}.xlsx`);
   };
 
   const handleExportCsv = () => {
-    window.location.href = '/api/export/csv';
+    const dateStr = new Date().toISOString().slice(0, 10);
+    downloadFile('/api/export/csv', `Egyptian_Post_Survey_${dateStr}.csv`);
   };
 
   const handleSurveySubmitted = (_record: SurveyResponseRecord) => {
@@ -74,6 +79,9 @@ export default function App() {
         )}
       </main>
 
+      {/* Admin Login Modal */}
+      <AdminLoginModal />
+
       {/* Footer */}
       <footer className="bg-white border-t border-stone-200 py-4 text-center text-xs text-stone-500 shadow-2xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
@@ -87,5 +95,13 @@ export default function App() {
         </div>
       </footer>
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <AdminAuthProvider>
+      <AppContent />
+    </AdminAuthProvider>
   );
 }

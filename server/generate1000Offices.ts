@@ -3,6 +3,23 @@ import path from 'path';
 import { PostOffice, SurveyData, SurveyResponseRecord } from '../src/types/survey';
 import { EGYPT_GOVERNORATE_CENTROIDS } from '../src/utils/coordinates';
 
+interface DistrictCoordEntry {
+  lat: number;
+  lng: number;
+  source?: string;
+  matchedName?: string;
+}
+
+let DISTRICT_COORDS_MAP: Record<string, DistrictCoordEntry> = {};
+try {
+  const coordsPath = path.resolve(process.cwd(), 'server', 'egyptDistrictCoords.json');
+  if (fs.existsSync(coordsPath)) {
+    DISTRICT_COORDS_MAP = JSON.parse(fs.readFileSync(coordsPath, 'utf-8'));
+  }
+} catch {
+  DISTRICT_COORDS_MAP = {};
+}
+
 // Realistic Egyptian Towns, Neighborhoods & Districts per Governorate mapped to the 8 Sectors & 38 Postal Regions
 interface PostalAreaDistricts {
   area: string;
@@ -534,14 +551,20 @@ export function generate1000OfficesAndResponses(): {
     }
     const opStatus = i % 25 === 0 ? 'مغلق مؤقتاً' : i % 14 === 0 ? 'تحت الصيانة' : 'نشط';
 
-    // Compute realistic coordinates near governorate centroid
-    // Pseudo-random deterministic dispersion
+    // Use real geocoded district/town coordinates when available; fall back to governorate centroid
+    const districtEntry = DISTRICT_COORDS_MAP[`${govName}|${districtName}`];
+    const baseCoord = districtEntry && Number.isFinite(districtEntry.lat) && Number.isFinite(districtEntry.lng)
+      ? { lat: districtEntry.lat, lng: districtEntry.lng }
+      : centroid;
+
+    // Tiny deterministic offset (~120m to 350m) only when multiple branches share a district so pins stay inside the real neighborhood
     const hash = (i * 9973 + 12345) % 100000;
     const angle = ((hash % 360) * Math.PI) / 180;
-    // Radius in degrees: approx 0.015 to 0.12 deg (~1.5 km to 12 km dispersion)
-    const radius = 0.012 + ((hash % 70) * 0.0016);
-    const officeLat = Number((centroid.lat + Math.sin(angle) * radius).toFixed(6));
-    const officeLng = Number((centroid.lng + Math.cos(angle) * radius).toFixed(6));
+    const radius = subNum > 1 ? 0.0014 + ((hash % 12) * 0.00018) : (districtEntry?.source === 'FALLBACK' ? 0.002 + ((hash % 10) * 0.0003) : 0);
+    const officeLat = Number((baseCoord.lat + Math.sin(angle) * radius).toFixed(6));
+    const officeLng = Number((baseCoord.lng + Math.cos(angle) * radius).toFixed(6));
+    const googleMapsUrl = `https://www.google.com/maps?q=${officeLat},${officeLng}`;
+    const detailedAddress = `جمهورية مصر العربية، محافظة ${govName}، ${postalArea}، ${districtName}`;
 
     const officeId = `off-${officeCounter.toString().padStart(4, '0')}`;
     const officeRecord: PostOffice = {
@@ -558,6 +581,8 @@ export function generate1000OfficesAndResponses(): {
       office_class: officeClass,
       office_building_type: buildingType,
       operational_status: opStatus,
+      google_maps_url: googleMapsUrl,
+      office_detailed_address: detailedAddress,
       created_at: new Date(now.getTime() - (targetTotal - i) * 60000).toISOString(),
       updated_at: new Date(now.getTime() - (targetTotal - i) * 60000).toISOString(),
     };
@@ -576,8 +601,6 @@ export function generate1000OfficesAndResponses(): {
     const atmStatus = i % 5 === 0 ? 'لا يوجد' : i % 3 === 0 ? 'يوجد خارج المكتب' : 'يوجد داخل المكتب';
     const queueStatus = i % 6 === 0 ? 'معطل' : i % 8 === 0 ? 'لا يوجد' : 'يعمل بنجاح';
     const fiber = i % 4 !== 0;
-
-    const googleMapsUrl = `https://www.google.com/maps?q=${officeLat},${officeLng}`;
 
     // Timestamp spread over the last 30 days
     const submitDate = new Date(now.getTime() - ((targetTotal - i) * 35 * 60 * 1000));
@@ -705,7 +728,8 @@ export function generate1000OfficesAndResponses(): {
       monthly_tx_current_gold: 80 + ((i % 8) * 12),
       monthly_tx_current_day_by_day: 40 + ((i % 6) * 8),
       monthly_tx_current_no_interest: 60 + ((i % 8) * 10),
-      monthly_tx_pensions: 2500 + ((i % 50) * 150),
+      monthly_tx_pensions: officeClass === 'فئة أولى' ? 4500 + ((i % 35) * 110) : officeClass === 'فئة ثانية' ? 2600 + ((i % 25) * 75) : 1100 + ((i % 20) * 60),
+      daily_peak_pension_tx: Math.round((officeClass === 'فئة أولى' ? 4500 + ((i % 35) * 110) : officeClass === 'فئة ثانية' ? 2600 + ((i % 25) * 75) : 1100 + ((i % 20) * 60)) / 6),
       monthly_tx_instant_remittances: 1200 + ((i % 30) * 90),
       monthly_tx_gov_services: 600 + ((i % 20) * 50),
       monthly_tx_express_mail: 180 + ((i % 15) * 25),

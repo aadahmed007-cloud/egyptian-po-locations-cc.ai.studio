@@ -709,11 +709,20 @@ export const DATA_DICTIONARY: DataDictionaryEntry[] = [
   },
   {
     variable: 'monthly_tx_pensions',
-    arabic_question: 'متوسط عدد العمليات الشهرية: معاشات',
-    section: 'القسم السابع: خدمات الشمول المالي',
+    arabic_question: '9.6 سؤال عمليات المعاشات: ما متوسط عدد عمليات صرف المعاشات الشهرية المنفذة بالمكتب؟',
+    section: 'القسم السابع: خدمات الشمول المالي وحجم العمليات',
     data_type: 'Integer',
     input_type: 'Number',
     required: true,
+    validation: 'Integer >= 0',
+  },
+  {
+    variable: 'daily_peak_pension_tx',
+    arabic_question: 'التقدير اليومي لعمليات المعاشات خلال فترة الذروة الأولى (أول 6 أيام صرف)',
+    section: 'القسم السابع: خدمات الشمول المالي وحجم العمليات',
+    data_type: 'Integer',
+    input_type: 'Number',
+    required: false,
     validation: 'Integer >= 0',
   },
   {

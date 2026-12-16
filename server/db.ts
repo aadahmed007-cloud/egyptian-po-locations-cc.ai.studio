@@ -2,38 +2,18 @@ import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
 import * as XLSX from 'xlsx';
-import { PostOffice, SurveyData, SurveyResponseRecord, DashboardStats } from '../src/types/survey';
+import { PostOffice, SurveyData, SurveyResponseRecord, DashboardStats, OperationalAlertRecord } from '../src/types/survey';
 import { DATA_DICTIONARY } from '../src/data/dictionary';
 import { generate1000OfficesAndResponses } from './generate1000Offices';
 
 interface DatabaseSchema {
   offices: PostOffice[];
   responses: SurveyResponseRecord[];
+  alerts?: OperationalAlertRecord[];
 }
 
 const DB_DIR = path.resolve(process.cwd(), 'data');
 const DB_FILE = path.resolve(DB_DIR, 'database.json');
-
-const SEED_OFFICE_COORDINATES: Record<number, { lat: number; lng: number }> = {
-  0: { lat: 30.0511, lng: 31.2462 }, // العتبة - القاهرة
-  1: { lat: 30.0682, lng: 31.2651 }, // الأهرام الظاهر - القاهرة
-  2: { lat: 30.0074, lng: 31.2089 }, // الجيزة مراد
-  3: { lat: 30.0384, lng: 31.2124 }, // الدقي - الجيزة
-  4: { lat: 31.2001, lng: 29.8974 }, // المنشية - الإسكندرية
-  5: { lat: 31.2185, lng: 29.9442 }, // سيدي جابر - الإسكندرية
-  6: { lat: 31.0409, lng: 31.3785 }, // المنصورة الرئيسي
-  7: { lat: 30.7186, lng: 31.2584 }, // ميت غمر
-  8: { lat: 30.7865, lng: 31.0004 }, // طنطا الرئيسي
-  9: { lat: 30.9706, lng: 31.1669 }, // المحلة الكبرى
-  10: { lat: 30.5877, lng: 31.5020 }, // الزقازيق الرئيسي
-  11: { lat: 27.1801, lng: 31.1837 }, // أسيوط الرئيسي
-  12: { lat: 26.5569, lng: 31.6948 }, // سوهاج الرئيسي
-  13: { lat: 26.1642, lng: 32.7267 }, // قنا الرئيسي
-  14: { lat: 25.6989, lng: 32.6421 }, // الأقصر الرئيسي
-  15: { lat: 24.0889, lng: 32.8998 }, // أسوان الرئيسي
-  16: { lat: 31.2653, lng: 32.3019 }, // بورسعيد الرئيسي
-  17: { lat: 30.6043, lng: 32.2723 }, // الإسماعيلية الرئيسي
-};
 
 class DatabaseEngine {
   private data: DatabaseSchema = {
@@ -116,16 +96,34 @@ class DatabaseEngine {
   }
 
   public upsertOffice(officeData: Partial<PostOffice> & { office_code: string; office_name: string }): PostOffice {
+    const cleanCode = (officeData.office_code || '').trim();
+    const cleanName = (officeData.office_name || '').trim();
     const existingIndex = this.data.offices.findIndex(
-      o => o.office_code.trim().toLowerCase() === officeData.office_code.trim().toLowerCase()
+      o => o.office_code.trim().toLowerCase() === cleanCode.toLowerCase()
     );
 
     const now = new Date().toISOString();
 
     if (existingIndex >= 0) {
+      const existing = this.data.offices[existingIndex];
+      // Explicit Whitelist for Office updates: protect id, office_code, and system timestamps
       this.data.offices[existingIndex] = {
-        ...this.data.offices[existingIndex],
-        ...officeData,
+        id: existing.id,
+        office_code: existing.office_code,
+        office_name: cleanName || existing.office_name,
+        postal_code: officeData.postal_code !== undefined ? String(officeData.postal_code).trim() : existing.postal_code,
+        postal_sector: officeData.postal_sector !== undefined ? String(officeData.postal_sector).trim() : existing.postal_sector,
+        postal_area: officeData.postal_area !== undefined ? String(officeData.postal_area).trim() : existing.postal_area,
+        governorate_district: officeData.governorate_district !== undefined ? String(officeData.governorate_district).trim() : existing.governorate_district,
+        office_manager_name: officeData.office_manager_name !== undefined ? String(officeData.office_manager_name).trim() : existing.office_manager_name,
+        manager_mobile: officeData.manager_mobile !== undefined ? String(officeData.manager_mobile).trim() : existing.manager_mobile,
+        office_internal_number: officeData.office_internal_number !== undefined ? String(officeData.office_internal_number).trim() : existing.office_internal_number,
+        office_class: officeData.office_class !== undefined ? officeData.office_class : existing.office_class,
+        office_building_type: officeData.office_building_type !== undefined ? officeData.office_building_type : existing.office_building_type,
+        operational_status: officeData.operational_status !== undefined ? officeData.operational_status : existing.operational_status,
+        google_maps_url: officeData.google_maps_url !== undefined ? String(officeData.google_maps_url).trim() : existing.google_maps_url,
+        office_detailed_address: officeData.office_detailed_address !== undefined ? String(officeData.office_detailed_address).trim() : existing.office_detailed_address,
+        created_at: existing.created_at,
         updated_at: now,
       };
       this.saveToFile();
@@ -133,18 +131,20 @@ class DatabaseEngine {
     } else {
       const newOffice: PostOffice = {
         id: `off-${(this.data.offices.length + 1).toString().padStart(4, '0')}`,
-        office_code: officeData.office_code.trim(),
-        office_name: officeData.office_name.trim(),
-        postal_code: officeData.postal_code || '',
-        postal_sector: officeData.postal_sector || '',
-        postal_area: officeData.postal_area || '',
-        governorate_district: officeData.governorate_district || '',
-        office_manager_name: officeData.office_manager_name || '',
-        manager_mobile: officeData.manager_mobile || '',
-        office_internal_number: officeData.office_internal_number || '',
+        office_code: cleanCode,
+        office_name: cleanName,
+        postal_code: officeData.postal_code !== undefined ? String(officeData.postal_code).trim() : '',
+        postal_sector: officeData.postal_sector !== undefined ? String(officeData.postal_sector).trim() : '',
+        postal_area: officeData.postal_area !== undefined ? String(officeData.postal_area).trim() : '',
+        governorate_district: officeData.governorate_district !== undefined ? String(officeData.governorate_district).trim() : '',
+        office_manager_name: officeData.office_manager_name !== undefined ? String(officeData.office_manager_name).trim() : '',
+        manager_mobile: officeData.manager_mobile !== undefined ? String(officeData.manager_mobile).trim() : '',
+        office_internal_number: officeData.office_internal_number !== undefined ? String(officeData.office_internal_number).trim() : '',
         office_class: officeData.office_class || 'فئة أولى',
         office_building_type: officeData.office_building_type || 'مبنى منفصل',
         operational_status: officeData.operational_status || 'نشط',
+        google_maps_url: officeData.google_maps_url ? String(officeData.google_maps_url).trim() : '',
+        office_detailed_address: officeData.office_detailed_address ? String(officeData.office_detailed_address).trim() : '',
         created_at: now,
         updated_at: now,
       };
@@ -152,6 +152,63 @@ class DatabaseEngine {
       this.saveToFile();
       return newOffice;
     }
+  }
+
+  public updateOfficeLocation(
+    code: string,
+    googleMapsUrl: string,
+    detailedAddress?: string
+  ): {
+    success: boolean;
+    office?: PostOffice;
+    response?: SurveyResponseRecord;
+    error?: string;
+  } {
+    const cleanCode = (code || '').trim().toLowerCase();
+    if (!cleanCode) {
+      return { success: false, error: 'كود المكتب مطلوب لتحديث الموقع الجغرافي.' };
+    }
+
+    const now = new Date().toISOString();
+    const officeIdx = this.data.offices.findIndex(
+      o => o.office_code.trim().toLowerCase() === cleanCode
+    );
+    const respIdx = this.data.responses.findIndex(
+      r => r.office_code.trim().toLowerCase() === cleanCode
+    );
+
+    if (officeIdx < 0 && respIdx < 0) {
+      return { success: false, error: 'لم يتم العثور على المكتب المطلوب.' };
+    }
+
+    if (officeIdx >= 0) {
+      this.data.offices[officeIdx] = {
+        ...this.data.offices[officeIdx],
+        google_maps_url: googleMapsUrl,
+        ...(detailedAddress ? { office_detailed_address: detailedAddress } : {}),
+        updated_at: now,
+      };
+    }
+
+    if (respIdx >= 0) {
+      const existingResp = this.data.responses[respIdx];
+      this.data.responses[respIdx] = {
+        ...existingResp,
+        updated_at: now,
+        answers: {
+          ...existingResp.answers,
+          google_maps_url: googleMapsUrl,
+          ...(detailedAddress ? { office_detailed_address: detailedAddress } : {}),
+        },
+      };
+    }
+
+    this.saveToFile();
+    return {
+      success: true,
+      office: officeIdx >= 0 ? this.data.offices[officeIdx] : undefined,
+      response: respIdx >= 0 ? this.data.responses[respIdx] : undefined,
+    };
   }
 
   // --- Response Methods ---
@@ -174,6 +231,7 @@ class DatabaseEngine {
     operational_status?: string;
     competitor?: string;
     distance_range?: string;
+    pension_volume?: string;
   }): SurveyResponseRecord[] {
     let list = this.data.responses;
 
@@ -209,6 +267,15 @@ class DatabaseEngine {
         if (filters.distance_range === '1-3') return dist > 1 && dist <= 3;
         if (filters.distance_range === '3-5') return dist > 3 && dist <= 5;
         if (filters.distance_range === '5+') return dist > 5;
+        return true;
+      });
+    }
+    if (filters?.pension_volume) {
+      list = list.filter(r => {
+        const p = Number(r.answers?.monthly_tx_pensions) || 0;
+        if (filters.pension_volume === 'heavy') return p >= 3500;
+        if (filters.pension_volume === 'medium') return p >= 2000 && p < 3500;
+        if (filters.pension_volume === 'light') return p < 2000;
         return true;
       });
     }
@@ -259,6 +326,8 @@ class DatabaseEngine {
       office_class: answers.office_class || officeData.office_class || 'فئة أولى',
       office_building_type: answers.office_building_type || officeData.office_building_type || 'مبنى منفصل',
       operational_status: answers.operational_status || officeData.operational_status || 'نشط',
+      google_maps_url: answers.google_maps_url || officeData.google_maps_url || '',
+      office_detailed_address: answers.office_detailed_address || officeData.office_detailed_address || '',
     });
 
     const now = new Date().toISOString();
@@ -330,6 +399,8 @@ class DatabaseEngine {
       office_class: answers.office_class || 'فئة أولى',
       office_building_type: answers.office_building_type || 'مبنى منفصل',
       operational_status: answers.operational_status || 'نشط',
+      google_maps_url: answers.google_maps_url || '',
+      office_detailed_address: answers.office_detailed_address || '',
     });
 
     const draftRecord: SurveyResponseRecord = {
@@ -492,6 +563,20 @@ class DatabaseEngine {
       if (r.answers.sales_training_need?.includes('بشكل عاجل')) urgentTrainingCount++;
     });
 
+    // Pension transactions stats
+    let totalPensions = 0;
+    let officesWithPensions = 0;
+    let pensionHeavyOffices = 0; // >= 3500
+    completedResponses.forEach(r => {
+      const p = Number(r.answers?.monthly_tx_pensions) || 0;
+      if (p > 0) {
+        totalPensions += p;
+        officesWithPensions++;
+        if (p >= 3500) pensionHeavyOffices++;
+      }
+    });
+    const avgPensionsPerOffice = officesWithPensions > 0 ? Math.round(totalPensions / officesWithPensions) : 0;
+
     const count = completedCount || 1;
 
     return {
@@ -511,6 +596,12 @@ class DatabaseEngine {
       top_complaints: topComplaints,
       top_demanded_services: topDemandedServices,
       top_competitive_advantages: topCompetitiveAdv,
+      pension_stats: {
+        total_monthly_pensions: totalPensions,
+        avg_monthly_pensions_per_office: avgPensionsPerOffice,
+        pension_heavy_offices: pensionHeavyOffices,
+        pct_pension_heavy: officesWithPensions > 0 ? Math.round((pensionHeavyOffices / officesWithPensions) * 100) : 0,
+      },
       operational_indicators: {
         avg_downtime_hours: Number((downtimeSum / count).toFixed(1)),
         pct_working_queue: Number(((workingQueueCount / count) * 100).toFixed(1)),
@@ -594,7 +685,9 @@ class DatabaseEngine {
         'سوبر توفير شهرياً': a.new_super_savings_accounts_monthly,
         'بطاقات ميزة معاشات': a.new_meza_pension_cards_monthly,
         'بطاقات إيزي باي': a.new_easypay_cards_monthly,
-        'معاملات المعاشات': a.monthly_tx_pensions,
+        'معاملات المعاشات الشهرية': a.monthly_tx_pensions,
+        'تقدير المعاشات اليومي (فترة الذروة)': Math.round((Number(a.monthly_tx_pensions) || 0) / 6),
+        'كثافة المعاشات لكل شباك': Math.round((Number(a.monthly_tx_pensions) || 0) / Math.max(1, Number(a.active_service_windows) || 1)),
         'معاملات الحوالات': a.monthly_tx_instant_remittances,
         'معاملات الطرود والبريد السريع': (Number(a.monthly_tx_express_mail || 0) + Number(a.monthly_tx_parcels || 0)),
         'معدل الشكاوى الشهري': a.monthly_complaints_count,
@@ -658,7 +751,13 @@ class DatabaseEngine {
     const headers = Object.keys(rows[0]);
     const escapeCsv = (val: unknown) => {
       if (val === null || val === undefined) return '""';
-      const str = String(val).replace(/"/g, '""');
+      let str = String(val);
+      // CSV Formula Injection Defense (OWASP):
+      // Neutralize spreadsheet command triggers (=, +, -, @, \t, \r)
+      if (/^[=+\-@\t\r]/.test(str)) {
+        str = "'" + str;
+      }
+      str = str.replace(/"/g, '""');
       return `"${str}"`;
     };
 
@@ -669,6 +768,100 @@ class DatabaseEngine {
     ];
 
     return csvLines.join('\r\n');
+  }
+
+  // --- Operational Alerts Engine ---
+  public getAlertsHistory(): OperationalAlertRecord[] {
+    return (this.data.alerts || []).sort(
+      (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+    );
+  }
+
+  public getBelowAveragePensionOffices(customThreshold?: number) {
+    const completed = this.data.responses.filter(r => r.status === 'completed');
+    let totalPensions = 0;
+    completed.forEach(r => {
+      totalPensions += Number(r.answers?.monthly_tx_pensions) || 0;
+    });
+    const avg = completed.length > 0 ? Math.round(totalPensions / completed.length) : 2618;
+    const threshold = customThreshold !== undefined && customThreshold > 0 ? customThreshold : avg;
+
+    const belowAverage = completed
+      .filter(r => (Number(r.answers?.monthly_tx_pensions) || 0) < threshold)
+      .map(r => {
+        const p = Number(r.answers?.monthly_tx_pensions) || 0;
+        return {
+          office_code: r.office_code,
+          office_name: r.office_name,
+          governorate: r.governorate,
+          postal_area: r.postal_area,
+          manager_name: r.manager_name,
+          manager_mobile: r.manager_mobile,
+          office_class: r.office_class,
+          pension_tx: p,
+          average_threshold: threshold,
+          deficit: threshold - p,
+          deficit_percentage: Math.round(((threshold - p) / threshold) * 100),
+          active_service_windows: r.answers?.active_service_windows || 1,
+        };
+      })
+      .sort((a, b) => b.deficit - a.deficit);
+
+    return {
+      average_threshold: threshold,
+      total_completed: completed.length,
+      below_average_count: belowAverage.length,
+      below_average_percentage: Math.round((belowAverage.length / Math.max(1, completed.length)) * 100),
+      offices: belowAverage,
+    };
+  }
+
+  public dispatchPensionAlert(options: {
+    targetOfficeCodes?: string[];
+    customMessage?: string;
+    dispatchedBy?: string;
+    channels?: ('sms' | 'internal_system' | 'email')[];
+    customThreshold?: number;
+  }): OperationalAlertRecord {
+    if (!this.data.alerts) this.data.alerts = [];
+
+    const stats = this.getBelowAveragePensionOffices(options.customThreshold);
+    let targetOffices = stats.offices;
+    if (options.targetOfficeCodes && options.targetOfficeCodes.length > 0) {
+      const codeSet = new Set(options.targetOfficeCodes);
+      targetOffices = targetOffices.filter(o => codeSet.has(o.office_code));
+    }
+
+    const defaultMsg = `تنبيه تشغيلي عاجل: متوسط عمليات المعاشات الشهرية بمكتبكم يقل عن المعدل العام المستهدف للهيئة (~${stats.average_threshold.toLocaleString('ar-EG')} عملية). يُرجى تفعيل خطة تيسير المعاملات واستقطاب بطاقات ميزة وتكثيف جهود الخدمة.`;
+
+    const alertRecord: OperationalAlertRecord = {
+      id: 'ALT-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).substring(2, 6).toUpperCase(),
+      created_at: new Date().toISOString(),
+      title: targetOffices.length === 1
+        ? `تنبيه تنشيط عمليات المعاشات - ${targetOffices[0].office_name}`
+        : `تنبيه آلي مجمع لكافة المكاتب الأقل من المتوسط في عمليات المعاشات (${targetOffices.length} مكتب)`,
+      type: targetOffices.length === 1 ? 'single_office_pension' : 'below_average_pensions',
+      target_office_codes: targetOffices.map(o => o.office_code),
+      total_offices_affected: targetOffices.length,
+      average_threshold: stats.average_threshold,
+      message_template: options.customMessage || defaultMsg,
+      dispatched_by: options.dispatchedBy || 'الإدارة المركزية للعمليات والشمول المالي',
+      channels: options.channels || ['sms', 'internal_system'],
+      status: 'completed',
+      sample_offices: targetOffices.slice(0, 10).map(o => ({
+        code: o.office_code,
+        name: o.office_name,
+        governorate: o.governorate,
+        pension_tx: o.pension_tx,
+        manager_name: o.manager_name,
+        manager_mobile: o.manager_mobile,
+        deficit: o.deficit,
+      })),
+    };
+
+    this.data.alerts.push(alertRecord);
+    this.saveToFile();
+    return alertRecord;
   }
 }
 

@@ -8,9 +8,13 @@ import {
   Compass,
   BookOpen,
   Layers,
+  ShieldCheck,
+  KeyRound,
+  LogOut,
 } from 'lucide-react';
 import { SurveyCategoriesGuideModal } from './SurveyCategoriesGuideModal';
 import { EgyptPostLogo } from './EgyptPostLogo';
+import { useAdminAuth } from '../context/AdminAuthContext';
 
 interface HeaderProps {
   activeTab: 'survey' | 'dashboard' | 'kpis' | 'responses' | 'guide';
@@ -26,6 +30,7 @@ export const Header: React.FC<HeaderProps> = ({
   onExportCsv,
 }) => {
   const [isGuideOpen, setIsGuideOpen] = useState(false);
+  const { isAuthenticated, openLoginModal, logout } = useAdminAuth();
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200">
@@ -133,6 +138,31 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Zone 3: Direct Actions & Guide */}
         <div className="flex items-center gap-2 shrink-0">
+          {/* Admin Authentication Status / Trigger */}
+          {isAuthenticated ? (
+            <div className="flex items-center gap-1.5 px-2.5 py-1 bg-emerald-50 border border-emerald-300 rounded-lg text-xs font-semibold text-emerald-900 shadow-2xs">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" />
+              <span className="hidden sm:inline">مشرف معتمد</span>
+              <button
+                onClick={logout}
+                className="mr-1 p-0.5 text-stone-400 hover:text-rose-700 transition-colors"
+                title="تسجيل خروج المشرف"
+              >
+                <LogOut className="w-3 h-3" />
+              </button>
+            </div>
+          ) : (
+            <button
+              onClick={() => openLoginModal('يرجى تسجيل الدخول بمفتاح الإدارة للوصول إلى الوظائف الرقابية.')}
+              className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-stone-700 hover:text-emerald-950 bg-stone-100 hover:bg-stone-200 border border-stone-300 rounded-lg transition-colors whitespace-nowrap shadow-2xs"
+              title="تسجيل الدخول الإداري"
+            >
+              <KeyRound className="w-3.5 h-3.5 text-amber-600" />
+              <span className="hidden sm:inline">دخول المشرف</span>
+              <span className="sm:hidden">مشرف</span>
+            </button>
+          )}
+
           <button
             onClick={() => setIsGuideOpen(true)}
             className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-emerald-900 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300/80 rounded-lg transition-colors whitespace-nowrap shadow-2xs"

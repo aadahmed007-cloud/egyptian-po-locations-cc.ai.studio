@@ -118,6 +118,7 @@ export interface SurveyData {
   monthly_tx_current_day_by_day: number;
   monthly_tx_current_no_interest: number;
   monthly_tx_pensions: number;
+  daily_peak_pension_tx?: number;
   monthly_tx_instant_remittances: number;
   monthly_tx_gov_services: number;
   monthly_tx_express_mail: number;
@@ -201,6 +202,12 @@ export interface DashboardStats {
   top_complaints: { cause: string; count: number }[];
   top_demanded_services: { service: string; count: number }[];
   top_competitive_advantages: { advantage: string; count: number }[];
+  pension_stats?: {
+    total_monthly_pensions: number;
+    avg_monthly_pensions_per_office: number;
+    pension_heavy_offices: number;
+    pct_pension_heavy: number;
+  };
   operational_indicators: {
     avg_downtime_hours: number;
     pct_working_queue: number;
@@ -219,3 +226,27 @@ export interface DataDictionaryEntry {
   required: boolean;
   validation: string;
 }
+
+export interface OperationalAlertRecord {
+  id: string;
+  created_at: string;
+  title: string;
+  type: 'below_average_pensions' | 'single_office_pension' | 'custom_operational';
+  target_office_codes: string[];
+  total_offices_affected: number;
+  average_threshold: number;
+  message_template: string;
+  dispatched_by: string;
+  channels: ('sms' | 'internal_system' | 'email')[];
+  status: 'dispatched' | 'completed';
+  sample_offices?: {
+    code: string;
+    name: string;
+    governorate: string;
+    pension_tx: number;
+    manager_name: string;
+    manager_mobile: string;
+    deficit: number;
+  }[];
+}
+

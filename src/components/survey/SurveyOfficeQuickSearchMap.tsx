@@ -2,7 +2,10 @@ import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, Tooltip, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import { PostOffice } from '../../types/survey';
-import { extractCoordinatesFromGoogleMapsUrl } from '../../utils/coordinates';
+import {
+  extractCoordinatesFromGoogleMapsUrl,
+  buildGoogleMapsSearchUrl,
+} from '../../utils/coordinates';
 import {
   Search,
   MapPin,
@@ -14,6 +17,7 @@ import {
   Sparkles,
   Maximize2,
   ChevronLeft,
+  ExternalLink,
 } from 'lucide-react';
 
 interface SurveyOfficeQuickSearchMapProps {
@@ -335,6 +339,16 @@ export const SurveyOfficeQuickSearchMap: React.FC<SurveyOfficeQuickSearchMapProp
                       <div>القطاع: <strong>{office.postal_sector}</strong></div>
                       <div>الدرجة: <span className="text-emerald-800 font-bold">{office.office_class}</span></div>
                     </div>
+
+                    <a
+                      href={buildGoogleMapsSearchUrl(office.office_name, office.governorate_district)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-3xs font-bold text-sky-700 hover:text-sky-900 hover:underline pt-1"
+                    >
+                      <ExternalLink className="w-3 h-3" />
+                      <span>التحقق بالاسم على Google Maps</span>
+                    </a>
 
                     <button
                       type="button"

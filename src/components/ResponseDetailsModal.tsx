@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { SurveyResponseRecord } from '../types/survey';
+import { useAdminAuth } from '../context/AdminAuthContext';
 import { SURVEY_CATEGORIES } from '../data/surveyCategories';
 import {
   X,
@@ -19,19 +20,116 @@ import {
   TrendingUp,
   AlertTriangle,
   Info,
+  Send,
+  CheckCircle2,
+  Compass,
+  ExternalLink,
+  Search,
 } from 'lucide-react';
 import { EgyptPostLogo } from './EgyptPostLogo';
+import { MapsGroundingPanel } from './MapsGroundingPanel';
+import { extractCoordinatesFromGoogleMapsUrl, buildGoogleMapsSearchUrl } from '../utils/coordinates';
 
 interface ResponseDetailsModalProps {
   response: SurveyResponseRecord | null;
   onClose: () => void;
+  onResponseUpdated?: (updated: SurveyResponseRecord) => void;
 }
 
-export const ResponseDetailsModal: React.FC<ResponseDetailsModalProps> = ({ response, onClose }) => {
+export const ResponseDetailsModal: React.FC<ResponseDetailsModalProps> = ({
+  response,
+  onClose,
+  onResponseUpdated,
+}) => {
+  const { authFetch } = useAdminAuth();
   const [activeTab, setActiveTab] = useState<number | 'all'>('all');
+  const [isSendingAlert, setIsSendingAlert] = useState(false);
+  const [alertSuccess, setAlertSuccess] = useState<string | null>(null);
+  const [showMapsGrounding, setShowMapsGrounding] = useState(false);
+  const [isEditingLocation, setIsEditingLocation] = useState(false);
+  const [locationDraft, setLocationDraft] = useState('');
+  const [isSavingLocation, setIsSavingLocation] = useState(false);
+  const [locationFeedback, setLocationFeedback] = useState<{ ok: boolean; message: string } | null>(null);
+
+  useEffect(() => {
+    setShowMapsGrounding(false);
+    setIsEditingLocation(false);
+    setLocationFeedback(null);
+  }, [response?.response_id, response?.id]);
 
   if (!response) return null;
+
+  const handleSaveOfficeLocation = async (rawUrlOrCoords: string) => {
+    const trimmed = rawUrlOrCoords.trim();
+    if (!trimmed) {
+      setLocationFeedback({ ok: false, message: 'يرجى إدخال رابط Google Maps أو إحداثيات صحيحة.' });
+      return;
+    }
+
+    setIsSavingLocation(true);
+    setLocationFeedback(null);
+    try {
+      const res = await authFetch(`/api/offices/${encodeURIComponent(response.office_code)}/location`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ google_maps_url: trimmed }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        setLocationFeedback({ ok: false, message: data.error || 'تعذر حفظ موقع المكتب.' });
+        return;
+      }
+      if (data.response && onResponseUpdated) {
+        onResponseUpdated(data.response);
+      }
+      setIsEditingLocation(false);
+      setLocationFeedback({
+        ok: true,
+        message: `تم تحديث موقع المكتب إلى (${Number(data.coordinates?.lat).toFixed(5)}, ${Number(data.coordinates?.lng).toFixed(5)})`,
+      });
+    } catch {
+      setLocationFeedback({ ok: false, message: 'تعذر الاتصال بالخادم أثناء حفظ الإحداثيات.' });
+    } finally {
+      setIsSavingLocation(false);
+    }
+  };
   const a = response.answers;
+  const officeCoords = extractCoordinatesFromGoogleMapsUrl(
+    a?.google_maps_url,
+    response.governorate,
+    response.office_code
+  );
+
+  const pensionTx = Number(a?.monthly_tx_pensions) || 0;
+  const isBelowAverage = pensionTx < 2618;
+  const deficit = Math.max(0, 2618 - pensionTx);
+  const deficitPct = Math.round((deficit / 2618) * 100);
+
+  const handleSendAlert = async () => {
+    setIsSendingAlert(true);
+    try {
+      const res = await authFetch('/api/alerts/dispatch', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          target_office_codes: [response.office_code],
+          custom_message: `تنبيه تشغيلي عاجل لمدير مكتب ${response.office_name}: متوسط عمليات المعاشات بمكتبكم (${pensionTx.toLocaleString('ar-EG')} عملية) يقل عن معدل الهيئة المستهدف (~2,618 عملية). يُرجى تفعيل خطة تيسير المعاملات واستقطاب بطاقات ميزة وتكثيف جهود الصرف.`,
+          dispatched_by: 'لوحة التحكم الإدارية',
+          channels: ['sms', 'internal_system'],
+          threshold: 2618,
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setAlertSuccess(`تم إرسال التنبيه التشغيلي بنجاح إلى مدير المكتب (${response.manager_name} - ${response.manager_mobile})`);
+        setTimeout(() => setAlertSuccess(null), 5000);
+      }
+    } catch (err) {
+      console.error('Failed to dispatch alert:', err);
+    } finally {
+      setIsSendingAlert(false);
+    }
+  };
 
   const getCategoryIcon = (id: number, className = 'w-4 h-4') => {
     switch (id) {
@@ -344,11 +442,81 @@ export const ResponseDetailsModal: React.FC<ResponseDetailsModalProps> = ({ resp
                   </div>
                 </div>
 
+                {/* Pension Operations Highlight Card */}
+                <div className="p-3 rounded-xl bg-gradient-to-r from-emerald-50 via-teal-50 to-amber-50/60 border border-emerald-300 flex flex-wrap items-center justify-between gap-3 text-xs">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-8 h-8 rounded-lg bg-emerald-800 text-amber-300 font-bold flex items-center justify-center text-xs shadow-2xs">
+                      EG
+                    </div>
+                    <div>
+                      <div className="font-bold text-emerald-950 flex items-center gap-2">
+                        <span>عمليات صرف المعاشات الشهرية:</span>
+                        <span className="font-mono text-sm font-black text-emerald-900 bg-white px-2 py-0.5 rounded border border-emerald-300">
+                          {(a.monthly_tx_pensions || 0).toLocaleString('ar-EG')} عملية / شهر
+                        </span>
+                      </div>
+                      <p className="text-3xs text-stone-600 mt-0.5">
+                        التقدير اليومي في أيام الذروة (أول 6 أيام): ~{Math.round((a.monthly_tx_pensions || 0) / 6).toLocaleString('ar-EG')} عملية / يوم — العبء لكل شباك عامل: ~{Math.round((a.monthly_tx_pensions || 0) / Math.max(1, a.active_service_windows || 1)).toLocaleString('ar-EG')} عملية
+                      </p>
+                    </div>
+                  </div>
+                  <span className={`text-2xs font-bold px-2.5 py-1 rounded-full ${
+                    (a.monthly_tx_pensions || 0) >= 3500
+                      ? 'bg-emerald-800 text-amber-300'
+                      : (a.monthly_tx_pensions || 0) >= 2000
+                      ? 'bg-amber-100 text-amber-900 border border-amber-300'
+                      : 'bg-stone-100 text-stone-700'
+                  }`}>
+                    {(a.monthly_tx_pensions || 0) >= 3500 ? 'كثافة عالية جداً' : (a.monthly_tx_pensions || 0) >= 2000 ? 'كثافة متوسطة' : 'كثافة عادية'}
+                  </span>
+                </div>
+
+                {/* Below Average Performance Alert Card */}
+                {isBelowAverage && (
+                  <div className="p-3 rounded-xl bg-amber-50/90 border border-amber-300 space-y-2 text-xs">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2 font-bold text-amber-950">
+                        <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0" />
+                        <span>أداء عمليات المعاشات يقل عن المتوسط العام للهيئة</span>
+                      </div>
+                      <span className="font-mono text-2xs font-black px-2 py-0.5 rounded bg-rose-100 text-rose-950 border border-rose-300">
+                        {deficitPct}%- عجز ({deficit.toLocaleString('ar-EG')} عملية)
+                      </span>
+                    </div>
+
+                    <p className="text-2xs text-stone-600 leading-relaxed">
+                      متوسط عمليات المكتب الحالي ({pensionTx.toLocaleString('ar-EG')}) يقل عن متوسط الهيئة العام المستهدف (~2,618 عملية شهرياً). يُوصى بتوجيه تنبيه للمكتب لتيسير تدفق أصحاب المعاشات وتكثيف إصدار بطاقات ميزة.
+                    </p>
+
+                    <div className="flex items-center justify-between gap-3 pt-1 border-t border-amber-200">
+                      {alertSuccess ? (
+                        <div className="text-2xs text-emerald-800 font-bold flex items-center gap-1.5 animate-fadeIn">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                          <span>{alertSuccess}</span>
+                        </div>
+                      ) : (
+                        <span className="text-3xs text-stone-500">
+                          سيتم إرسال التنبيه عبر رسائل SMS إلى هاتف المدير ({response.manager_mobile}) والبوابة الداخلية.
+                        </span>
+                      )}
+
+                      <button
+                        onClick={handleSendAlert}
+                        disabled={isSendingAlert}
+                        className="px-3 py-1.5 rounded-lg bg-amber-700 hover:bg-amber-800 text-white font-bold text-2xs flex items-center gap-1.5 shadow-xs transition-colors shrink-0 cursor-pointer disabled:opacity-50"
+                      >
+                        <Send className="w-3.5 h-3.5" />
+                        <span>{isSendingAlert ? 'جارٍ الإرسال...' : 'إرسال تنبيه تشغيلي لمدير المكتب'}</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
+
                 {/* Monthly operations */}
                 <div className="space-y-1.5">
-                  <span className="text-stone-600 font-bold block">متوسط عدد العمليات الشهرية المنفذة:</span>
+                  <span className="text-stone-600 font-bold block">متوسط عدد العمليات الشهرية المنفذة لباقي الخدمات:</span>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-2xs bg-stone-50/70 p-3 rounded-lg border border-stone-200">
-                    <div>معاشات: <strong className="font-mono">{a.monthly_tx_pensions || 0}</strong></div>
+                    <div>توفير عادي وسوبر: <strong className="font-mono">{(a.monthly_tx_regular_savings || 0) + (a.monthly_tx_super_savings || 0)}</strong></div>
                     <div>حوالات فورية: <strong className="font-mono">{a.monthly_tx_instant_remittances || 0}</strong></div>
                     <div>خدمات حكومية: <strong className="font-mono">{a.monthly_tx_gov_services || 0}</strong></div>
                     <div>بريد سريع وطرود: <strong className="font-mono">{(a.monthly_tx_express_mail || 0) + (a.monthly_tx_parcels || 0)}</strong></div>
@@ -400,12 +568,129 @@ export const ResponseDetailsModal: React.FC<ResponseDetailsModalProps> = ({ resp
                   </div>
                 </div>
 
-                {a.google_maps_url && (
-                  <div className="text-2xs">
-                    <a href={a.google_maps_url} target="_blank" rel="noreferrer" className="text-purple-700 hover:text-purple-900 font-bold underline inline-flex items-center gap-1">
-                      <MapPin className="w-3.5 h-3.5" /> فتح إحداثيات الموقع على Google Maps
-                    </a>
+                <div className="space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-2xs">
+                    <div className="flex flex-wrap items-center gap-3">
+                      {a.google_maps_url ? (
+                        <a
+                          href={a.google_maps_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-purple-700 hover:text-purple-900 font-bold underline inline-flex items-center gap-1"
+                        >
+                          <MapPin className="w-3.5 h-3.5" />
+                          <span>فتح الإحداثيات المسجلة ({officeCoords.lat.toFixed(5)}, {officeCoords.lng.toFixed(5)})</span>
+                        </a>
+                      ) : (
+                        <span className="text-stone-400">لا يوجد رابط إحداثيات مسجل</span>
+                      )}
+
+                      <a
+                        href={buildGoogleMapsSearchUrl(
+                          response.office_name,
+                          response.governorate,
+                          a.office_detailed_address
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-emerald-800 hover:text-emerald-950 font-bold underline inline-flex items-center gap-1"
+                      >
+                        <Search className="w-3.5 h-3.5" />
+                        <span>البحث باسم المكتب في Google Maps</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (isEditingLocation) {
+                            setIsEditingLocation(false);
+                          } else {
+                            setLocationDraft(
+                              a.google_maps_url || `${officeCoords.lat.toFixed(6)}, ${officeCoords.lng.toFixed(6)}`
+                            );
+                            setLocationFeedback(null);
+                            setIsEditingLocation(true);
+                          }
+                        }}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg font-bold border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-950 transition-colors cursor-pointer"
+                      >
+                        <MapPin className="w-3.5 h-3.5 text-amber-700" />
+                        <span>{isEditingLocation ? 'إلغاء التعديل' : 'تعديل / تثبيت الموقع الفعلي'}</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => setShowMapsGrounding(prev => !prev)}
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-bold border transition-colors cursor-pointer ${
+                          showMapsGrounding
+                            ? 'bg-sky-800 text-white border-sky-800 shadow-2xs'
+                            : 'bg-sky-50 hover:bg-sky-100 text-sky-900 border-sky-200'
+                        }`}
+                      >
+                        <Compass className="w-3.5 h-3.5" />
+                        <span>
+                          {showMapsGrounding
+                            ? 'إخفاء تحليل Google Maps الحي'
+                            : 'استكشاف المحيط الجغرافي الحي (Google Maps)'}
+                        </span>
+                      </button>
+                    </div>
                   </div>
+
+                  {isEditingLocation && (
+                    <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 space-y-2 text-2xs">
+                      <label className="block font-bold text-amber-950">
+                        أدخل رابط Google Maps المباشر (أو رابط مشاركة maps.app.goo.gl أو إحداثيات مثل 30.05099, 31.24997):
+                      </label>
+                      <div className="flex flex-col sm:flex-row gap-2">
+                        <input
+                          type="text"
+                          dir="ltr"
+                          value={locationDraft}
+                          onChange={e => setLocationDraft(e.target.value)}
+                          placeholder="https://maps.google.com/?q=30.05099,31.24997"
+                          className="flex-1 px-3 py-1.5 text-xs font-mono bg-white border border-amber-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-emerald-700"
+                        />
+                        <button
+                          type="button"
+                          disabled={isSavingLocation}
+                          onClick={() => handleSaveOfficeLocation(locationDraft)}
+                          className="px-4 py-1.5 bg-emerald-800 hover:bg-emerald-900 text-white font-bold rounded-lg transition-colors cursor-pointer disabled:opacity-50 shrink-0"
+                        >
+                          {isSavingLocation ? 'جارٍ الحفظ...' : 'حفظ وتحديث الخريطة'}
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  {locationFeedback && (
+                    <div
+                      className={`p-2 rounded-lg border text-2xs font-semibold ${
+                        locationFeedback.ok
+                          ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                          : 'bg-rose-50 border-rose-200 text-rose-800'
+                      }`}
+                    >
+                      {locationFeedback.message}
+                    </div>
+                  )}
+                </div>
+
+                {showMapsGrounding && (
+                  <MapsGroundingPanel
+                    key={`${response.response_id}-${response.office_code}`}
+                    officeName={response.office_name}
+                    officeCode={response.office_code}
+                    governorate={response.governorate}
+                    address={a.office_detailed_address}
+                    latitude={officeCoords.lat}
+                    longitude={officeCoords.lng}
+                    onClose={() => setShowMapsGrounding(false)}
+                    onApplyLocation={url => handleSaveOfficeLocation(url)}
+                  />
                 )}
 
                 {/* Ranked Customer Segments */}

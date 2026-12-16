@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { SurveyResponseRecord, PostOffice } from '../types/survey';
+import { useAdminAuth } from '../context/AdminAuthContext';
 import {
   Compass,
   MapPin,
@@ -278,6 +279,40 @@ const KPI_DEFINITIONS: KPIMetricDefinition[] = [
 
   // 4. المؤشرات المالية والشمول المالي
   {
+    id: 'pension_window_load_index',
+    dimension: 'financial',
+    dimensionArabic: 'المؤشرات المالية والشمول المالي',
+    name: 'مؤشر الكثافة التشغيلية لعمليات صرف المعاشات للشباك',
+    formula: 'متوسط عمليات المعاشات الشهرية بالمكتب ÷ عدد شبابيك الخدمة العاملة',
+    benchmarkTarget: '≤ 750 عملية / شباك شهرياً',
+    benchmarkValue: 750,
+    unit: 'عملية / شباك',
+    strategicImportance: 'خدمة أصحاب المعاشات هي الشريحة الأكبر؛ يضمن هذا المؤشر توازن عبء العمل ومنع التكدس وتوفير السيولة بأيام الصرف.',
+    recommendedAction: 'تخصيص شباك مسار سريع لكبار السن وتوجيه سيارات بريد متنقلة للمكاتب التي يتخطى فيها المؤشر 800 عملية/شباك.',
+    calculate: (responses) => {
+      if (responses.length === 0) return { actualValue: 0, displayValue: '0', percentageAchievement: 100, status: 'optimal', subtext: 'لا توجد بيانات' };
+      let totalPensions = 0;
+      let totalActiveWindows = 0;
+
+      responses.forEach(r => {
+        totalPensions += Number(r.answers?.monthly_tx_pensions) || 0;
+        totalActiveWindows += Number(r.answers?.active_service_windows) || 1;
+      });
+
+      if (totalActiveWindows === 0) return { actualValue: 0, displayValue: '—', percentageAchievement: 100, status: 'optimal', subtext: 'لا توجد شبابيك' };
+      const ratio = Math.round(totalPensions / totalActiveWindows);
+      const achievement = Math.max(0, Math.min(100, Math.round((750 / Math.max(ratio, 1)) * 100)));
+      const status = ratio <= 750 ? 'optimal' : ratio <= 950 ? 'warning' : 'danger';
+      return {
+        actualValue: ratio,
+        displayValue: `${ratio.toLocaleString('ar-EG')} عملية / شباك`,
+        percentageAchievement: achievement,
+        status,
+        subtext: `إجمالي المعاشات: ${totalPensions.toLocaleString('ar-EG')} عملية عبر ${totalActiveWindows} شباك`,
+      };
+    },
+  },
+  {
     id: 'financial_inclusion_growth',
     dimension: 'financial',
     dimensionArabic: 'المؤشرات المالية والشمول المالي',
@@ -462,6 +497,7 @@ interface KPIMetricsHubProps {
 }
 
 export const KPIMetricsHub: React.FC<KPIMetricsHubProps> = ({ onExportExcel }) => {
+  const { authFetch, token } = useAdminAuth();
   const [responses, setResponses] = useState<SurveyResponseRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedDimension, setSelectedDimension] = useState<string>('all');
@@ -472,20 +508,25 @@ export const KPIMetricsHub: React.FC<KPIMetricsHubProps> = ({ onExportExcel }) =
   // Fetch responses
   const fetchResponses = () => {
     setLoading(true);
-    fetch('/api/responses')
+    authFetch('/api/responses')
       .then(res => res.json())
       .then(data => {
         if (data.success && data.responses) {
           setResponses(data.responses);
+        } else {
+          setResponses([]);
         }
       })
-      .catch(err => console.error(err))
+      .catch(err => {
+        console.error(err);
+        setResponses([]);
+      })
       .finally(() => setLoading(false));
   };
 
   useEffect(() => {
     fetchResponses();
-  }, []);
+  }, [token]);
 
   // Filter responses by office class if specified
   const filteredResponses = useMemo(() => {

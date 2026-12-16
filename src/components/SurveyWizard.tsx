@@ -146,7 +146,8 @@ const INITIAL_DATA: SurveyData = {
   monthly_tx_current_gold: 80,
   monthly_tx_current_day_by_day: 50,
   monthly_tx_current_no_interest: 60,
-  monthly_tx_pensions: 3200,
+  monthly_tx_pensions: 3500,
+  daily_peak_pension_tx: 583,
   monthly_tx_instant_remittances: 1400,
   monthly_tx_gov_services: 600,
   monthly_tx_express_mail: 210,
@@ -971,6 +972,12 @@ export const SurveyWizard: React.FC<SurveyWizardProps> = ({ onSurveySubmitted, o
               <div>
                 <span className="text-stone-500 block">إجمالي الشبابيك العاملة:</span>
                 <span className="font-medium text-stone-800">{data.active_service_windows} من {data.total_service_windows}</span>
+              </div>
+              <div>
+                <span className="text-stone-500 block">عمليات صرف المعاشات:</span>
+                <span className="font-bold text-emerald-900 font-mono">
+                  {(Number(data.monthly_tx_pensions) || 0).toLocaleString('ar-EG')} عملية / شهر (~{Math.round((Number(data.monthly_tx_pensions) || 0) / 6).toLocaleString('ar-EG')} يومياً في الذروة)
+                </span>
               </div>
               <div>
                 <span className="text-stone-500 block">المتطلب العاجل:</span>

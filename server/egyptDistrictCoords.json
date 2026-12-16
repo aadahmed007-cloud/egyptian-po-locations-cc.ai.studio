@@ -1,0 +1,2552 @@
+{
+  "القاهرة|العتبة": {
+    "lat": 30.050991,
+    "lng": 31.249974,
+    "source": "OSM_DISTRICT",
+    "matchedName": "العتبة"
+  },
+  "القاهرة|الأهرام الظاهر": {
+    "lat": 30.062071,
+    "lng": 31.254891,
+    "source": "OSM_DISTRICT",
+    "matchedName": "الظاهر"
+  },
+  "القاهرة|باب اللوق": {
+    "lat": 30.045831,
+    "lng": 31.239586,
+    "source": "OSM_DISTRICT",
+    "matchedName": "باب اللوق"
+  },
+  "القاهرة|الزمالك": {
+    "lat": 30.062993,
+    "lng": 31.219634,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "الزمالك"
+  },
+  "القاهرة|شبرا مصر": {
+    "lat": 30.072269,
+    "lng": 31.247581,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "خير زمان شبرا مصر 2"
+  },
+  "القاهرة|الروضة": {
+    "lat": 30.016784,
+    "lng": 31.224489,
+    "source": "OSM_DISTRICT",
+    "matchedName": "جزيرة الروضة"
+  },
+  "القاهرة|العباسية": {
+    "lat": 30.066667,
+    "lng": 31.283333,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "العباسية"
+  },
+  "القاهرة|الوايلي": {
+    "lat": 30.066818,
+    "lng": 31.276079,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "الوايلى"
+  },
+  "القاهرة|الجمالية": {
+    "lat": 30.051809,
+    "lng": 31.264853,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "الجمالية"
+  },
+  "القاهرة|الدرب الأحمر": {
+    "lat": 30.042173,
+    "lng": 31.262047,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "الدرب الأحمر"
+  },
+  "القاهرة|الموسكي": {
+    "lat": 30.050353,
+    "lng": 31.253695,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "الموسكى"
+  },
+  "القاهرة|الأزبكية": {
+    "lat": 30.053889,
+    "lng": 31.245473,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "الأزبكية"
+  },
+  "القاهرة|بولاق أبو العلا": {
+    "lat": 30.063093,
+    "lng": 31.228925,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "مستشفي بولاق ابو العلا"
+  },
+  "القاهرة|منشأة ناصر": {
+    "lat": 30.043024,
+    "lng": 31.283699,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "مركز طبى منشأة ناصر"
+  },
+  "القاهرة|قصر النيل": {
+    "lat": 30.043689,
+    "lng": 31.229834,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "كوبري قصر النيل"
+  },
+  "القاهرة|الأميرية": {
+    "lat": 30.1,
+    "lng": 31.283333,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "الأميرية"
+  },
+  "القاهرة|الزاوية الحمراء": {
+    "lat": 30.092431,
+    "lng": 31.273351,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "شارع شركات الزاوية الحمراء"
+  },
+  "القاهرة|روض الفرج": {
+    "lat": 30.080565,
+    "lng": 31.245351,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "محطة مترو روض الفرج"
+  },
+  "القاهرة|الساحل": {
+    "lat": 30.091797,
+    "lng": 31.237528,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "الساحل"
+  },
+  "القاهرة|مصر الجديدة": {
+    "lat": 30.100599,
+    "lng": 31.332914,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "مصر الجديدة"
+  },
+  "القاهرة|مدينة نصر أول": {
+    "lat": 30.063617,
+    "lng": 31.335629,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "الشركة الدولية للخدمات البريدية ايجى سيرف فرع مدينة نصر"
+  },
+  "القاهرة|مدينة نصر ثان": {
+    "lat": 30.059145,
+    "lng": 31.302916,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "كشري مصر"
+  },
+  "القاهرة|النزهة": {
+    "lat": 30.128097,
+    "lng": 31.360524,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "النزهة‎"
+  },
+  "القاهرة|عين شمس": {
+    "lat": 30.130476,
+    "lng": 31.316749,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "عين شمس"
+  },
+  "القاهرة|المطرية": {
+    "lat": 30.121376,
+    "lng": 31.313979,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "المطرية"
+  },
+  "القاهرة|المرج": {
+    "lat": 30.142866,
+    "lng": 31.357042,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "محور المرج"
+  },
+  "القاهرة|حدائق القبة": {
+    "lat": 30.082178,
+    "lng": 31.282539,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "حدائق القبة"
+  },
+  "القاهرة|الزيتون": {
+    "lat": 30.099836,
+    "lng": 31.308219,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "الزيتون"
+  },
+  "القاهرة|السلام أول": {
+    "lat": 29.984073,
+    "lng": 31.237434,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "دار السلام أول"
+  },
+  "القاهرة|السلام ثان": {
+    "lat": 30.050033,
+    "lng": 31.293169,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "شارع السلام"
+  },
+  "القاهرة|التجمع الخامس": {
+    "lat": 30.003805,
+    "lng": 31.424936,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "التجمع الخامس"
+  },
+  "القاهرة|التجمع الأول": {
+    "lat": 30.063267,
+    "lng": 31.45448,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "التجمع الأول"
+  },
+  "القاهرة|التجمع الثالث": {
+    "lat": 29.980897,
+    "lng": 31.434561,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "التجمع الثالث"
+  },
+  "القاهرة|الشروق": {
+    "lat": 30.148854,
+    "lng": 31.629562,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "الشروق"
+  },
+  "القاهرة|بدر": {
+    "lat": 30.142806,
+    "lng": 31.742824,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "بدر"
+  },
+  "القاهرة|الرحاب": {
+    "lat": 30.063584,
+    "lng": 31.488994,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "الرحاب"
+  },
+  "القاهرة|مدينتي": {
+    "lat": 30.091737,
+    "lng": 31.638061,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "Madinaty"
+  },
+  "القاهرة|العاصمة الإدارية": {
+    "lat": 29.99531,
+    "lng": 31.750102,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "مسجد مصر"
+  },
+  "القاهرة|المستقبل": {
+    "lat": 29.985296,
+    "lng": 31.305881,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "المستقبل"
+  },
+  "القاهرة|السيدة زينب": {
+    "lat": 30.02951,
+    "lng": 31.24081,
+    "source": "OPEN_METEO",
+    "matchedName": "السيدة زينب"
+  },
+  "القاهرة|المعادي": {
+    "lat": 29.960331,
+    "lng": 31.263055,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "المعادى"
+  },
+  "القاهرة|المقطم": {
+    "lat": 30.016679,
+    "lng": 31.284287,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "المقطم"
+  },
+  "القاهرة|مصر القديمة": {
+    "lat": 30.007201,
+    "lng": 31.229366,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "مصر القديمة"
+  },
+  "القاهرة|البساتين": {
+    "lat": 30.000285,
+    "lng": 31.260807,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "البساتين"
+  },
+  "القاهرة|دار السلام": {
+    "lat": 29.986186,
+    "lng": 31.246721,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "دار السلام"
+  },
+  "القاهرة|المنيل": {
+    "lat": 30.021422,
+    "lng": 31.225756,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "المنيل"
+  },
+  "القاهرة|حلوان": {
+    "lat": 29.85,
+    "lng": 31.333333,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "حلوان"
+  },
+  "القاهرة|التبين": {
+    "lat": 29.7878,
+    "lng": 31.295594,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "مساكن التبين الشعبيه"
+  },
+  "القاهرة|طرة": {
+    "lat": 29.934593,
+    "lng": 31.280726,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "طرة"
+  },
+  "القاهرة|المعصرة": {
+    "lat": 29.909128,
+    "lng": 31.291284,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "المعصرة"
+  },
+  "القاهرة|15 مايو": {
+    "lat": 29.832042,
+    "lng": 31.364768,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "مدينة الخامس عشر من مايو"
+  },
+  "القاهرة|كفر العلو": {
+    "lat": 29.814546,
+    "lng": 31.308458,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "كفر العلو"
+  },
+  "الجيزة|شارع مراد الرئيسي": {
+    "lat": 30.00944,
+    "lng": 31.20861,
+    "source": "OPEN_METEO",
+    "matchedName": "الجيزة"
+  },
+  "الجيزة|الدقي": {
+    "lat": 30.038895,
+    "lng": 31.212556,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "الدقى"
+  },
+  "الجيزة|العجوزة": {
+    "lat": 30.054944,
+    "lng": 31.212728,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "العجوزة"
+  },
+  "الجيزة|المهندسين": {
+    "lat": 30.05,
+    "lng": 31.2,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "المهندسين"
+  },
+  "الجيزة|الهرم الرئيسي": {
+    "lat": 29.4075,
+    "lng": 31.17278,
+    "source": "OPEN_METEO_EN",
+    "matchedName": "Al Haram"
+  },
+  "الجيزة|فيصل": {
+    "lat": 30.017333,
+    "lng": 31.203958,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "فيصل"
+  },
+  "الجيزة|العمرانية": {
+    "lat": 29.993202,
+    "lng": 31.190547,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "العمرانية"
+  },
+  "الجيزة|الطالبية": {
+    "lat": 30.006304,
+    "lng": 31.177914,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "الطالبية بحري"
+  },
+  "الجيزة|بولاق الدكرور": {
+    "lat": 30.037544,
+    "lng": 31.195503,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "محطة مترو بولاق الدكرور"
+  },
+  "الجيزة|إمبابة": {
+    "lat": 30.088512,
+    "lng": 31.215927,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "إمبابة"
+  },
+  "الجيزة|الوراق": {
+    "lat": 30.114837,
+    "lng": 31.197446,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "شارع مصرف الوراق"
+  },
+  "الجيزة|الحوامدية": {
+    "lat": 29.892851,
+    "lng": 31.267245,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "الحوامدية"
+  },
+  "الجيزة|البدرشين": {
+    "lat": 29.851325,
+    "lng": 31.274409,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "البدرشين"
+  },
+  "الجيزة|ميت رهينة": {
+    "lat": 29.853765,
+    "lng": 31.253808,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "ميت رهينة"
+  },
+  "الجيزة|العياط": {
+    "lat": 29.619576,
+    "lng": 31.258131,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "العياط"
+  },
+  "الجيزة|الصف": {
+    "lat": 29.564722,
+    "lng": 31.281111,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "الصف"
+  },
+  "الجيزة|أطفيح": {
+    "lat": 29.414232,
+    "lng": 31.250156,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "مدينه اطفيح"
+  },
+  "الجيزة|الشيخ زايد الحي الأول": {
+    "lat": 30.02,
+    "lng": 31,
+    "source": "OPEN_METEO",
+    "matchedName": "الشيخ زايد"
+  },
+  "الجيزة|الشيخ زايد الحي الثاني عشر": {
+    "lat": 30.02,
+    "lng": 31,
+    "source": "OPEN_METEO",
+    "matchedName": "الشيخ زايد"
+  },
+  "الجيزة|أكتوبر الحي الأول": {
+    "lat": 29.995431,
+    "lng": 30.9654,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "جامعة مصر للعلوم والتكنولوجيا"
+  },
+  "الجيزة|أكتوبر الحصري": {
+    "lat": 29.81667,
+    "lng": 31.05,
+    "source": "OPEN_METEO_EN",
+    "matchedName": "6th of October City"
+  },
+  "الجيزة|المحور المركزي": {
+    "lat": 29.930489,
+    "lng": 30.915285,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "المحور المركزى"
+  },
+  "الجيزة|أوسيم": {
+    "lat": 30.125303,
+    "lng": 31.134029,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "أوسيم"
+  },
+  "الجيزة|منشأة القناطر": {
+    "lat": 30.1825,
+    "lng": 31.113093,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "منشأة القناطر"
+  },
+  "الجيزة|كرداسة": {
+    "lat": 30.031585,
+    "lng": 31.111881,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "كرداسة"
+  },
+  "الجيزة|ناهيا": {
+    "lat": 30.04835,
+    "lng": 31.126417,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "ناهيا"
+  },
+  "الجيزة|برك الخيام": {
+    "lat": 30.055886,
+    "lng": 31.156273,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "قريه برك الخيام"
+  },
+  "الجيزة|أكتوبر الحي السابع": {
+    "lat": 29.995431,
+    "lng": 30.9654,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "جامعة مصر للعلوم والتكنولوجيا"
+  },
+  "الجيزة|حدائق الأهرام": {
+    "lat": 29.969312,
+    "lng": 31.101111,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "حدائق الأهرام"
+  },
+  "الجيزة|أبو النمرس": {
+    "lat": 29.954304,
+    "lng": 31.22085,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "أبو النمرس"
+  },
+  "الجيزة|الواحات البحرية": {
+    "lat": 28.357203,
+    "lng": 28.862964,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "الواحات البحرية"
+  },
+  "الجيزة|المنطقة الصناعية بأكتوبر": {
+    "lat": 29.81667,
+    "lng": 31.05,
+    "source": "OPEN_METEO_EN",
+    "matchedName": "6th of October City"
+  },
+  "الجيزة|حدائق أكتوبر": {
+    "lat": 29.931556,
+    "lng": 31.061704,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "حدائق أكتوبر"
+  },
+  "الجيزة|أكتوبر الجديدة": {
+    "lat": 29.891041,
+    "lng": 30.914462,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "أكتوبر الجديدة"
+  },
+  "الفيوم|الفيوم الرئيسي": {
+    "lat": 29.30995,
+    "lng": 30.8418,
+    "source": "OPEN_METEO_EN",
+    "matchedName": "Al Fayyum"
+  },
+  "الفيوم|سنورس": {
+    "lat": 29.41366,
+    "lng": 30.868048,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "سنورس"
+  },
+  "الفيوم|إطسا": {
+    "lat": 29.24051,
+    "lng": 30.800202,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "أطسا"
+  },
+  "الفيوم|طامية": {
+    "lat": 29.480178,
+    "lng": 30.963532,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "تامية"
+  },
+  "الفيوم|يوسف الصديق": {
+    "lat": 29.372832,
+    "lng": 30.466487,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "مدينه يوسف الصديق"
+  },
+  "الفيوم|أبشواي": {
+    "lat": 29.362407,
+    "lng": 30.683826,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "أبشواى"
+  },
+  "الفيوم|قارون": {
+    "lat": 29.408146,
+    "lng": 30.410997,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "قارون"
+  },
+  "الفيوم|شديدة": {
+    "lat": 29.30995,
+    "lng": 30.8418,
+    "source": "OPEN_METEO_EN",
+    "matchedName": "Al Fayyum"
+  },
+  "الفيوم|قصر الباسل": {
+    "lat": 29.187522,
+    "lng": 30.820044,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "طريق قصر الباسل"
+  },
+  "الفيوم|دمو": {
+    "lat": 29.285997,
+    "lng": 30.921064,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "مساكن دمو"
+  },
+  "القليوبية|بنها الرئيسي": {
+    "lat": 30.45977,
+    "lng": 31.1842,
+    "source": "OPEN_METEO",
+    "matchedName": "بنها"
+  },
+  "القليوبية|شبرا الخيمة أول": {
+    "lat": 30.12511,
+    "lng": 31.25053,
+    "source": "OPEN_METEO",
+    "matchedName": "شبرا الخيمة"
+  },
+  "القليوبية|شبرا الخيمة ثان": {
+    "lat": 30.12511,
+    "lng": 31.25053,
+    "source": "OPEN_METEO",
+    "matchedName": "شبرا الخيمة"
+  },
+  "القليوبية|قليوب المحطة": {
+    "lat": 30.18231,
+    "lng": 31.22725,
+    "source": "OPEN_METEO",
+    "matchedName": "قليوب المحطة"
+  },
+  "القليوبية|القناطر الخيرية": {
+    "lat": 30.196616,
+    "lng": 31.133908,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "القناطر الخيرية"
+  },
+  "القليوبية|طوخ": {
+    "lat": 30.354051,
+    "lng": 31.200979,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "طوخ"
+  },
+  "القليوبية|قها": {
+    "lat": 30.280632,
+    "lng": 31.206051,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "قها"
+  },
+  "القليوبية|كفر شكر": {
+    "lat": 30.54783,
+    "lng": 31.259443,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "مدينه كفر شكر"
+  },
+  "القليوبية|الخانكة": {
+    "lat": 30.213032,
+    "lng": 31.365734,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "الخانكة"
+  },
+  "القليوبية|الخصوص": {
+    "lat": 30.159735,
+    "lng": 31.314222,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "الخصوص"
+  },
+  "القليوبية|العبور الحي الأول": {
+    "lat": 30.22886,
+    "lng": 31.48149,
+    "source": "OPEN_METEO",
+    "matchedName": "العبور"
+  },
+  "القليوبية|العبور الحي الثاني": {
+    "lat": 30.22886,
+    "lng": 31.48149,
+    "source": "OPEN_METEO",
+    "matchedName": "العبور"
+  },
+  "القليوبية|سرياقوس": {
+    "lat": 30.201056,
+    "lng": 31.315974,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "قريه سرياقوس"
+  },
+  "القليوبية|بهتيم": {
+    "lat": 30.138964,
+    "lng": 31.26552,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "بهتيم"
+  },
+  "القليوبية|مسطرد": {
+    "lat": 30.130883,
+    "lng": 31.294872,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "مسطرد"
+  },
+  "القليوبية|كفر حمزة": {
+    "lat": 30.23144,
+    "lng": 31.33145,
+    "source": "OPEN_METEO_EN",
+    "matchedName": "Kafr Ḩamzah"
+  },
+  "القليوبية|سنديون": {
+    "lat": 30.246523,
+    "lng": 31.207029,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "سنديون"
+  },
+  "القليوبية|ميت كنانة": {
+    "lat": 30.371811,
+    "lng": 31.266376,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "ميت كنانة"
+  },
+  "القليوبية|ميت حلفا": {
+    "lat": 30.160524,
+    "lng": 31.237344,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "ميت حلفا"
+  },
+  "القليوبية|أجهور الكبرى": {
+    "lat": 30.299241,
+    "lng": 31.149102,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "أجهور الكبرى"
+  },
+  "القليوبية|مشتهر": {
+    "lat": 30.351944,
+    "lng": 31.226111,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "مشتهر"
+  },
+  "الغربية|طنطا الرئيسي": {
+    "lat": 30.78847,
+    "lng": 31.00192,
+    "source": "OPEN_METEO",
+    "matchedName": "طنطا"
+  },
+  "الغربية|طنطا المحطة": {
+    "lat": 30.781334,
+    "lng": 30.994211,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "محطة قطار طنطا"
+  },
+  "الغربية|كفر الزيات": {
+    "lat": 30.820556,
+    "lng": 30.815833,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "مدينه كفر الزيات"
+  },
+  "الغربية|زفتى": {
+    "lat": 30.715287,
+    "lng": 31.2471,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "زفتى"
+  },
+  "الغربية|السنطة": {
+    "lat": 30.728982,
+    "lng": 31.119136,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "السنطة"
+  },
+  "الغربية|بسيون": {
+    "lat": 30.94167,
+    "lng": 30.817665,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "Basioun"
+  },
+  "الغربية|قطور": {
+    "lat": 30.977905,
+    "lng": 30.955119,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "مدينه قطور"
+  },
+  "الغربية|برما": {
+    "lat": 30.845468,
+    "lng": 30.907106,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "برما"
+  },
+  "الغربية|محلة مرحوم": {
+    "lat": 30.799386,
+    "lng": 30.960105,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "محلة مرحوم"
+  },
+  "الغربية|شبرا النملة": {
+    "lat": 30.814722,
+    "lng": 30.847222,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "جنابية شبرا النملة"
+  },
+  "الغربية|المحلة الكبرى الرئيسي": {
+    "lat": 30.97063,
+    "lng": 31.1669,
+    "source": "OPEN_METEO",
+    "matchedName": "المحلة الكبرى"
+  },
+  "الغربية|المحلة أول": {
+    "lat": 30.97063,
+    "lng": 31.1669,
+    "source": "OPEN_METEO_EN",
+    "matchedName": "Al Maḩallah al Kubrá"
+  },
+  "الغربية|المحلة ثان": {
+    "lat": 30.97063,
+    "lng": 31.1669,
+    "source": "OPEN_METEO_EN",
+    "matchedName": "Al Maḩallah al Kubrá"
+  },
+  "الغربية|سمنود": {
+    "lat": 30.964743,
+    "lng": 31.246642,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "سمنود"
+  },
+  "الغربية|محلة أبو علي": {
+    "lat": 30.968415,
+    "lng": 31.193599,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "محلة أبو علي"
+  },
+  "الغربية|صفط تراب": {
+    "lat": 30.904338,
+    "lng": 31.110821,
+    "source": "NOMINATIM_DISTRICT",
+    "matchedName": "صفط تراب"
+  },
+  "الغربية|بشبيش": {
+    "lat": 31.11626,
+    "lng": 31.19217,
+    "source": "OPEN_METEO",
+    "matchedName": "بشبيش"
+  },
+  "المنوفية|شبين الكوم الرئيسي": {
+    "lat": 30.55258,
+    "lng": 31.00904,
+    "source": "OPEN_METEO",
+    "matchedName": "شبين الكوم"
+  },
+  "المنوفية|تلا": {
+    "lat": 30.6798,
+    "lng": 30.94364,
+    "source": "OPEN_METEO",
+    "matchedName": "تلا"
+  },
+  "المنوفية|بركة السبع": {
+    "lat": 30.62914,
+    "lng": 31.08235,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Birkat as Sab‘"
+  },
+  "المنوفية|الشهداء": {
+    "lat": 30.59683,
+    "lng": 30.89931,
+    "source": "OPEN_METEO",
+    "matchedName": "الشهداء"
+  },
+  "المنوفية|قويسنا": {
+    "lat": 30.56482,
+    "lng": 31.15777,
+    "source": "OPEN_METEO",
+    "matchedName": "قويسنا"
+  },
+  "المنوفية|البتانون": {
+    "lat": 30.61538,
+    "lng": 30.985,
+    "source": "OPEN_METEO",
+    "matchedName": "البتانون"
+  },
+  "المنوفية|منوف": {
+    "lat": 30.46597,
+    "lng": 30.93199,
+    "source": "OPEN_METEO",
+    "matchedName": "منوف"
+  },
+  "المنوفية|أشمون": {
+    "lat": 30.29735,
+    "lng": 30.97641,
+    "source": "OPEN_METEO",
+    "matchedName": "أشمون"
+  },
+  "المنوفية|سرس الليان": {
+    "lat": 30.4428,
+    "lng": 30.96975,
+    "source": "OPEN_METEO",
+    "matchedName": "سرس الليانة"
+  },
+  "المنوفية|السادات المنطقة الأولى": {
+    "lat": 30.36742,
+    "lng": 30.50871,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Madīnat as Sādāt"
+  },
+  "المنوفية|السادات المنطقة السابعة": {
+    "lat": 30.36742,
+    "lng": 30.50871,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Madīnat as Sādāt"
+  },
+  "المنوفية|سنتريس": {
+    "lat": 30.30838,
+    "lng": 31.05499,
+    "source": "OPEN_METEO",
+    "matchedName": "سنتريس"
+  },
+  "المنوفية|شطانوف": {
+    "lat": 30.23823,
+    "lng": 31.07272,
+    "source": "OPEN_METEO",
+    "matchedName": "شطانوف"
+  },
+  "المنوفية|سمادون": {
+    "lat": 30.3378,
+    "lng": 30.95732,
+    "source": "OPEN_METEO",
+    "matchedName": "سمادون"
+  },
+  "المنوفية|طملاي": {
+    "lat": 30.50216,
+    "lng": 30.85055,
+    "source": "OPEN_METEO",
+    "matchedName": "طملاي"
+  },
+  "الدقهلية|دكرنس": {
+    "lat": 31.08898,
+    "lng": 31.59478,
+    "source": "OPEN_METEO",
+    "matchedName": "دكرنس"
+  },
+  "الدقهلية|بلقاس": {
+    "lat": 31.21452,
+    "lng": 31.35798,
+    "source": "OPEN_METEO",
+    "matchedName": "بلقاس"
+  },
+  "الدقهلية|شربين": {
+    "lat": 31.19688,
+    "lng": 31.5243,
+    "source": "OPEN_METEO",
+    "matchedName": "شربين"
+  },
+  "الدقهلية|منية النصر": {
+    "lat": 31.12624,
+    "lng": 31.64313,
+    "source": "OPEN_METEO",
+    "matchedName": "منية النصر"
+  },
+  "الدقهلية|المطرية دقهلية": {
+    "lat": 31.18287,
+    "lng": 32.03108,
+    "source": "OPEN_METEO_EN",
+    "matchedName": "Al Maţarīyah"
+  },
+  "الدقهلية|ميت سلسيل": {
+    "lat": 31.16757,
+    "lng": 31.80125,
+    "source": "OPEN_METEO",
+    "matchedName": "ميت سلسيل"
+  },
+  "الدقهلية|نبروه": {
+    "lat": 31.09755,
+    "lng": 31.30312,
+    "source": "OPEN_METEO",
+    "matchedName": "نبروه"
+  },
+  "الدقهلية|جمصة الساحلي": {
+    "lat": 31.44065,
+    "lng": 31.5381,
+    "source": "OPEN_METEO",
+    "matchedName": "جمصة"
+  },
+  "الدقهلية|برمبال القديمة": {
+    "lat": 31.16388,
+    "lng": 31.73684,
+    "source": "OPEN_METEO",
+    "matchedName": "برمبال القديمة"
+  },
+  "الدقهلية|المنصورة الرئيسي": {
+    "lat": 31.03637,
+    "lng": 31.38069,
+    "source": "OPEN_METEO_EN",
+    "matchedName": "Al Mansurah"
+  },
+  "الدقهلية|ميت غمر الرئيسي": {
+    "lat": 30.71524,
+    "lng": 31.2592,
+    "source": "OPEN_METEO",
+    "matchedName": "ميت غمر"
+  },
+  "الدقهلية|السنبلاوين": {
+    "lat": 30.88251,
+    "lng": 31.46275,
+    "source": "OPEN_METEO",
+    "matchedName": "السنبلاوين"
+  },
+  "الدقهلية|طلخا": {
+    "lat": 31.0539,
+    "lng": 31.37787,
+    "source": "OPEN_METEO",
+    "matchedName": "طلخا"
+  },
+  "الدقهلية|أجا": {
+    "lat": 30.94162,
+    "lng": 31.29039,
+    "source": "OPEN_METEO",
+    "matchedName": "أجا"
+  },
+  "الدقهلية|الجمالية": {
+    "lat": 31.18065,
+    "lng": 31.86497,
+    "source": "OPEN_METEO",
+    "matchedName": "الجمالية"
+  },
+  "الدقهلية|بني عبيد": {
+    "lat": 31.0247,
+    "lng": 31.64868,
+    "source": "OPEN_METEO",
+    "matchedName": "بني عبيد"
+  },
+  "الدقهلية|تمى الأمديد": {
+    "lat": 30.94384,
+    "lng": 31.52926,
+    "source": "OPEN_METEO_EN",
+    "matchedName": "Timayy al Imdīd"
+  },
+  "الدقهلية|طناح": {
+    "lat": 31.03654,
+    "lng": 31.55445,
+    "source": "OPEN_METEO",
+    "matchedName": "طناح"
+  },
+  "الدقهلية|دماص": {
+    "lat": 30.80552,
+    "lng": 31.32576,
+    "source": "OPEN_METEO",
+    "matchedName": "دماص"
+  },
+  "الدقهلية|صهرجت الكبرى": {
+    "lat": 30.63968,
+    "lng": 31.28614,
+    "source": "OPEN_METEO",
+    "matchedName": "صهرجت الكبرى"
+  },
+  "كفر الشيخ|كفر الشيخ الرئيسي": {
+    "lat": 31.11174,
+    "lng": 30.93991,
+    "source": "OPEN_METEO",
+    "matchedName": "كفر الشيخ"
+  },
+  "كفر الشيخ|دسوق المحطة": {
+    "lat": 31.13259,
+    "lng": 30.64784,
+    "source": "OPEN_METEO",
+    "matchedName": "دسوق"
+  },
+  "كفر الشيخ|فوه": {
+    "lat": 31.20365,
+    "lng": 30.54908,
+    "source": "OPEN_METEO_EN",
+    "matchedName": "Fuwwah"
+  },
+  "كفر الشيخ|مطوبس": {
+    "lat": 31.29443,
+    "lng": 30.52248,
+    "source": "OPEN_METEO",
+    "matchedName": "مطوبس"
+  },
+  "كفر الشيخ|بلطيم المدينة": {
+    "lat": 31.55582,
+    "lng": 31.08918,
+    "source": "OPEN_METEO",
+    "matchedName": "بلطيم"
+  },
+  "كفر الشيخ|برج البرلس": {
+    "lat": 31.58229,
+    "lng": 30.98095,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Al Burj"
+  },
+  "كفر الشيخ|سيدي سالم": {
+    "lat": 31.27133,
+    "lng": 30.78617,
+    "source": "OPEN_METEO",
+    "matchedName": "سيدي سالم"
+  },
+  "كفر الشيخ|الرياض": {
+    "lat": 31.24193,
+    "lng": 30.94504,
+    "source": "OPEN_METEO",
+    "matchedName": "الرياض"
+  },
+  "كفر الشيخ|بيلا": {
+    "lat": 31.17419,
+    "lng": 31.2218,
+    "source": "OPEN_METEO",
+    "matchedName": "بيلا"
+  },
+  "كفر الشيخ|الحامول": {
+    "lat": 31.31146,
+    "lng": 31.14766,
+    "source": "OPEN_METEO",
+    "matchedName": "الحامول"
+  },
+  "كفر الشيخ|قلين": {
+    "lat": 31.0475,
+    "lng": 30.85487,
+    "source": "OPEN_METEO",
+    "matchedName": "قلين"
+  },
+  "كفر الشيخ|سيدي غازي": {
+    "lat": 31.21114,
+    "lng": 31.05119,
+    "source": "OPEN_METEO",
+    "matchedName": "سيدي غازي"
+  },
+  "كفر الشيخ|شابة": {
+    "lat": 31.18501,
+    "lng": 30.7759,
+    "source": "OPEN_METEO",
+    "matchedName": "شابة"
+  },
+  "كفر الشيخ|محلة دياي": {
+    "lat": 31.03331,
+    "lng": 30.7297,
+    "source": "OPEN_METEO",
+    "matchedName": "محلة دياي"
+  },
+  "دمياط|دمياط الرئيسي": {
+    "lat": 31.41648,
+    "lng": 31.81332,
+    "source": "OPEN_METEO",
+    "matchedName": "دمياط"
+  },
+  "دمياط|رأس البر": {
+    "lat": 31.51027,
+    "lng": 31.82851,
+    "source": "OPEN_METEO_EN",
+    "matchedName": "Râs el-Barr"
+  },
+  "دمياط|دمياط الجديدة الحي الأول": {
+    "lat": 31.41648,
+    "lng": 31.81332,
+    "source": "OPEN_METEO",
+    "matchedName": "دمياط"
+  },
+  "دمياط|دمياط الجديدة الحي الثاني": {
+    "lat": 31.41648,
+    "lng": 31.81332,
+    "source": "OPEN_METEO",
+    "matchedName": "دمياط"
+  },
+  "دمياط|فارسكور": {
+    "lat": 31.32977,
+    "lng": 31.71507,
+    "source": "OPEN_METEO",
+    "matchedName": "فارسكور"
+  },
+  "دمياط|الزرقا": {
+    "lat": 31.20864,
+    "lng": 31.63528,
+    "source": "OPEN_METEO",
+    "matchedName": "الزرقا"
+  },
+  "دمياط|كفر سعد": {
+    "lat": 31.35573,
+    "lng": 31.68484,
+    "source": "OPEN_METEO",
+    "matchedName": "كفر سعد"
+  },
+  "دمياط|كفر البطيخ": {
+    "lat": 31.40398,
+    "lng": 31.73778,
+    "source": "OPEN_METEO",
+    "matchedName": "كفر البطيخ"
+  },
+  "دمياط|ميت أبو غالب": {
+    "lat": 31.28837,
+    "lng": 31.67719,
+    "source": "OPEN_METEO",
+    "matchedName": "ميت أبو غالب"
+  },
+  "دمياط|عزبة البرج": {
+    "lat": 31.4175,
+    "lng": 31.8144,
+    "source": "FALLBACK",
+    "matchedName": "دمياط"
+  },
+  "دمياط|السنانية": {
+    "lat": 31.41597,
+    "lng": 31.78593,
+    "source": "OPEN_METEO_EN",
+    "matchedName": "As Sinānīyah"
+  },
+  "دمياط|شرباص": {
+    "lat": 31.28003,
+    "lng": 31.67654,
+    "source": "OPEN_METEO",
+    "matchedName": "شرباص"
+  },
+  "الشرقية|فاقوس الرئيسي": {
+    "lat": 30.72816,
+    "lng": 31.79697,
+    "source": "OPEN_METEO",
+    "matchedName": "فاقوس"
+  },
+  "الشرقية|الحسينية": {
+    "lat": 30.86163,
+    "lng": 31.91809,
+    "source": "OPEN_METEO",
+    "matchedName": "الحسينية"
+  },
+  "الشرقية|أبو كبير": {
+    "lat": 30.72508,
+    "lng": 31.67148,
+    "source": "OPEN_METEO",
+    "matchedName": "أبو كبير"
+  },
+  "الشرقية|كفر صقر": {
+    "lat": 30.79336,
+    "lng": 31.62575,
+    "source": "OPEN_METEO",
+    "matchedName": "كفر صقر"
+  },
+  "الشرقية|أولاد صقر": {
+    "lat": 30.93055,
+    "lng": 31.69864,
+    "source": "OPEN_METEO",
+    "matchedName": "أولاد صقر"
+  },
+  "الشرقية|ههيا": {
+    "lat": 30.6713,
+    "lng": 31.58801,
+    "source": "OPEN_METEO",
+    "matchedName": "ههيا"
+  },
+  "الشرقية|الصالحية الجديدة": {
+    "lat": 30.77983,
+    "lng": 31.99117,
+    "source": "OPEN_METEO_EN",
+    "matchedName": "Aş Şāliḩīyah"
+  },
+  "الشرقية|صان الحجر": {
+    "lat": 30.97478,
+    "lng": 31.87231,
+    "source": "OPEN_METEO",
+    "matchedName": "صان الحجر القبلية"
+  },
+  "الشرقية|الزقازيق الرئيسي": {
+    "lat": 30.58768,
+    "lng": 31.502,
+    "source": "OPEN_METEO",
+    "matchedName": "الزقازيق"
+  },
+  "الشرقية|العاشر من رمضان الحي الأول": {
+    "lat": 30.29636,
+    "lng": 31.74633,
+    "source": "OPEN_METEO",
+    "matchedName": "العاشر من رمضان"
+  },
+  "الشرقية|العاشر من رمضان الحي الثالث": {
+    "lat": 30.29636,
+    "lng": 31.74633,
+    "source": "OPEN_METEO",
+    "matchedName": "العاشر من رمضان"
+  },
+  "الشرقية|بلبيس": {
+    "lat": 30.42039,
+    "lng": 31.56223,
+    "source": "OPEN_METEO",
+    "matchedName": "بلبيس"
+  },
+  "الشرقية|منيا القمح": {
+    "lat": 30.51552,
+    "lng": 31.34629,
+    "source": "OPEN_METEO",
+    "matchedName": "منيا القمح"
+  },
+  "الشرقية|أبو حماد": {
+    "lat": 30.53766,
+    "lng": 31.67875,
+    "source": "OPEN_METEO",
+    "matchedName": "أبو حماد"
+  },
+  "الشرقية|ديرب نجم": {
+    "lat": 30.75438,
+    "lng": 31.44016,
+    "source": "OPEN_METEO",
+    "matchedName": "ديرب نجم"
+  },
+  "الشرقية|مشتول السوق": {
+    "lat": 30.36056,
+    "lng": 31.3776,
+    "source": "OPEN_METEO_EN",
+    "matchedName": "Mashtūl as Sūq"
+  },
+  "الشرقية|الإبراهيمية": {
+    "lat": 30.71877,
+    "lng": 31.56299,
+    "source": "OPEN_METEO",
+    "matchedName": "الإبراهيمية"
+  },
+  "الشرقية|القرين": {
+    "lat": 30.61618,
+    "lng": 31.73514,
+    "source": "OPEN_METEO",
+    "matchedName": "القرين"
+  },
+  "الشرقية|القنايات": {
+    "lat": 30.61927,
+    "lng": 31.46165,
+    "source": "OPEN_METEO",
+    "matchedName": "القنايات"
+  },
+  "الشرقية|الزوامل": {
+    "lat": 30.35167,
+    "lng": 31.43557,
+    "source": "OPEN_METEO_EN",
+    "matchedName": "Az Zawāmil"
+  },
+  "الشرقية|بني قريش": {
+    "lat": 30.5873,
+    "lng": 31.36697,
+    "source": "OPEN_METEO",
+    "matchedName": "بني قريش"
+  },
+  "بورسعيد|بورسعيد الرئيسي (شارع الجمهورية)": {
+    "lat": 31.26531,
+    "lng": 32.3019,
+    "source": "OPEN_METEO_EN",
+    "matchedName": "Port Said"
+  },
+  "بورسعيد|بورفؤاد الرئيسي": {
+    "lat": 31.2653,
+    "lng": 32.3019,
+    "source": "FALLBACK",
+    "matchedName": "بورسعيد"
+  },
+  "بورسعيد|حي الشرق": {
+    "lat": 31.26531,
+    "lng": 32.3019,
+    "source": "OPEN_METEO_EN",
+    "matchedName": "Port Said"
+  },
+  "بورسعيد|حي العرب": {
+    "lat": 31.26531,
+    "lng": 32.3019,
+    "source": "OPEN_METEO_EN",
+    "matchedName": "Port Said"
+  },
+  "بورسعيد|حي المناخ": {
+    "lat": 31.26531,
+    "lng": 32.3019,
+    "source": "OPEN_METEO_EN",
+    "matchedName": "Port Said"
+  },
+  "بورسعيد|حي الضواحي": {
+    "lat": 31.26531,
+    "lng": 32.3019,
+    "source": "OPEN_METEO_EN",
+    "matchedName": "Port Said"
+  },
+  "بورسعيد|حي الزهور": {
+    "lat": 31.26531,
+    "lng": 32.3019,
+    "source": "OPEN_METEO_EN",
+    "matchedName": "Port Said"
+  },
+  "بورسعيد|حي الجنوب": {
+    "lat": 31.26531,
+    "lng": 32.3019,
+    "source": "OPEN_METEO_EN",
+    "matchedName": "Port Said"
+  },
+  "بورسعيد|غرب بورسعيد": {
+    "lat": 31.26531,
+    "lng": 32.3019,
+    "source": "OPEN_METEO_EN",
+    "matchedName": "Port Said"
+  },
+  "بورسعيد|منفذ الجميل": {
+    "lat": 31.2653,
+    "lng": 32.3019,
+    "source": "FALLBACK",
+    "matchedName": "بورسعيد"
+  },
+  "بورسعيد|الرسوة": {
+    "lat": 31.2653,
+    "lng": 32.3019,
+    "source": "FALLBACK",
+    "matchedName": "بورسعيد"
+  },
+  "الإسماعيلية|الإسماعيلية الرئيسي (ميدان الممر)": {
+    "lat": 30.60427,
+    "lng": 32.27225,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Ismailia"
+  },
+  "الإسماعيلية|حي أول": {
+    "lat": 30.6043,
+    "lng": 32.2723,
+    "source": "FALLBACK",
+    "matchedName": "الإسماعيلية"
+  },
+  "الإسماعيلية|حي ثان": {
+    "lat": 30.6043,
+    "lng": 32.2723,
+    "source": "FALLBACK",
+    "matchedName": "الإسماعيلية"
+  },
+  "الإسماعيلية|حي ثالث": {
+    "lat": 30.6043,
+    "lng": 32.2723,
+    "source": "FALLBACK",
+    "matchedName": "الإسماعيلية"
+  },
+  "الإسماعيلية|فايد": {
+    "lat": 30.31263,
+    "lng": 32.30935,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Fāyīd"
+  },
+  "الإسماعيلية|القنطرة غرب": {
+    "lat": 30.8639,
+    "lng": 32.30251,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Al Qanţarah al Gharbīyah"
+  },
+  "الإسماعيلية|القنطرة شرق": {
+    "lat": 30.84738,
+    "lng": 32.32318,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Al Qanţarah ash Sharqīyah"
+  },
+  "الإسماعيلية|التل الكبير": {
+    "lat": 30.54323,
+    "lng": 31.78504,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "At Tall al Kabīr"
+  },
+  "الإسماعيلية|القصاصين": {
+    "lat": 30.56412,
+    "lng": 31.93386,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Kassassin"
+  },
+  "الإسماعيلية|أبو صوير": {
+    "lat": 30.56581,
+    "lng": 32.09965,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Abu Suwayr Air Base"
+  },
+  "الإسماعيلية|سرابيوم": {
+    "lat": 30.37556,
+    "lng": 32.29111,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Sarābiyūm"
+  },
+  "الإسماعيلية|نفيشة": {
+    "lat": 30.56594,
+    "lng": 32.23536,
+    "source": "OPEN_METEO",
+    "matchedName": "نفيشه"
+  },
+  "السويس|السويس الرئيسي (الأربعين)": {
+    "lat": 29.97371,
+    "lng": 32.52627,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Suez"
+  },
+  "السويس|حي السويس": {
+    "lat": 29.9668,
+    "lng": 32.5498,
+    "source": "FALLBACK",
+    "matchedName": "السويس"
+  },
+  "السويس|حي عتاقة": {
+    "lat": 29.9668,
+    "lng": 32.5498,
+    "source": "FALLBACK",
+    "matchedName": "السويس"
+  },
+  "السويس|حي فيصل السويس": {
+    "lat": 29.9668,
+    "lng": 32.5498,
+    "source": "FALLBACK",
+    "matchedName": "السويس"
+  },
+  "السويس|حي الجناين": {
+    "lat": 29.9668,
+    "lng": 32.5498,
+    "source": "FALLBACK",
+    "matchedName": "السويس"
+  },
+  "السويس|العين السخنة": {
+    "lat": 29.60018,
+    "lng": 32.31671,
+    "source": "OPEN_METEO",
+    "matchedName": "العين السخنة"
+  },
+  "السويس|بور توفيق": {
+    "lat": 29.94167,
+    "lng": 32.56583,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Būr Tawfīq"
+  },
+  "السويس|حوض الدرس": {
+    "lat": 29.9668,
+    "lng": 32.5498,
+    "source": "FALLBACK",
+    "matchedName": "السويس"
+  },
+  "السويس|الصباح": {
+    "lat": 29.9668,
+    "lng": 32.5498,
+    "source": "FALLBACK",
+    "matchedName": "السويس"
+  },
+  "السويس|ميدان الخضر": {
+    "lat": 29.9668,
+    "lng": 32.5498,
+    "source": "FALLBACK",
+    "matchedName": "السويس"
+  },
+  "شمال سيناء|العريش الرئيسي": {
+    "lat": 31.13159,
+    "lng": 33.79844,
+    "source": "OPEN_METEO",
+    "matchedName": "العريش"
+  },
+  "شمال سيناء|حي ضاحية السلام": {
+    "lat": 31.1316,
+    "lng": 33.7984,
+    "source": "FALLBACK",
+    "matchedName": "شمال سيناء"
+  },
+  "شمال سيناء|حي المساعيد": {
+    "lat": 31.1316,
+    "lng": 33.7984,
+    "source": "FALLBACK",
+    "matchedName": "شمال سيناء"
+  },
+  "شمال سيناء|الشيخ زويد": {
+    "lat": 31.2163,
+    "lng": 34.11074,
+    "source": "OPEN_METEO",
+    "matchedName": "الشيخ زويد"
+  },
+  "شمال سيناء|رفح الجديدة": {
+    "lat": 31.28204,
+    "lng": 34.23869,
+    "source": "OPEN_METEO",
+    "matchedName": "رفح"
+  },
+  "شمال سيناء|بئر العبد": {
+    "lat": 31.01887,
+    "lng": 33.0098,
+    "source": "OPEN_METEO",
+    "matchedName": "بئر العبد"
+  },
+  "شمال سيناء|الحسنة": {
+    "lat": 30.46548,
+    "lng": 33.78431,
+    "source": "OPEN_METEO",
+    "matchedName": "الحسنة"
+  },
+  "شمال سيناء|نخل سيناء": {
+    "lat": 29.91073,
+    "lng": 33.74923,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Qal‘at an Nakhl"
+  },
+  "شمال سيناء|رمانة": {
+    "lat": 31.1316,
+    "lng": 33.7984,
+    "source": "FALLBACK",
+    "matchedName": "شمال سيناء"
+  },
+  "شمال سيناء|القنطرة شرق سيناء": {
+    "lat": 30.84738,
+    "lng": 32.32318,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Al Qanţarah ash Sharqīyah"
+  },
+  "جنوب سيناء|شرم الشيخ (هضبة أم السيد)": {
+    "lat": 27.91582,
+    "lng": 34.32995,
+    "source": "OPEN_METEO",
+    "matchedName": "شرم الشيخ"
+  },
+  "جنوب سيناء|شرم الشيخ (خليج نعمة)": {
+    "lat": 27.91582,
+    "lng": 34.32995,
+    "source": "OPEN_METEO",
+    "matchedName": "شرم الشيخ"
+  },
+  "جنوب سيناء|طور سيناء الرئيسي": {
+    "lat": 28.24168,
+    "lng": 33.6222,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "El-Tor"
+  },
+  "جنوب سيناء|دهب السياحي": {
+    "lat": 28.48208,
+    "lng": 34.49505,
+    "source": "OPEN_METEO",
+    "matchedName": "دهب"
+  },
+  "جنوب سيناء|نويبع الميناء": {
+    "lat": 29.04681,
+    "lng": 34.6634,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Nuweiba"
+  },
+  "جنوب سيناء|طابا الحدودية": {
+    "lat": 29.49199,
+    "lng": 34.89572,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Taba"
+  },
+  "جنوب سيناء|سانت كاترين التاريخي": {
+    "lat": 28.56199,
+    "lng": 33.95005,
+    "source": "OPEN_METEO",
+    "matchedName": "سانت كاترينا"
+  },
+  "جنوب سيناء|رأس سدر": {
+    "lat": 29.59886,
+    "lng": 32.68273,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Ra’s Sudr"
+  },
+  "جنوب سيناء|أبو رديس": {
+    "lat": 28.89955,
+    "lng": 33.18601,
+    "source": "OPEN_METEO",
+    "matchedName": "أبو رديس‎"
+  },
+  "جنوب سيناء|أبو زنيمة": {
+    "lat": 29.0475,
+    "lng": 33.11034,
+    "source": "OPEN_METEO",
+    "matchedName": "أبو زنيمة"
+  },
+  "الإسكندرية|المنشية الرئيسي": {
+    "lat": 31.2001,
+    "lng": 29.9187,
+    "source": "FALLBACK",
+    "matchedName": "الإسكندرية"
+  },
+  "الإسكندرية|سيدي جابر": {
+    "lat": 31.22365,
+    "lng": 29.94156,
+    "source": "OPEN_METEO",
+    "matchedName": "سيدي جابر"
+  },
+  "الإسكندرية|محطة الرمل": {
+    "lat": 31.2001,
+    "lng": 29.9187,
+    "source": "FALLBACK",
+    "matchedName": "الإسكندرية"
+  },
+  "الإسكندرية|محرم بك": {
+    "lat": 31.19135,
+    "lng": 29.91797,
+    "source": "OPEN_METEO",
+    "matchedName": "محرم بك"
+  },
+  "الإسكندرية|كرموز": {
+    "lat": 31.2001,
+    "lng": 29.9187,
+    "source": "FALLBACK",
+    "matchedName": "الإسكندرية"
+  },
+  "الإسكندرية|العطارين": {
+    "lat": 31.2001,
+    "lng": 29.9187,
+    "source": "FALLBACK",
+    "matchedName": "الإسكندرية"
+  },
+  "الإسكندرية|اللبان": {
+    "lat": 31.1892,
+    "lng": 29.89172,
+    "source": "OPEN_METEO",
+    "matchedName": "اللبان"
+  },
+  "الإسكندرية|الجمرك": {
+    "lat": 31.20114,
+    "lng": 29.88441,
+    "source": "OPEN_METEO",
+    "matchedName": "الجمرك"
+  },
+  "الإسكندرية|سبورتنج": {
+    "lat": 31.21732,
+    "lng": 29.93305,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Sporting District"
+  },
+  "الإسكندرية|كليوباترا": {
+    "lat": 31.22086,
+    "lng": 29.93673,
+    "source": "OPEN_METEO",
+    "matchedName": "كليوباترا"
+  },
+  "الإسكندرية|الإبراهيمية": {
+    "lat": 31.2001,
+    "lng": 29.9187,
+    "source": "FALLBACK",
+    "matchedName": "الإسكندرية"
+  },
+  "الإسكندرية|سموحة": {
+    "lat": 31.21454,
+    "lng": 29.94568,
+    "source": "OPEN_METEO",
+    "matchedName": "سموحة"
+  },
+  "الإسكندرية|سيدي بشر قبلي": {
+    "lat": 31.26124,
+    "lng": 29.98994,
+    "source": "OPEN_METEO",
+    "matchedName": "سيدي بشر"
+  },
+  "الإسكندرية|سيدي بشر بحري": {
+    "lat": 31.26124,
+    "lng": 29.98994,
+    "source": "OPEN_METEO",
+    "matchedName": "سيدي بشر"
+  },
+  "الإسكندرية|ميامي": {
+    "lat": 31.2001,
+    "lng": 29.9187,
+    "source": "FALLBACK",
+    "matchedName": "الإسكندرية"
+  },
+  "الإسكندرية|المندرة": {
+    "lat": 31.27764,
+    "lng": 30.01005,
+    "source": "OPEN_METEO",
+    "matchedName": "المندرة"
+  },
+  "الإسكندرية|العصافرة": {
+    "lat": 31.2001,
+    "lng": 29.9187,
+    "source": "FALLBACK",
+    "matchedName": "الإسكندرية"
+  },
+  "الإسكندرية|المعمورة": {
+    "lat": 31.2001,
+    "lng": 29.9187,
+    "source": "FALLBACK",
+    "matchedName": "الإسكندرية"
+  },
+  "الإسكندرية|أبو قير": {
+    "lat": 31.31104,
+    "lng": 30.06121,
+    "source": "OPEN_METEO",
+    "matchedName": "أبو قير"
+  },
+  "الإسكندرية|الدخيلة": {
+    "lat": 31.13133,
+    "lng": 29.82126,
+    "source": "OPEN_METEO",
+    "matchedName": "الدخيلة"
+  },
+  "الإسكندرية|المكس": {
+    "lat": 31.14503,
+    "lng": 29.84353,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Al Maks"
+  },
+  "الإسكندرية|الورديان": {
+    "lat": 31.1647,
+    "lng": 29.87013,
+    "source": "OPEN_METEO",
+    "matchedName": "الورديان"
+  },
+  "الإسكندرية|القباري": {
+    "lat": 31.17313,
+    "lng": 29.87983,
+    "source": "OPEN_METEO",
+    "matchedName": "القباري"
+  },
+  "الإسكندرية|العجمي بيانيكي": {
+    "lat": 31.2001,
+    "lng": 29.9187,
+    "source": "FALLBACK",
+    "matchedName": "الإسكندرية"
+  },
+  "الإسكندرية|العجمي الهانوفيل": {
+    "lat": 31.2001,
+    "lng": 29.9187,
+    "source": "FALLBACK",
+    "matchedName": "الإسكندرية"
+  },
+  "الإسكندرية|العجمي أكتوبر": {
+    "lat": 31.2001,
+    "lng": 29.9187,
+    "source": "FALLBACK",
+    "matchedName": "الإسكندرية"
+  },
+  "الإسكندرية|الساحل الشمالي": {
+    "lat": 31.2001,
+    "lng": 29.9187,
+    "source": "FALLBACK",
+    "matchedName": "الإسكندرية"
+  },
+  "الإسكندرية|السيوف": {
+    "lat": 31.2001,
+    "lng": 29.9187,
+    "source": "FALLBACK",
+    "matchedName": "الإسكندرية"
+  },
+  "الإسكندرية|برج العرب المدينة": {
+    "lat": 30.90316,
+    "lng": 29.55276,
+    "source": "OPEN_METEO",
+    "matchedName": "برج العرب"
+  },
+  "الإسكندرية|برج العرب القديمة": {
+    "lat": 31.2001,
+    "lng": 29.9187,
+    "source": "FALLBACK",
+    "matchedName": "الإسكندرية"
+  },
+  "الإسكندرية|مطار برج العرب الدولي": {
+    "lat": 30.90316,
+    "lng": 29.55276,
+    "source": "OPEN_METEO",
+    "matchedName": "برج العرب"
+  },
+  "الإسكندرية|العامرية أول": {
+    "lat": 31.2001,
+    "lng": 29.9187,
+    "source": "FALLBACK",
+    "matchedName": "الإسكندرية"
+  },
+  "الإسكندرية|العامرية ثان": {
+    "lat": 31.2001,
+    "lng": 29.9187,
+    "source": "FALLBACK",
+    "matchedName": "الإسكندرية"
+  },
+  "الإسكندرية|كنج مريوط": {
+    "lat": 31.01066,
+    "lng": 29.80864,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Al ‘Āmirīyah"
+  },
+  "الإسكندرية|الناصرية": {
+    "lat": 31.2001,
+    "lng": 29.9187,
+    "source": "FALLBACK",
+    "matchedName": "الإسكندرية"
+  },
+  "البحيرة|دمنهور الرئيسي": {
+    "lat": 31.03408,
+    "lng": 30.46823,
+    "source": "OPEN_METEO",
+    "matchedName": "دمنهور"
+  },
+  "البحيرة|كفر الدوار المحطة": {
+    "lat": 31.13379,
+    "lng": 30.12969,
+    "source": "OPEN_METEO",
+    "matchedName": "كفر الدوار"
+  },
+  "البحيرة|رشيد التاريخي": {
+    "lat": 31.39951,
+    "lng": 30.41718,
+    "source": "OPEN_METEO",
+    "matchedName": "رشيد"
+  },
+  "البحيرة|إدكو": {
+    "lat": 31.3073,
+    "lng": 30.2981,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Idkū"
+  },
+  "البحيرة|أبو المطامير": {
+    "lat": 30.91018,
+    "lng": 30.17438,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Abū al Maţāmīr"
+  },
+  "البحيرة|حوش عيسى": {
+    "lat": 31.0379,
+    "lng": 30.4725,
+    "source": "FALLBACK",
+    "matchedName": "البحيرة"
+  },
+  "البحيرة|الدلنجات": {
+    "lat": 30.82796,
+    "lng": 30.53552,
+    "source": "OPEN_METEO",
+    "matchedName": "الدلنجات"
+  },
+  "البحيرة|كوم حمادة": {
+    "lat": 30.76128,
+    "lng": 30.69972,
+    "source": "OPEN_METEO",
+    "matchedName": "كوم حماده"
+  },
+  "البحيرة|بدر مديرية التحرير": {
+    "lat": 30.575,
+    "lng": 30.71111,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Badr"
+  },
+  "البحيرة|وادي النطرون": {
+    "lat": 31.0379,
+    "lng": 30.4725,
+    "source": "FALLBACK",
+    "matchedName": "البحيرة"
+  },
+  "البحيرة|إيتاي البارود": {
+    "lat": 30.88697,
+    "lng": 30.66724,
+    "source": "OPEN_METEO",
+    "matchedName": "إيتاي البارود"
+  },
+  "البحيرة|شبراخيت": {
+    "lat": 31.02795,
+    "lng": 30.71493,
+    "source": "OPEN_METEO",
+    "matchedName": "شبراخيت"
+  },
+  "البحيرة|الرحمانية": {
+    "lat": 31.10483,
+    "lng": 30.64135,
+    "source": "OPEN_METEO",
+    "matchedName": "الرحمانية"
+  },
+  "البحيرة|المحمودية": {
+    "lat": 31.18352,
+    "lng": 30.52448,
+    "source": "OPEN_METEO",
+    "matchedName": "المحمودية"
+  },
+  "البحيرة|النوبارية الجديدة": {
+    "lat": 30.6687,
+    "lng": 30.07391,
+    "source": "OPEN_METEO",
+    "matchedName": "النوبارية"
+  },
+  "مطروح|مرسى مطروح الرئيسي (شارع الإسكندرية)": {
+    "lat": 31.3529,
+    "lng": 27.23725,
+    "source": "OPEN_METEO",
+    "matchedName": "مرسى مطروح"
+  },
+  "مطروح|العلمين الجديدة": {
+    "lat": 30.83007,
+    "lng": 28.95502,
+    "source": "OPEN_METEO",
+    "matchedName": "العلمين"
+  },
+  "مطروح|مارينا العلمين": {
+    "lat": 30.83007,
+    "lng": 28.95502,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "El Alamein"
+  },
+  "مطروح|الحمام": {
+    "lat": 30.84532,
+    "lng": 29.38818,
+    "source": "OPEN_METEO",
+    "matchedName": "الحمام"
+  },
+  "مطروح|الضبعة النووية": {
+    "lat": 31.02819,
+    "lng": 28.44498,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "El Dabaa"
+  },
+  "مطروح|النجيلة": {
+    "lat": 31.4071,
+    "lng": 26.5832,
+    "source": "OPEN_METEO",
+    "matchedName": "النجيلة"
+  },
+  "مطروح|سيدي براني": {
+    "lat": 31.6,
+    "lng": 25.93,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Sidi Barrani"
+  },
+  "مطروح|السلوم الحدودي": {
+    "lat": 31.55371,
+    "lng": 25.15793,
+    "source": "OPEN_METEO",
+    "matchedName": "السلوم"
+  },
+  "مطروح|سيوة الأثري": {
+    "lat": 29.2032,
+    "lng": 25.51965,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Sīwah"
+  },
+  "سوهاج|سوهاج الرئيسي": {
+    "lat": 26.55695,
+    "lng": 31.69478,
+    "source": "OPEN_METEO",
+    "matchedName": "سوهاج"
+  },
+  "سوهاج|سوهاج الجديدة": {
+    "lat": 26.55695,
+    "lng": 31.69478,
+    "source": "OPEN_METEO",
+    "matchedName": "سوهاج"
+  },
+  "سوهاج|طهطا الرئيسي": {
+    "lat": 26.76866,
+    "lng": 31.50198,
+    "source": "OPEN_METEO",
+    "matchedName": "طهطا"
+  },
+  "سوهاج|طما": {
+    "lat": 26.90843,
+    "lng": 31.43469,
+    "source": "OPEN_METEO",
+    "matchedName": "طما"
+  },
+  "سوهاج|المراغة": {
+    "lat": 26.69981,
+    "lng": 31.60464,
+    "source": "OPEN_METEO",
+    "matchedName": "المراغة"
+  },
+  "سوهاج|جهينة": {
+    "lat": 26.67418,
+    "lng": 31.49686,
+    "source": "OPEN_METEO",
+    "matchedName": "جهينة"
+  },
+  "سوهاج|أخميم": {
+    "lat": 26.5622,
+    "lng": 31.74566,
+    "source": "OPEN_METEO",
+    "matchedName": "أخميم"
+  },
+  "سوهاج|ساقلتة": {
+    "lat": 26.65817,
+    "lng": 31.67137,
+    "source": "OPEN_METEO",
+    "matchedName": "ساقلتة"
+  },
+  "سوهاج|المنشأة": {
+    "lat": 26.5569,
+    "lng": 31.6948,
+    "source": "FALLBACK",
+    "matchedName": "سوهاج"
+  },
+  "سوهاج|جرجا الرئيسي": {
+    "lat": 26.33721,
+    "lng": 31.89295,
+    "source": "OPEN_METEO",
+    "matchedName": "جرجا"
+  },
+  "سوهاج|البلينا": {
+    "lat": 26.23648,
+    "lng": 32.00387,
+    "source": "OPEN_METEO",
+    "matchedName": "البلينا"
+  },
+  "سوهاج|دار السلام سوهاج": {
+    "lat": 26.27845,
+    "lng": 32.05608,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Dār as Salām"
+  },
+  "سوهاج|شندويل البلد": {
+    "lat": 26.65315,
+    "lng": 31.60359,
+    "source": "OPEN_METEO",
+    "matchedName": "شندويل"
+  },
+  "قنا|قنا الرئيسي": {
+    "lat": 26.16418,
+    "lng": 32.72671,
+    "source": "OPEN_METEO",
+    "matchedName": "قنا"
+  },
+  "قنا|قنا الجديدة": {
+    "lat": 26.16418,
+    "lng": 32.72671,
+    "source": "OPEN_METEO",
+    "matchedName": "قنا"
+  },
+  "قنا|نجع حمادي الرئيسي": {
+    "lat": 26.04949,
+    "lng": 32.24142,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Nag Hammâdi"
+  },
+  "قنا|أبو تشت": {
+    "lat": 26.12039,
+    "lng": 32.09543,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Abū Ţisht"
+  },
+  "قنا|فرشوط": {
+    "lat": 26.05501,
+    "lng": 32.16274,
+    "source": "OPEN_METEO",
+    "matchedName": "فرشوط"
+  },
+  "قنا|دشنا": {
+    "lat": 26.12242,
+    "lng": 32.46749,
+    "source": "OPEN_METEO",
+    "matchedName": "دشنا"
+  },
+  "قنا|الوقف": {
+    "lat": 26.08657,
+    "lng": 32.42265,
+    "source": "OPEN_METEO",
+    "matchedName": "الوقف"
+  },
+  "قنا|فاو قبلي": {
+    "lat": 26.11242,
+    "lng": 32.40462,
+    "source": "OPEN_METEO",
+    "matchedName": "فاو قبلي"
+  },
+  "قنا|قفط": {
+    "lat": 25.99845,
+    "lng": 32.81808,
+    "source": "OPEN_METEO",
+    "matchedName": "قفط"
+  },
+  "قنا|قوص": {
+    "lat": 25.91544,
+    "lng": 32.76287,
+    "source": "OPEN_METEO",
+    "matchedName": "قوص"
+  },
+  "قنا|نقادة": {
+    "lat": 25.90107,
+    "lng": 32.72392,
+    "source": "OPEN_METEO",
+    "matchedName": "نقادة"
+  },
+  "قنا|هو الصناعية": {
+    "lat": 26.01949,
+    "lng": 32.28252,
+    "source": "OPEN_METEO",
+    "matchedName": "هو"
+  },
+  "قنا|بهجورة": {
+    "lat": 26.0586,
+    "lng": 32.21066,
+    "source": "OPEN_METEO",
+    "matchedName": "بهجورة"
+  },
+  "الأقصر|الأقصر الرئيسي (المحطة)": {
+    "lat": 25.69893,
+    "lng": 32.6421,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Luxor"
+  },
+  "الأقصر|طيبة الجديدة": {
+    "lat": 25.6989,
+    "lng": 32.6421,
+    "source": "FALLBACK",
+    "matchedName": "الأقصر"
+  },
+  "الأقصر|إسنا الرئيسي": {
+    "lat": 25.29336,
+    "lng": 32.55402,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Esna"
+  },
+  "الأقصر|أرمنت الوابورات": {
+    "lat": 25.61988,
+    "lng": 32.54305,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Armant"
+  },
+  "الأقصر|البياضية": {
+    "lat": 25.66477,
+    "lng": 32.63539,
+    "source": "OPEN_METEO",
+    "matchedName": "البياضية"
+  },
+  "الأقصر|القرنة": {
+    "lat": 25.73261,
+    "lng": 32.61042,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Al Qurnah"
+  },
+  "الأقصر|الزينية": {
+    "lat": 25.75089,
+    "lng": 32.6776,
+    "source": "OPEN_METEO",
+    "matchedName": "الزينية قبلي"
+  },
+  "الأقصر|العشى": {
+    "lat": 25.7741,
+    "lng": 32.73249,
+    "source": "OPEN_METEO",
+    "matchedName": "العشى"
+  },
+  "أسوان|أسوان الرئيسي (كورنيش النيل)": {
+    "lat": 24.09082,
+    "lng": 32.89942,
+    "source": "OPEN_METEO",
+    "matchedName": "أسوان"
+  },
+  "أسوان|أسوان الجديدة": {
+    "lat": 24.09082,
+    "lng": 32.89942,
+    "source": "OPEN_METEO",
+    "matchedName": "أسوان"
+  },
+  "أسوان|كوم أمبو الرئيسي": {
+    "lat": 24.47669,
+    "lng": 32.94626,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Kom Ombo"
+  },
+  "أسوان|إدفو الرئيسي": {
+    "lat": 24.97916,
+    "lng": 32.87722,
+    "source": "OPEN_METEO",
+    "matchedName": "إدفو"
+  },
+  "أسوان|دراو": {
+    "lat": 24.40796,
+    "lng": 32.92324,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Darāw"
+  },
+  "أسوان|نصر النوبة": {
+    "lat": 30.64064,
+    "lng": 30.38257,
+    "source": "OPEN_METEO_EXTRA",
+    "matchedName": "Naşr"
+  },
+  "أسوان|أبو سمبل السياحي": {
+    "lat": 22.3457,
+    "lng": 31.61624,
+    "source": "OPEN_METEO",
+    "matchedName": "أبو سمبل"
+  },
+  "أسوان|كلابشة": {
+    "lat": 24.0889,
+    "lng": 32.8998,
+    "source": "FALLBACK",
+    "matchedName": "أسوان"
+  },
+  "أسوان|الرديسية": {
+    "lat": 24.90652,
+    "lng": 32.88563,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Ar Radīsīyah Qiblī"
+  },
+  "أسوان|البصيلية": {
+    "lat": 24.0889,
+    "lng": 32.8998,
+    "source": "FALLBACK",
+    "matchedName": "أسوان"
+  },
+  "أسوان|الشلال": {
+    "lat": 24.03685,
+    "lng": 32.91078,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Ash Shallāl"
+  },
+  "البحر الأحمر|الغردقة الرئيسي (الدهار)": {
+    "lat": 27.25738,
+    "lng": 33.81291,
+    "source": "OPEN_METEO",
+    "matchedName": "الغردقة"
+  },
+  "البحر الأحمر|الغردقة الميناء (السقالة)": {
+    "lat": 27.25738,
+    "lng": 33.81291,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Hurghada"
+  },
+  "البحر الأحمر|الجونة": {
+    "lat": 27.39417,
+    "lng": 33.67825,
+    "source": "OPEN_METEO",
+    "matchedName": "الجونة"
+  },
+  "البحر الأحمر|سفاجا الميناء": {
+    "lat": 26.74906,
+    "lng": 33.93891,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Safaga"
+  },
+  "البحر الأحمر|القصير القديم": {
+    "lat": 26.10611,
+    "lng": 34.27716,
+    "source": "OPEN_METEO",
+    "matchedName": "القصير"
+  },
+  "البحر الأحمر|مرسى علم الدولي": {
+    "lat": 25.06305,
+    "lng": 34.89005,
+    "source": "OPEN_METEO",
+    "matchedName": "مرسى علم"
+  },
+  "البحر الأحمر|رأس غارب": {
+    "lat": 28.35831,
+    "lng": 33.07829,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Ras Gharib"
+  },
+  "البحر الأحمر|برنيس": {
+    "lat": 23.98966,
+    "lng": 35.46515,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Berenice International Airport"
+  },
+  "البحر الأحمر|الشلاتين": {
+    "lat": 23.13235,
+    "lng": 35.59094,
+    "source": "OPEN_METEO_EXTRA",
+    "matchedName": "الشلاتين"
+  },
+  "البحر الأحمر|حلايب": {
+    "lat": 27.2579,
+    "lng": 33.8116,
+    "source": "FALLBACK",
+    "matchedName": "البحر الأحمر"
+  },
+  "بني سويف|بني سويف الرئيسي": {
+    "lat": 29.07441,
+    "lng": 31.09785,
+    "source": "OPEN_METEO",
+    "matchedName": "بني سويف"
+  },
+  "بني سويف|الواسطى": {
+    "lat": 27.17682,
+    "lng": 31.22336,
+    "source": "OPEN_METEO_EXTRA",
+    "matchedName": "Al Wāsţá"
+  },
+  "بني سويف|ناصر (بوش)": {
+    "lat": 29.14816,
+    "lng": 31.12733,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Būsh"
+  },
+  "بني سويف|إهناسيا": {
+    "lat": 29.0895,
+    "lng": 30.94319,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Ihnāsyā al Madīnah"
+  },
+  "بني سويف|ببا": {
+    "lat": 28.92406,
+    "lng": 30.98544,
+    "source": "OPEN_METEO",
+    "matchedName": "ببا"
+  },
+  "بني سويف|سمسطا": {
+    "lat": 28.92095,
+    "lng": 30.85367,
+    "source": "OPEN_METEO",
+    "matchedName": "سمسطا الوقف"
+  },
+  "بني سويف|الفشن": {
+    "lat": 28.82306,
+    "lng": 30.89903,
+    "source": "OPEN_METEO",
+    "matchedName": "الفشن"
+  },
+  "بني سويف|بني سويف الجديدة شرق النيل": {
+    "lat": 29.07441,
+    "lng": 31.09785,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Banī Suwayf"
+  },
+  "بني سويف|تزمنت الشرقية": {
+    "lat": 29.05418,
+    "lng": 31.06092,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Tizmant ash Sharqīyah"
+  },
+  "المنيا|المنيا الرئيسي (ميدان بالاس)": {
+    "lat": 28.09193,
+    "lng": 30.75813,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Minya"
+  },
+  "المنيا|المنيا الجديدة": {
+    "lat": 28.08639,
+    "lng": 30.81464,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Al-Minyā al-Jadīdah"
+  },
+  "المنيا|مغاغة": {
+    "lat": 28.64776,
+    "lng": 30.841,
+    "source": "OPEN_METEO",
+    "matchedName": "مغاغة"
+  },
+  "المنيا|بني مزار": {
+    "lat": 28.49456,
+    "lng": 30.80526,
+    "source": "OPEN_METEO",
+    "matchedName": "بني مزار"
+  },
+  "المنيا|مطاي": {
+    "lat": 28.41866,
+    "lng": 30.77861,
+    "source": "OPEN_METEO",
+    "matchedName": "مطاي"
+  },
+  "المنيا|سمالوط": {
+    "lat": 28.31214,
+    "lng": 30.71007,
+    "source": "OPEN_METEO",
+    "matchedName": "سمالوط"
+  },
+  "المنيا|أبو قرقاص": {
+    "lat": 27.93043,
+    "lng": 30.83826,
+    "source": "OPEN_METEO",
+    "matchedName": "أبو قرقاص"
+  },
+  "المنيا|ملوي الرئيسي": {
+    "lat": 27.73264,
+    "lng": 30.84129,
+    "source": "OPEN_METEO",
+    "matchedName": "ملوي"
+  },
+  "المنيا|دير مواس": {
+    "lat": 27.64148,
+    "lng": 30.85012,
+    "source": "OPEN_METEO",
+    "matchedName": "دير مواس"
+  },
+  "المنيا|العدوة": {
+    "lat": 28.69919,
+    "lng": 30.7673,
+    "source": "OPEN_METEO",
+    "matchedName": "العدوة"
+  },
+  "المنيا|تونا الجبل": {
+    "lat": 28.1099,
+    "lng": 30.7503,
+    "source": "FALLBACK",
+    "matchedName": "المنيا"
+  },
+  "المنيا|بني أحمد الغربية": {
+    "lat": 28.04199,
+    "lng": 30.76819,
+    "source": "OPEN_METEO",
+    "matchedName": "بني أحمد"
+  },
+  "أسيوط|أسيوط الرئيسي (يسري راغب)": {
+    "lat": 27.18096,
+    "lng": 31.18368,
+    "source": "OPEN_METEO",
+    "matchedName": "أسيوط"
+  },
+  "أسيوط|أسيوط الجديدة": {
+    "lat": 27.18096,
+    "lng": 31.18368,
+    "source": "OPEN_METEO",
+    "matchedName": "أسيوط"
+  },
+  "أسيوط|ديروط": {
+    "lat": 27.55642,
+    "lng": 30.81057,
+    "source": "OPEN_METEO",
+    "matchedName": "ديروط"
+  },
+  "أسيوط|القوصية": {
+    "lat": 27.44023,
+    "lng": 30.81712,
+    "source": "OPEN_METEO",
+    "matchedName": "القوصية"
+  },
+  "أسيوط|منفلوط": {
+    "lat": 27.3126,
+    "lng": 30.96987,
+    "source": "OPEN_METEO",
+    "matchedName": "منفلوط"
+  },
+  "أسيوط|أبنوب": {
+    "lat": 27.26881,
+    "lng": 31.15232,
+    "source": "OPEN_METEO",
+    "matchedName": "أبنوب"
+  },
+  "أسيوط|الفتح": {
+    "lat": 27.1801,
+    "lng": 31.1837,
+    "source": "FALLBACK",
+    "matchedName": "أسيوط"
+  },
+  "أسيوط|أبو تيج": {
+    "lat": 27.04514,
+    "lng": 31.31845,
+    "source": "OPEN_METEO",
+    "matchedName": "أبو تيج"
+  },
+  "أسيوط|صدفا": {
+    "lat": 26.96637,
+    "lng": 31.37953,
+    "source": "OPEN_METEO",
+    "matchedName": "صدفا"
+  },
+  "أسيوط|الغنايم": {
+    "lat": 26.87524,
+    "lng": 31.32963,
+    "source": "OPEN_METEO",
+    "matchedName": "الغنايم"
+  },
+  "أسيوط|ساحل سليم": {
+    "lat": 27.1801,
+    "lng": 31.1837,
+    "source": "FALLBACK",
+    "matchedName": "أسيوط"
+  },
+  "أسيوط|البداري": {
+    "lat": 26.99306,
+    "lng": 31.41605,
+    "source": "OPEN_METEO",
+    "matchedName": "البداري"
+  },
+  "أسيوط|منكباد": {
+    "lat": 27.20265,
+    "lng": 31.10691,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Manqabād"
+  },
+  "أسيوط|درنكة": {
+    "lat": 27.1395,
+    "lng": 31.17669,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Durunkah"
+  },
+  "الوادي الجديد|الخارجة الرئيسي": {
+    "lat": 25.45101,
+    "lng": 30.54653,
+    "source": "OPEN_METEO",
+    "matchedName": "الخارجة"
+  },
+  "الوادي الجديد|الداخلة (موط)": {
+    "lat": 25.48742,
+    "lng": 28.97918,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Mūţ"
+  },
+  "الوادي الجديد|الفرافرة الزراعية": {
+    "lat": 27.0568,
+    "lng": 27.96979,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Qaşr al Farāfirah"
+  },
+  "الوادي الجديد|باريس": {
+    "lat": 24.67379,
+    "lng": 30.60101,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Bārīs"
+  },
+  "الوادي الجديد|بلاط": {
+    "lat": 25.56187,
+    "lng": 29.2647,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Balāţ"
+  },
+  "الوادي الجديد|القصر الإسلامية": {
+    "lat": 28.35845,
+    "lng": 28.84418,
+    "source": "OPEN_METEO_EN2",
+    "matchedName": "Al Qaşr"
+  },
+  "الوادي الجديد|شرق العوينات": {
+    "lat": 25.4514,
+    "lng": 30.5472,
+    "source": "FALLBACK",
+    "matchedName": "الوادي الجديد"
+  }
+}

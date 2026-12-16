@@ -32,6 +32,21 @@
   }
 }
 
+@keyframes heatPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+.heat-pulse-marker {
+  animation: heatPulse 2.8s ease-in-out infinite;
+}
+
 .office-highlight-active {
   animation: highlightGlow 2s ease-in-out infinite;
 }
